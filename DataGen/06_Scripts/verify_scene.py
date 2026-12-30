@@ -1,0 +1,1 @@
+../../06_Scripts/verify_scene.py

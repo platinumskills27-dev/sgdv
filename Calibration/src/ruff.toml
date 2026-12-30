@@ -1,0 +1,16 @@
+target-version = "py312"
+include = ["*.py", "*.pyi"]
+extend-exclude = [
+    ".agents",
+    ".codex",
+    ".pstack",
+    "output",
+    "diagnostics",
+    "receipts",
+    "results",
+    "trial",
+]
+
+[lint]
+# Keep Ruff's default rules and the three checks used in the initial review.
+extend-select = ["F401", "F821", "I001"]

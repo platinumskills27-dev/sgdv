@@ -1,0 +1,139 @@
+北京首都机场  |  81 架飞机场景打包清单
+
+按用途选择
+• 查看、编辑或渲染现有场景只需两个 .blend 文件。请保持原文件名，放在同一目录。先打开 PEK_Fleet_81.blend。
+• 移交当前场景和实际使用的 27 份机型源包，取主包即可。
+• 归档完整原始机型库时，主包和补充包都要保留。将两包解压至同一目录并合并同名文件夹。机型 ZIP 原样保留，无需再解压即可使用 Blender 场景。
+• 主包和补充包相互独立，没有重复文件。补充包中的 24 份资料是原始备选，不是新增的 24 种机型。
+
+工作区和交付路径
+C:\mingqi_workspace\DocV2\VDGS
+C:\mingqi_workspace\DocV2\VDGS\08_Exports\PEK_Fleet_Release
+
+工程依赖
+05_Models/PEK_Fleet_81.blend 为主场景，内含 27 种机型的 81 架飞机和 81 个取景视角。
+05_Models/PEK_332_Cycles.blend 为相对路径链接的 WFSS 机场底模。请勿单独改名或移动。场景图像已嵌入 Blender 工程。
+原始机型文件位于 03_Reference/Inbox/机型库/，供后续 CAD 编辑和溯源。原始文件与场景内经过尺度归一、补轮或修改涂装的网格可能不同。场景不含新采集的传感器数据。
+
+排除项
+无旧版场景、独立传感器工程、SketchUp、软件、备份、解压目录、缓存、脚本、日志、截图、独立点云文件、临时网格或已发布的分卷压缩包。
+
+使用边界
+机位关联来自当前场景。5 种机型按基础型号匹配，10 种借用相近标线，17 种补建起落架。请勿将场景对位结果当作实测真值。
+
+主包  |  PEK_Fleet_81_Core_27.zip  |  1.335 GB  |  29 个文件
+SHA-256  0117c0fa89324ec80fe807528b582ccf5004e76b0f7407e1718bdc7e48fb9f7d
+
+05_Models/PEK_Fleet_81.blend
+05_Models/PEK_332_Cycles.blend
+MD-11  |  25-麦道 md11 klm STP STL.zip  |  机位 510 / 937 / 810  |  型号匹配  |  起落架 补建
+MD-11F  |  26-麦道 md 11f stp.zip  |  机位 508 / 358 / 811  |  基础机型  |  起落架 原模型
+DC-10  |  27-麦道 DC-10 SolidWorks stp igs.zip  |  机位 409 / 464 / 931  |  型号匹配  |  起落架 补建
+C295  |  35-空客 defence c295.zip  |  机位 458 / 803 / 804  |  借用线位  |  起落架 原模型
+A380-800  |  41-空客 a380 klm stp.zip  |  机位 518 / 403 / 408  |  型号匹配  |  起落架 补建
+A350F  |  44-空客 A350f  STP.zip  |  机位 702 / 701 / 254  |  借用线位  |  起落架 补建
+A350-900  |  45-空客 a350-900.zip  |  机位 951 / 605 / 351  |  型号匹配  |  起落架 补建
+A340-600  |  46-空客 A340-600 SolidWorks.zip  |  机位 521 / 531 / 515  |  借用线位  |  起落架 补建
+A340-300  |  47-空客 a340-300 stp.zip  |  机位 528 / 335 / 512  |  型号匹配  |  起落架 原模型
+A330-300  |  48-空客 a330 SolidWorks.zip  |  机位 507 / 401 / 529  |  型号匹配  |  起落架 补建
+A320-200  |  49-空客 a320 SolidWorks  stp.zip  |  机位 453 / 333 / 233  |  型号匹配  |  起落架 补建
+A320neo  |  50-空客 a320neo SW STP.zip  |  机位 723 / 461 / 732  |  基础机型  |  起落架 原模型
+A319  |  53-空客 a319 stp igs.zip  |  机位 325 / 323 / 639  |  型号匹配  |  起落架 补建
+A220-300  |  54-空客 A220 stp stl.zip  |  机位 457 / 816 / 724  |  借用线位  |  起落架 补建
+B787-8  |  77-波音 787-8 STP.zip  |  机位 336 / 809 / 331  |  型号匹配  |  起落架 补建
+B777X-9  |  79-波音 777x CATIA  SolidWorks  stp.zip  |  机位 513 / 536 / 308  |  借用线位  |  起落架 原模型
+B777-300  |  80-波音 777-300 SolidWorks  stp igs.zip  |  机位 563 / 953 / 524  |  型号匹配  |  起落架 补建
+B777-300ER  |  82-波音 777-300-er emirates stp.zip  |  机位 808 / 707 / 957  |  基础机型  |  起落架 原模型
+B777-200ER  |  83-波音 777-200er SolidWorks.zip  |  机位 939 / 710 / 210  |  基础机型  |  起落架 补建
+B757-200F  |  84-波音 757-freighter stp STL.zip  |  机位 813 / 451 / 230  |  基础机型  |  起落架 原模型
+B747SP  |  85-波音 747sp STP.zip  |  机位 704 / 561 / 934  |  借用线位  |  起落架 补建
+B747-400  |  87-波音 747-400 stp.zip  |  机位 565 / 706 / 955  |  型号匹配  |  起落架 补建
+B737-800  |  89-波音 737-800 stp igs x_t STL.zip  |  机位 814 / 319 / 940  |  型号匹配  |  起落架 补建
+B737-200  |  96-波音 737-200 n7560v SolidWorks.zip  |  机位 806 / 234 / 354  |  借用线位  |  起落架 原模型
+B737-100  |  97-波音 737-100 SolidWorks.zip  |  机位 533 / 460 / 305  |  借用线位  |  起落架 原模型
+B717-200  |  98-波音 717-200 stp.zip  |  机位 820 / 729 / 253  |  借用线位  |  起落架 原模型
+B707-300  |  99-波音 707 SolidWorks  igs.zip  |  机位 722 / 240 / 321  |  借用线位  |  起落架 补建
+
+补充包  |  PEK_Fleet_Extra_24.zip  |  1.060 GB  |  24 个文件
+SHA-256  1709b130af83136603a887eb28b02c80d1de5b131379f44c38591f3c58557a96
+
+A380-800  |  38-空客 a380 utc stp x_t.zip  |  对应主包序号 41
+A380-800  |  39-空客 a380 SolidWorks.zip  |  对应主包序号 41
+A380-800  |  40-空客 a380 SolidWorks 02.zip  |  对应主包序号 41
+A380-800  |  42-空客 a380 igs.zip  |  对应主包序号 41
+A380-800  |  43-空客 A380-800 stp.zip  |  对应主包序号 41
+A320neo  |  51-空客 a320-200 stp.zip  |  对应主包序号 50
+A320-200  |  52-空客 a320-2 STP IGS.zip  |  对应主包序号 49
+A220-300  |  55-空客 a220-2 STP STL.zip  |  对应主包序号 54
+B777-300  |  69-波音 b777-300 SolidWorks  stp igs.zip  |  对应主包序号 80
+B787-8  |  72-波音 787 igs.zip  |  对应主包序号 77
+B787-8  |  73-波音 787 Dreamliner(edited) SW STP IGS.zip  |  对应主包序号 77
+B787-8  |  74-波音 787-dreamliner SW IGS STL.zip  |  对应主包序号 77
+B787-8  |  75-波音 787-800 SolidWorks.zip  |  对应主包序号 77
+B787-8  |  76-波音 787-800 1：50 SW STP IGS.zip  |  对应主包序号 77
+B787-8  |  78-波音 787-8 dreamliner igs 3dm.zip  |  对应主包序号 77
+B777-300ER  |  81-波音 777-300er emirates SW.zip  |  对应主包序号 82
+B747-400  |  86-波音 747 SolidWorks.zip  |  对应主包序号 87
+B747-400  |  88-波音 747-400 SolidWorks.zip  |  对应主包序号 87
+B737-800  |  90-波音 737-800 stp.zip  |  对应主包序号 89
+B737-800  |  91-波音 737-800 stp 3dm.zip  |  对应主包序号 89
+B737-800  |  92-波音 737-800 SolidWorks  igs.zip  |  对应主包序号 89
+B737-800  |  93-波音 737-800 SolidWorks.zip  |  对应主包序号 89
+B737-800  |  94-波音 737-800 SolidWorks 02.zip  |  对应主包序号 89
+B737-800  |  95-波音 737-800-4 CREO STP.zip  |  对应主包序号 89
+
+文件校验  |  SHA-256 及工作区相对路径
+75cf867c61a74d94fe19c2250b04baddb5d470ca5eec82ee3e4aa8a348261859  05_Models/PEK_Fleet_81.blend
+4845f20c14e797da2d18a69992e2555ae68911406015d68e2c8cb04b559fed98  05_Models/PEK_332_Cycles.blend
+5b457401d77471c85b585fc2dde1ee1603bef892b8afab1ea208fef19ea01b64  03_Reference/Inbox/机型库/25-麦道 md11 klm STP STL.zip
+5ef42263669d15a9b97aeb6b85a29a871f3ec00f77ec9730599fd87ae35eb80a  03_Reference/Inbox/机型库/26-麦道 md 11f stp.zip
+eea45f444937fd8adb0de02f66f386562eb4f16f6842ac424d86bdd8e6b4fadd  03_Reference/Inbox/机型库/27-麦道 DC-10 SolidWorks stp igs.zip
+b9572f2870f3269b90b6b85399ae7cc75c6cec654eb055effb8cdaf9b2e30d4f  03_Reference/Inbox/机型库/35-空客 defence c295.zip
+c27588a7dbfc76bc61119dc836e2230873b6cbb524f93a118234c20974ad285f  03_Reference/Inbox/机型库/41-空客 a380 klm stp.zip
+107c25b6fd597c2c96a69749fec36eae742e5e9e04fac299e446423b7274e164  03_Reference/Inbox/机型库/44-空客 A350f  STP.zip
+cea5b244e4eb74dd77ef4a11d1718eed0dd6f6f882177f165f6122c72df2321c  03_Reference/Inbox/机型库/45-空客 a350-900.zip
+c23037b464e1fa682192c08b2d8a4445e47508fa35b0d4fb404bdf8c279d92cb  03_Reference/Inbox/机型库/46-空客 A340-600 SolidWorks.zip
+717bfdef95d3c5f2d5eada8b6e77d749aadad254ae5ee3c695b627ae17a02eb8  03_Reference/Inbox/机型库/47-空客 a340-300 stp.zip
+4a006e0b3b7039acd67ce94a9725afc8939001173faa9631d28a327461bf4315  03_Reference/Inbox/机型库/48-空客 a330 SolidWorks.zip
+9e8370aac7dd49ad12b1e7085d1e15bde7c001b5f511d016e301c5d6cc3110f6  03_Reference/Inbox/机型库/49-空客 a320 SolidWorks  stp.zip
+5cf80ac50bbff7fae25351dcaf9b89a11ad03eec0fbd969f0e6be244ca3e12c6  03_Reference/Inbox/机型库/50-空客 a320neo SW STP.zip
+55f819f6b2d5cadf258f3336fa8eb2f4f49043fcfe9304fefcd21e65d623a0f7  03_Reference/Inbox/机型库/53-空客 a319 stp igs.zip
+a08dc4ab5f9be1d766f292288e7140593b95fcf252dec0977c905255c40c805a  03_Reference/Inbox/机型库/54-空客 A220 stp stl.zip
+155b50fff86d7a7a53fa0b5bfa86e6a1af49d4bdfc01d973bedbfe8871651da1  03_Reference/Inbox/机型库/77-波音 787-8 STP.zip
+e52891aa524139b5556af9a042c13d784807d08ec5e0bd8d166b1ed85ec28af2  03_Reference/Inbox/机型库/79-波音 777x CATIA  SolidWorks  stp.zip
+27a4de29698bb6936499c915ef002a1a4e93fe18841eb78cf16905da2ea89e01  03_Reference/Inbox/机型库/80-波音 777-300 SolidWorks  stp igs.zip
+67ac069ed4449ee18c240771f190c61828c816c56e29af00960463136f99aa02  03_Reference/Inbox/机型库/82-波音 777-300-er emirates stp.zip
+e14e8da1382b6050b1afe43cfee15a2f41607832e92ee2da084c30a8bc82b0a4  03_Reference/Inbox/机型库/83-波音 777-200er SolidWorks.zip
+53ebb1e7b508faada88b4c12ae916ca9a45f4d74a9054ca45874b83df0df91d9  03_Reference/Inbox/机型库/84-波音 757-freighter stp STL.zip
+a137cd467bb912f58d2f101d5a38cb48aae4592b9a6470d614816ddd92e2c042  03_Reference/Inbox/机型库/85-波音 747sp STP.zip
+ac63323a6b483962b570bfa4341326b08e9b974dc3e5afae0c567dc719240e3e  03_Reference/Inbox/机型库/87-波音 747-400 stp.zip
+729413dabde1b929ebdcbccff2b7819b1cc375979662ab5f805143f256ea293b  03_Reference/Inbox/机型库/89-波音 737-800 stp igs x_t STL.zip
+2c733075525e8ae28ac1cc418d7990d8438d70ef843689a33150b860e9ea5563  03_Reference/Inbox/机型库/96-波音 737-200 n7560v SolidWorks.zip
+af1e5b2c972d3d8af62655a9a0295c41a77df44c5040adde4c42489571388d60  03_Reference/Inbox/机型库/97-波音 737-100 SolidWorks.zip
+28cfff6b1ffa348f25ff2547f81d48213cca83abc901530321f39b0ca7cf4096  03_Reference/Inbox/机型库/98-波音 717-200 stp.zip
+a83bce0cff64766a0fa453af788f8758aaa26881f96ff6927204b9981dd72c82  03_Reference/Inbox/机型库/99-波音 707 SolidWorks  igs.zip
+bb8da1060b4c6b63829727b9bea7aebdfabd454a4839ecc2a1d4d4b95ebf7727  03_Reference/Inbox/机型库/38-空客 a380 utc stp x_t.zip
+169063037c607909b623024bad51e1946d1706bcd773878608b6c460364211bd  03_Reference/Inbox/机型库/39-空客 a380 SolidWorks.zip
+f20f403e2624d46d74c67f648d6f732f49f2235843176a2b0dd6450aa8ceb5ef  03_Reference/Inbox/机型库/40-空客 a380 SolidWorks 02.zip
+4f21cb8270082d82ee64ba00a054a050d1dedfebe524b7431641de5f688fa947  03_Reference/Inbox/机型库/42-空客 a380 igs.zip
+d6e63d1ebbb82497e490e1607662625350ee0ac9fc9acb3010cdb64f92f963a5  03_Reference/Inbox/机型库/43-空客 A380-800 stp.zip
+0723ef1d0d69eaee49d1c067ce4c22629684ae127afe2ea08a90aaad7bb9e8c8  03_Reference/Inbox/机型库/51-空客 a320-200 stp.zip
+2b6c5f9768241fed091590d52d5970ce66e06ace53a939c6d8ee94480aecddba  03_Reference/Inbox/机型库/52-空客 a320-2 STP IGS.zip
+5864a67b93fa5589a1d695b912c3c8677aee4af0bd66267c172433a4597b9341  03_Reference/Inbox/机型库/55-空客 a220-2 STP STL.zip
+a055177e8cf1167f8932698be601aa31a3116bf864e118dbd55a4192aa662559  03_Reference/Inbox/机型库/69-波音 b777-300 SolidWorks  stp igs.zip
+f9231ba9966e5f38344613288ee970c93cadfac5dc238b8312c2e9d99b161226  03_Reference/Inbox/机型库/72-波音 787 igs.zip
+d78533ae8f04a682a6e952047927fef1d61586ab0da5af4697eee2d3ee6e33a0  03_Reference/Inbox/机型库/73-波音 787 Dreamliner(edited) SW STP IGS.zip
+3e89f8a97b9d5c8b1eff4102ddc3c65fc217a538f136ee7d8ee647d72c69b186  03_Reference/Inbox/机型库/74-波音 787-dreamliner SW IGS STL.zip
+fea24c98d578ab00160db1c245dc4f47a33208e83539a48a432477c1c401e751  03_Reference/Inbox/机型库/75-波音 787-800 SolidWorks.zip
+10af9a3527c9bd2d72a128f56526970985d5003129cb6b75ab949ec86a3e8eff  03_Reference/Inbox/机型库/76-波音 787-800 1：50 SW STP IGS.zip
+d370f55317d8e4c9d892a6a6f2c9e5f41aac4f96d864b31d4b3f32d11ad0878a  03_Reference/Inbox/机型库/78-波音 787-8 dreamliner igs 3dm.zip
+135e15f17c18e30d2b3e5699f90af5c259d64b78a5a096a757f54dbbe04c98db  03_Reference/Inbox/机型库/81-波音 777-300er emirates SW.zip
+5260e840d007f36c1b98545af6fa3b948ead7e4c9b1483273038ee9364c5781b  03_Reference/Inbox/机型库/86-波音 747 SolidWorks.zip
+d97b86a18405e37f2e1749334afc03bb7338edf6f5be618d3bfbd8e040f09f3e  03_Reference/Inbox/机型库/88-波音 747-400 SolidWorks.zip
+14a4463b1d3b2fa49ab2fe19686e66265ab07b4a0c1eb6c9fedfd99983ca0669  03_Reference/Inbox/机型库/90-波音 737-800 stp.zip
+9d50862ff91db13d9ab9757802c8b8a126b249c0d0475edbf9f4747e9bc15c54  03_Reference/Inbox/机型库/91-波音 737-800 stp 3dm.zip
+eb125ee759d172062bb283b6b7f51ca90bcd525413f0b3ea931350cb8d758e3c  03_Reference/Inbox/机型库/92-波音 737-800 SolidWorks  igs.zip
+c86916d1bbf3059d3d62f6a9d39196e447e5ccbd6af798f249a7abf12c041b96  03_Reference/Inbox/机型库/93-波音 737-800 SolidWorks.zip
+9a3c1bee80f5c8a91d72c511fe7ad8053387ba47b7819e3850bf0d65ff69ee12  03_Reference/Inbox/机型库/94-波音 737-800 SolidWorks 02.zip
+2d96d64a70d7996b3b6c4d6c69b16df3fe6b3755af5988178bc24491f9e1144e  03_Reference/Inbox/机型库/95-波音 737-800-4 CREO STP.zip
+

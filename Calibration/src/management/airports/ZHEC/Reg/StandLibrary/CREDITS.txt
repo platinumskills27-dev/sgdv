@@ -1,0 +1,7 @@
+﻿鄂州花湖国际机场  EHU / ZHEC
+地景和正射底图来自用户提供的 ZHEC_Ezhou_XP12.rar（ZHEC_Ezhou、zOrtho4XP_+30+115，Arc16 / Arc18）。
+飞机来自本机 VDGS 机库 PEK_Fleet_81.blend，保留原库的网格和示意涂装。
+机场数据核对用 OurAirports https://ourairports.com/data/ (public domain)
+跑道端点对照用 © OpenStreetMap contributors | ODbL https://www.openstreetmap.org/copyright
+外部素材权利归各权利人。仅供本人内部三维演示，跨设备或公开分发前须核查原素材许可。
+本场景和间距检查不可用于导航、测绘或运行决策。

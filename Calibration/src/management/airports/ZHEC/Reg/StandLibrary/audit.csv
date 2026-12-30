@@ -1,0 +1,152 @@
+﻿stand,layout_id,stop_count,face,object,atlas,apt_delta_m,yaw_delta_deg
+101,layout_3af8584326,5,335,"parkingsign/C/A321,B739,MD90,Generation.obj.001",186_a.png,0.0382,0.00066
+102,layout_3af8584326,5,332,"parkingsign/C/A321,B739,MD90,Generation.obj",186_a.png,0.03785,0.00066
+103,layout_c6c8b8dca6,4,330,"parkingsign/C/A321,B739,MD90(four lines).obj.001",186_a.png,0.0408,0.00066
+104,layout_c6c8b8dca6,4,328,"parkingsign/C/A321,B739,MD90(four lines).obj",186_a.png,0.05692,0.00066
+105,layout_e656420ae3,3,326,"parkingsign/C/A321,B739(three lines_2).obj",186_a.png,0.03739,0.00066
+106,layout_1c5332f5cb,3,324,"parkingsign/C/A321,B739(three lines_1).obj.001",186_a.png,0.02983,0.00066
+107,layout_1c5332f5cb,3,322,"parkingsign/C/A321,B739(three lines_1).obj",186_a.png,0.05098,0.00066
+108,layout_88e4e86b6d,5,296,"parkingsign/C/A321,B739,MD90.obj.001",186_a.png,0.01745,0.00066
+109,layout_88e4e86b6d,5,294,"parkingsign/C/A321,B739,MD90.obj",186_a.png,0.05856,0.00066
+110,layout_af220b0c52,5,300,"parkingsign/C/A321,B739,MD90(five lines).obj.001",186_a.png,0.05987,0.00066
+111,layout_af220b0c52,5,298,"parkingsign/C/A321,B739,MD90(five lines).obj",186_a.png,0.05776,0.00066
+112,layout_a8bab43d85,6,273,"parkingsign/E/A346&359,B789.obj",184_a.png,0.02698,0.00341
+113,layout_efc8a6386a,5,275,"parkingsign/E/A345&359,B744&789.obj",184_a.png,0.04979,0.00341
+114,layout_2b29458de6,5,285,"parkingsign/E/A333&343,B773ER&789.obj",180_a.png,0.04029,0.00341
+115,layout_813c01b800,5,189,"parkingsign/E/A333&343&359,B773&789.obj",184_a.png,0.0307,0.00341
+116,layout_6107cb5d2d,8,102,"parkingsign/E/A300&321,B763&783,MD90.obj",182_a.png,0.04306,0.00341
+121,layout_75eac8e650,2,96,"parkingsign/D/A300,B757.obj.046",181_a.png,0.02996,0.00479
+122,layout_75eac8e650,2,98,"parkingsign/D/A300,B757.obj.047",181_a.png,0.00462,0.00479
+123,layout_3ab514db42,3,192,parkingsign/E/A343.obj,180_a.png,0.04296,0.00479
+124,layout_20aaf13999,4,198,"parkingsign/E/A343,B743.obj.001",180_a.png,0.02022,0.00479
+201,layout_75eac8e650,2,52,"parkingsign/D/A300,B757.obj.024",181_a.png,0.04374,0.00479
+202,layout_75eac8e650,2,54,"parkingsign/D/A300,B757.obj.025",181_a.png,0.05606,0.00479
+203,layout_75eac8e650,2,56,"parkingsign/D/A300,B757.obj.026",181_a.png,0.04732,0.00479
+204,layout_75eac8e650,2,58,"parkingsign/D/A300,B757.obj.027",181_a.png,0.03932,0.00479
+205,layout_75eac8e650,2,60,"parkingsign/D/A300,B757.obj.028",181_a.png,0.03317,0.00479
+206,layout_75eac8e650,2,78,"parkingsign/D/A300,B757.obj.037",181_a.png,0.02854,0.00479
+207,layout_75eac8e650,2,64,"parkingsign/D/A300,B757.obj.030",181_a.png,0.06346,0.00479
+208,layout_af220b0c52,5,314,"parkingsign/C/A321,B739,MD90(five lines).obj.008",186_a.png,0.01802,0.00479
+209,layout_af220b0c52,5,312,"parkingsign/C/A321,B739,MD90(five lines).obj.007",186_a.png,0.06263,0.00479
+210,layout_af220b0c52,5,310,"parkingsign/C/A321,B739,MD90(five lines).obj.006",186_a.png,0.01965,0.00479
+211,layout_af220b0c52,5,308,"parkingsign/C/A321,B739,MD90(five lines).obj.005",186_a.png,0.04295,0.00479
+212,layout_efc8a6386a,5,277,"parkingsign/E/A345&359,B744&789.obj.001",184_a.png,0.01568,0.00479
+213,layout_efc8a6386a,5,279,"parkingsign/E/A345&359,B744&789.obj.002",184_a.png,0.05019,0.00479
+214,layout_efc8a6386a,5,281,"parkingsign/E/A345&359,B744&789.obj.003",184_a.png,0.0537,0.00479
+215,layout_efc8a6386a,5,283,"parkingsign/E/A345&359,B744&789.obj.004",184_a.png,0.02666,0.00479
+216,layout_20aaf13999,4,225,"parkingsign/E/A343,B743.obj.010",180_a.png,0.05876,0.00203
+216L,layout_75eac8e650,2,76,"parkingsign/D/A300,B757.obj.036",181_a.png,0.06258,0.00203
+216R,layout_75eac8e650,2,74,"parkingsign/D/A300,B757.obj.035",181_a.png,0.04521,0.00203
+217,layout_20aaf13999,4,222,"parkingsign/E/A343,B743.obj.009",180_a.png,0.04964,0.00203
+217L,layout_75eac8e650,2,72,"parkingsign/D/A300,B757.obj.034",181_a.png,0.05305,0.00203
+217R,layout_75eac8e650,2,70,"parkingsign/D/A300,B757.obj.033",181_a.png,0.04098,0.00203
+218,layout_20aaf13999,4,219,"parkingsign/E/A343,B743.obj.008",180_a.png,0.04128,0.00203
+218L,layout_75eac8e650,2,68,"parkingsign/D/A300,B757.obj.032",181_a.png,0.04542,0.00203
+218R,layout_75eac8e650,2,66,"parkingsign/D/A300,B757.obj.031",181_a.png,0.0569,0.00203
+219,layout_af220b0c52,5,302,"parkingsign/C/A321,B739,MD90(five lines).obj.002",186_a.png,0.03822,0.00479
+220,layout_af220b0c52,5,304,"parkingsign/C/A321,B739,MD90(five lines).obj.003",186_a.png,0.01335,0.00479
+221,layout_af220b0c52,5,306,"parkingsign/C/A321,B739,MD90(five lines).obj.004",186_a.png,0.04545,0.00479
+222,layout_af220b0c52,5,316,"parkingsign/C/A321,B739,MD90(five lines).obj.009",186_a.png,0.01088,0.00479
+223,layout_75eac8e650,2,62,"parkingsign/D/A300,B757.obj.029",181_a.png,0.06128,0.00479
+301,layout_20aaf13999,4,201,"parkingsign/E/A343,B743.obj.002",180_a.png,0.03122,0.00203
+302,layout_20aaf13999,4,204,"parkingsign/E/A343,B743.obj.003",180_a.png,0.04089,0.00203
+302L,layout_75eac8e650,2,10,"parkingsign/D/A300,B757.obj.003",181_a.png,0.03469,0.00203
+302R,layout_75eac8e650,2,8,"parkingsign/D/A300,B757.obj.002",181_a.png,0.04912,0.00203
+303,layout_20aaf13999,4,195,"parkingsign/E/A343,B743.obj",180_a.png,0.00704,0.00203
+303L,layout_75eac8e650,2,6,"parkingsign/D/A300,B757.obj.001",181_a.png,0.03607,0.00203
+303R,layout_75eac8e650,2,12,"parkingsign/D/A300,B757.obj.004",181_a.png,0.05228,0.00203
+304,layout_20aaf13999,4,267,"parkingsign/E/A343,B743.obj.024",180_a.png,0.02433,0.00479
+304L,layout_75eac8e650,2,48,"parkingsign/D/A300,B757.obj.022",181_a.png,0.0265,0.00479
+304R,layout_75eac8e650,2,4,"parkingsign/D/A300,B757.obj",181_a.png,0.04466,0.00479
+305,layout_b1f8c42800,3,156,parkingsign/D/B763.obj.019,181_a.png,0.04558,0.00479
+306,layout_b1f8c42800,3,158,parkingsign/D/B763.obj.020,181_a.png,0.03017,0.00479
+307,layout_b1f8c42800,3,160,parkingsign/D/B763.obj.021,181_a.png,0.04478,0.00479
+308,layout_b1f8c42800,3,174,parkingsign/D/B763.obj.028,181_a.png,0.06167,0.00479
+309,layout_b1f8c42800,3,162,parkingsign/D/B763.obj.022,181_a.png,0.03642,0.0483
+310,layout_6107cb5d2d,8,110,"parkingsign/E/A300&321,B763&783,MD90.obj.004",182_a.png,0.03924,0.00066
+311,layout_af220b0c52,5,320,"parkingsign/C/A321,B739,MD90(five lines).obj.011",186_a.png,0.01543,0.00066
+312,layout_6107cb5d2d,8,104,"parkingsign/E/A300&321,B763&783,MD90.obj.001",182_a.png,0.01499,0.00066
+313,layout_20aaf13999,4,207,"parkingsign/E/A343,B743.obj.004",180_a.png,0.04913,0.00203
+313L,layout_75eac8e650,2,16,"parkingsign/D/A300,B757.obj.006",181_a.png,0.04391,0.00203
+313R,layout_75eac8e650,2,14,"parkingsign/D/A300,B757.obj.005",181_a.png,0.04918,0.03937
+314,layout_20aaf13999,4,210,"parkingsign/E/A343,B743.obj.005",180_a.png,0.02977,0.00203
+314L,layout_75eac8e650,2,20,"parkingsign/D/A300,B757.obj.008",181_a.png,0.0132,0.00203
+314R,layout_75eac8e650,2,18,"parkingsign/D/A300,B757.obj.007",181_a.png,0.06371,0.00203
+315,layout_20aaf13999,4,213,"parkingsign/E/A343,B743.obj.006",180_a.png,0.04091,0.00203
+315L,layout_75eac8e650,2,24,"parkingsign/D/A300,B757.obj.010",181_a.png,0.05266,0.00203
+315R,layout_75eac8e650,2,22,"parkingsign/D/A300,B757.obj.009",181_a.png,0.03466,0.00203
+316,layout_20aaf13999,4,216,"parkingsign/E/A343,B743.obj.007",180_a.png,0.04477,0.00203
+316L,layout_75eac8e650,2,50,"parkingsign/D/A300,B757.obj.023",181_a.png,0.02931,0.00203
+316R,layout_75eac8e650,2,26,"parkingsign/D/A300,B757.obj.011",181_a.png,0.04466,0.00203
+317,layout_20aaf13999,4,270,"parkingsign/E/A343,B743.obj.025",180_a.png,0.02278,0.00479
+317L,layout_75eac8e650,2,82,"parkingsign/D/A300,B757.obj.039",181_a.png,0.03945,0.00479
+317R,layout_75eac8e650,2,80,"parkingsign/D/A300,B757.obj.038",181_a.png,0.01638,0.00479
+318,layout_b1f8c42800,3,178,parkingsign/D/B763.obj.030,181_a.png,0.04808,0.00479
+319,layout_b1f8c42800,3,176,parkingsign/D/B763.obj.029,181_a.png,0.03944,0.00479
+320,layout_20aaf13999,4,249,"parkingsign/E/A343,B743.obj.018",180_a.png,0.02931,0.00479
+321,layout_b1f8c42800,3,154,parkingsign/D/B763.obj.018,181_a.png,0.02478,0.00479
+322,layout_b1f8c42800,3,152,parkingsign/D/B763.obj.017,181_a.png,0.04035,0.00479
+323,layout_b1f8c42800,3,150,parkingsign/D/B763.obj.016,181_a.png,0.03338,0.00479
+324,layout_b1f8c42800,3,148,parkingsign/D/B763.obj.015,181_a.png,0.0048,0.00479
+325,layout_b1f8c42800,3,146,parkingsign/D/B763.obj.014,181_a.png,0.04853,0.00479
+326,layout_b1f8c42800,3,144,parkingsign/D/B763.obj.013,181_a.png,0.05021,0.00479
+327,layout_b1f8c42800,3,120,parkingsign/D/B763.obj.001,181_a.png,0.05363,0.00203
+328,layout_b1f8c42800,3,118,parkingsign/D/B763.obj,181_a.png,0.05894,0.00203
+329,layout_20aaf13999,4,240,"parkingsign/E/A343,B743.obj.015",180_a.png,0.05892,0.00203
+330,layout_20aaf13999,4,243,"parkingsign/E/A343,B743.obj.016",180_a.png,0.03803,0.00203
+331,layout_20aaf13999,4,246,"parkingsign/E/A343,B743.obj.017",180_a.png,0.02694,0.00203
+332,layout_20aaf13999,4,228,"parkingsign/E/A343,B743.obj.011",180_a.png,0.04159,0.00203
+332L,layout_75eac8e650,2,94,"parkingsign/D/A300,B757.obj.045",181_a.png,0.04869,0.00203
+332R,layout_75eac8e650,2,92,"parkingsign/D/A300,B757.obj.044",181_a.png,0.05593,0.00203
+333,layout_96d11e71cc,3,290,"parkingsign/E/A333&346,B773&744.obj.001",185_a.png,0.03968,0.00203
+334,layout_20aaf13999,4,231,"parkingsign/E/A343,B743.obj.012",180_a.png,0.03605,0.00203
+334L,layout_75eac8e650,2,90,"parkingsign/D/A300,B757.obj.043",181_a.png,0.02895,0.00203
+334R,layout_75eac8e650,2,88,"parkingsign/D/A300,B757.obj.042",181_a.png,0.03953,0.00203
+335,layout_20aaf13999,4,234,"parkingsign/E/A343,B743.obj.013",180_a.png,0.05958,0.00203
+336,layout_20aaf13999,4,237,"parkingsign/E/A343,B743.obj.014",180_a.png,0.03325,0.00203
+337,layout_b1f8c42800,3,138,parkingsign/D/B763.obj.010,181_a.png,0.04419,0.00203
+338,layout_b1f8c42800,3,128,parkingsign/D/B763.obj.005,181_a.png,0.0554,0.00203
+339,layout_b1f8c42800,3,126,parkingsign/D/B763.obj.004,181_a.png,0.03723,0.00203
+340,layout_b1f8c42800,3,124,parkingsign/D/B763.obj.003,181_a.png,0.06503,0.00203
+341,layout_b1f8c42800,3,122,parkingsign/D/B763.obj.002,181_a.png,0.03073,0.00203
+342,layout_b1f8c42800,3,142,parkingsign/D/B763.obj.012,181_a.png,0.05279,0.00479
+343,layout_b1f8c42800,3,140,parkingsign/D/B763.obj.011,181_a.png,0.05014,0.00479
+344,layout_b1f8c42800,3,136,parkingsign/D/B763.obj.009,181_a.png,0.01595,0.00479
+345,layout_b1f8c42800,3,134,parkingsign/D/B763.obj.008,181_a.png,0.04206,0.00479
+346,layout_b1f8c42800,3,132,parkingsign/D/B763.obj.007,181_a.png,0.02133,0.00479
+347,layout_b1f8c42800,3,130,parkingsign/D/B763.obj.006,181_a.png,0.03453,0.00479
+348,layout_96d11e71cc,3,288,"parkingsign/E/A333&346,B773&744.obj",185_a.png,0.02093,0.00479
+348L,layout_75eac8e650,2,86,"parkingsign/D/A300,B757.obj.041",181_a.png,0.0344,0.00479
+348R,layout_75eac8e650,2,84,"parkingsign/D/A300,B757.obj.040",181_a.png,0.05171,0.00479
+349,layout_20aaf13999,4,252,"parkingsign/E/A343,B743.obj.019",180_a.png,0.03075,0.00203
+349L,layout_75eac8e650,2,30,"parkingsign/D/A300,B757.obj.013",181_a.png,0.03176,0.00203
+349R,layout_75eac8e650,2,28,"parkingsign/D/A300,B757.obj.012",181_a.png,0.04464,0.00203
+350,layout_b1f8c42800,3,164,parkingsign/D/B763.obj.023,181_a.png,0.03945,0.00203
+351,layout_b1f8c42800,3,166,parkingsign/D/B763.obj.024,181_a.png,0.05767,0.00203
+352,layout_b1f8c42800,3,168,parkingsign/D/B763.obj.025,181_a.png,0.04067,0.00203
+353,layout_b1f8c42800,3,170,parkingsign/D/B763.obj.026,181_a.png,0.05396,0.00203
+354,layout_b1f8c42800,3,172,parkingsign/D/B763.obj.027,181_a.png,0.02067,0.04557
+355,layout_6107cb5d2d,8,106,"parkingsign/E/A300&321,B763&783,MD90.obj.002",182_a.png,0.06024,0.00341
+356,layout_af220b0c52,5,318,"parkingsign/C/A321,B739,MD90(five lines).obj.010",186_a.png,0.03846,0.00341
+357,layout_6107cb5d2d,8,108,"parkingsign/E/A300&321,B763&783,MD90.obj.003",182_a.png,0.04209,0.00341
+358,layout_20aaf13999,4,264,"parkingsign/E/A343,B743.obj.023",180_a.png,0.03816,0.00479
+358L,layout_75eac8e650,2,46,"parkingsign/D/A300,B757.obj.021",181_a.png,0.04069,0.00479
+358R,layout_75eac8e650,2,32,"parkingsign/D/A300,B757.obj.014",181_a.png,0.06767,0.03663
+359,layout_20aaf13999,4,261,"parkingsign/E/A343,B743.obj.022",180_a.png,0.05946,0.00479
+359L,layout_75eac8e650,2,42,"parkingsign/D/A300,B757.obj.019",181_a.png,0.04707,0.00479
+359R,layout_75eac8e650,2,44,"parkingsign/D/A300,B757.obj.020",181_a.png,0.01033,0.00479
+360,layout_20aaf13999,4,258,"parkingsign/E/A343,B743.obj.021",180_a.png,0.04859,0.00479
+360L,layout_75eac8e650,2,38,"parkingsign/D/A300,B757.obj.017",181_a.png,0.05186,0.00479
+360R,layout_75eac8e650,2,40,"parkingsign/D/A300,B757.obj.018",181_a.png,0.03114,0.00479
+361,layout_20aaf13999,4,255,"parkingsign/E/A343,B743.obj.020",180_a.png,0.05388,0.00479
+361L,layout_75eac8e650,2,34,"parkingsign/D/A300,B757.obj.015",181_a.png,0.05769,0.00479
+361R,layout_75eac8e650,2,36,"parkingsign/D/A300,B757.obj.016",181_a.png,0.03547,0.00479
+601,layout_a8792467cd,3,0,"parkingsign/E/A343&359,B744&789.obj",180_a.png,0.04258,0.00066
+602,layout_96d11e71cc,3,292,"parkingsign/E/A333&346,B773&744.obj.002",185_a.png,0.03188,0.00066
+603,layout_75eac8e650,2,100,"parkingsign/D/A300,B757.obj.048",181_a.png,0.00749,0.00066
+604,layout_83c4545028,6,112,"parkingsign/D/A321,B763,MD90.obj",183_a.png,0.01028,0.00066
+605,layout_83c4545028,6,115,"parkingsign/D/A321,B763,MD90.obj.001",183_a.png,0.01511,0.00066
+606,layout_b1f8c42800,3,180,parkingsign/D/B763.obj.031,181_a.png,0.04824,0.00066
+607,layout_b1f8c42800,3,182,parkingsign/D/B763.obj.032,181_a.png,0.05133,0.00066
+608,layout_883f6f0a5f,6,184,"parkingsign/E/A333&343,B773&788_1.obj",184_a.png,0.0641,0.00203
+701,layout_d0f3823b6e,11,186,"parkingsign/E/A333&343&359,B773&788.obj",182_a.png,0.04986,0.00203

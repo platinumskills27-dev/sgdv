@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob:; media-src blob:; base-uri 'none'; form-action 'none'">
+  <title>关键帧标注 · VDGS</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="presets.js"></script>
+  <script defer src="shared.js"></script>
+  <script defer src="project.js"></script>
+  <script defer src="annotate.js"></script>
+  <script defer src="media.js"></script>
+</head>
+<body>
+<header><div id="brand"></div></header>
+<main>
+  <div class="heading">
+    <div><h1>关键帧标注</h1><p>标出 T 形终点与中心线方向，再选择当前机位的模板。人工配置独立保存。</p></div>
+    <div class="actions">
+      <button id="choose">打开视频或图片</button><input id="file" type="file" accept="video/*,image/jpeg,image/png,image/webp" hidden>
+      <button id="restore">载入标注、现场投影或拒绝记录</button><input id="annotation" type="file" accept=".json,application/json" hidden>
+      <button class="primary" id="save" disabled>保存标注 JSON</button>
+    </div>
+  </div>
+  <div id="message" role="status"></div>
+  <div class="warning" style="margin-bottom:14px" id="failure" hidden>
+    <button class="small" id="detach" style="float:right">解除关联</button>
+    <strong id="reason"></strong>
+    <div id="failureSource"></div>
+  </div>
+  <div class="grid video">
+    <div class="stack">
+      <section class="panel">
+        <div class="top"><h2>标注画面</h2><span id="source">尚未打开文件</span></div>
+        <div id="stage">
+          <canvas id="canvas" tabindex="0" aria-label="关键帧标注画布"></canvas>
+          <div class="empty" id="empty">
+            <svg viewBox="0 0 96 74" aria-hidden="true" fill="none" stroke-width="2"><path d="M6 26V6H26M70 6H90V26M6 48V68H26M70 68H90V48" stroke="#7ab3c6"/><path d="M23 50H73M48 50V12M33 39H48M35 30H48M37 22H48" stroke="#ffcd56" stroke-width="3"/><circle cx="48" cy="50" r="6" stroke="#62edda" fill="#143949"/></svg>
+            <strong>拖入靠泊视频或单张关键帧</strong>
+            <p>可直接选择算法输出的 frame.png 或打开视频</p>
+            <button id="browse">选择本地文件</button>
+          </div>
+        </div>
+        <div class="legend"><span class="cyan">人工标注</span><span>模板投影 · 非实测</span><b class="mono" id="cursor">原图像素坐标</b></div>
+        <div class="toolbar" id="timeline" hidden>
+          <button id="prev" title="上一帧">−1 帧</button>
+          <input type="range" id="seek" min="0" step="1" value="0" aria-label="选择视频帧">
+          <button id="next" title="下一帧">+1 帧</button>
+          <input id="frame" type="number" min="0" step="1" value="0" aria-label="帧号">
+          <span id="clock"></span>
+          <select id="keyframes" aria-label="跳到关键帧" style="width:114px"></select>
+        </div>
+        <div class="toolbar">
+          <button id="focus">放大停止区</button><button id="minus" aria-label="缩小">−</button><span id="scale" class="mono">1.0×</span><button id="plus" aria-label="放大">＋</button><button id="fit">全图</button>
+          <button id="pan" aria-pressed="false">平移</button>
+          <div class="spacer"></div>
+          <label><input type="checkbox" id="contrast"> 增强对比</label>
+          <label><input type="checkbox" id="show" checked> 投影</label>
+          <label><input type="checkbox" id="markers" checked> 标记</label>
+        </div>
+        <div class="pad"><p>滚轮以鼠标为中心缩放。按住空格拖动画面，拖动标记可修正位置。选中点后用方向键微调，按住 Shift 每次移动 0.1 像素。</p></div>
+      </section>
+      <section class="panel">
+        <div class="top"><h2>选中模板的停止线</h2><span id="count" class="badge"></span></div>
+        <div class="scroll" id="rows"></div>
+      </section>
+    </div>
+    <div class="stack">
+      <section class="panel">
+        <div class="top"><h2><span class="number">01</span>标记 T 形终点</h2>
+          <div class="actions"><button id="undo" class="quiet">撤销</button><button id="reset" class="quiet danger">重置</button></div>
+        </div>
+        <div class="pad">
+          <p id="hint"></p><div id="points"></div>
+          <button class="small wide" id="occlude">将当前横线端点标为遮挡</button>
+          <div id="check" aria-live="polite"></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="top"><h2><span class="number">02</span>机位与模板</h2>
+          <button id="load" class="quiet">导入模板 / 库</button><input type="file" id="config" accept=".json,application/json" hidden>
+        </div>
+        <div class="pad">
+          <datalist id="gates"></datalist>
+          <div class="fieldline">
+            <label class="field">当前机位号<input list="gates" id="stand" maxlength="31" placeholder="如 G336" autocomplete="off"></label>
+            <button id="useExisting">按机位查找</button>
+          </div>
+          <label class="field space">选择模板<select id="layout"></select></label>
+          <p id="binding" class="space"></p>
+        </div>
+        <div class="figure" id="stamp"></div>
+        <div class="pad">
+          <button class="wide" id="exportDb">导出已绑定的机位库副本</button>
+          <p style="margin-top:7px">副本只更新当前机位的选择，不改写原库。保存标注时会一并记录所选模板。</p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer>标注用于人工复核，不能代替自动验收。仿真预览限 1280 × 720 水平安装，视频定位按 10 Hz。现场请标记未去畸变的原尺寸图片，保存标注并运行 python -m algorithm manual 和 python -m tests.validation，再载入验证目录中的 projection.json。</footer>
+</main>
+</body>
+</html>

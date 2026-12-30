@@ -1,0 +1,358 @@
+{
+  "schema": "vdgs.sensor_handoff.v1",
+  "airport": "ZHEC",
+  "stand": "346",
+  "capture_date_utc": "2026-12-23",
+  "status": "manual_review",
+  "approved": false,
+  "intended_use": "Offline simulation and data generation. Field estimates only, not independent ground truth.",
+  "translation_unit": "m",
+  "coordinate_convention": {
+    "notation": "T_target_from_source. p_target = T_target_from_source @ [x_source, y_source, z_source, 1]^T. Matrices are stored as rows. Column vectors, right-handed frames.",
+    "stand": "Origin at terminal-side T intersection O on the ground. +X along centerline away from terminal, +Y left looking along +X, +Z up along fitted ground normal. Aircraft approaches toward -X.",
+    "lidar": "OT128 local sensor frame. x = r*cos(elevation)*sin(azimuth), y = r*cos(elevation)*cos(azimuth), z = r*sin(elevation). Camera looks approximately along -Y_lidar.",
+    "camera": "OpenCV optical center. +X right, +Y down, +Z forward. Visible points require Z_camera > 0.",
+    "pixel": "u right, v down. First pixel center (0,0). Pixel units for K. image_size is [width,height].",
+    "placement": "For a world aligned to the stand frame, use T_stand_from_lidar and T_stand_from_camera as sensor poses. If the world has a different origin or orientation, left multiply each pose by T_world_from_stand."
+  },
+  "lidar": {
+    "model": "OT128",
+    "frame": "lidar"
+  },
+  "camera": {
+    "schema": "vdgs.camera.v1",
+    "id": "short_4096x3000",
+    "stream": "short",
+    "status": "field_estimate",
+    "model": "opencv_pinhole",
+    "image_size": [
+      4096,
+      3000
+    ],
+    "pixel_origin": "center_of_top_left_pixel",
+    "K": [
+      [
+        3622.8455520624548,
+        0.0,
+        2061.478023558216
+      ],
+      [
+        0.0,
+        3622.8455520624548,
+        1514.8852579438685
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "distortion_order": [
+      "k1",
+      "k2",
+      "p1",
+      "p2",
+      "k3"
+    ],
+    "distortion": [
+      -0.05871201950652615,
+      0.036446505376823805,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rectification": "keep_K_and_size"
+  },
+  "rectified_camera": {
+    "image_size": [
+      4096,
+      3000
+    ],
+    "K": [
+      [
+        3622.8455520624548,
+        0.0,
+        2061.478023558216
+      ],
+      [
+        0.0,
+        3622.8455520624548,
+        1514.8852579438685
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "distortion": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "note": "Keep K and size. Use zero distortion for rectified images. Use camera.distortion once for raw images."
+  },
+  "T_stand_from_lidar": [
+    [
+      -0.04942709626095202,
+      -0.9986777129599607,
+      -0.014134630956383959,
+      -27.01156047164659
+    ],
+    [
+      0.998731126551045,
+      -0.049556556180578304,
+      0.00896016727532497,
+      -3.2274897277272805
+    ],
+    [
+      -0.009648782995342005,
+      -0.01367382084802092,
+      0.9998599539986213,
+      5.185536653824346
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_lidar_from_stand": [
+    [
+      -0.04942709626095203,
+      0.998731126551045,
+      -0.009648782995342005,
+      1.9383255700015325
+    ],
+    [
+      -0.9986777129599607,
+      -0.04955655618057831,
+      -0.013673820848020907,
+      -27.06488061211281
+    ],
+    [
+      -0.014134630956383974,
+      0.00896016727532497,
+      0.9998599539986213,
+      -5.537690031133919
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_camera_from_lidar": [
+    [
+      -0.99814135,
+      0.03475572,
+      0.0500588,
+      0.15063101
+    ],
+    [
+      -0.05019714,
+      -0.00311889,
+      -0.99873446,
+      0.06903865
+    ],
+    [
+      -0.03455561,
+      -0.99939097,
+      0.00485773,
+      0.00835834
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_stand_from_camera": [
+    [
+      0.013917900496827205,
+      0.01971260692791638,
+      0.9997088108170468,
+      -27.023373776967595
+    ],
+    [
+      -0.9981486758367466,
+      -0.05892771921559571,
+      0.015058140218146958,
+      -3.0731951554293158
+    ],
+    [
+      0.05920738856873323,
+      -0.998067600468851,
+      0.018855963172724394,
+      5.245365820278659
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_lidar_from_lidar": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_lidar_from_camera": [
+    [
+      -0.9981413521354953,
+      -0.05019714662585034,
+      -0.0345556073781643,
+      0.1541054107472093
+    ],
+    [
+      0.03475572266912986,
+      -0.003118888812324017,
+      -0.9993909714467264,
+      0.003333283796454059
+    ],
+    [
+      0.050058793322360406,
+      -0.9987344577377392,
+      0.004857730820945367,
+      0.06137026950733721
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_camera_from_stand": [
+    [
+      0.013917902962490403,
+      -0.9981486735118553,
+      0.059207395261329926,
+      -3.0019614212993972
+    ],
+    [
+      0.01971260781850161,
+      -0.058927712559565824,
+      -0.9980676027784864,
+      5.586834498381283
+    ],
+    [
+      0.9997088095134268,
+      0.015058137520587447,
+      0.01885596235740923,
+      26.96287500242867
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "position_in_stand_m": {
+    "lidar": [
+      -27.01156047164659,
+      -3.2274897277272805,
+      5.185536653824346
+    ],
+    "camera": [
+      -27.023373776967595,
+      -3.0731951554293158,
+      5.245365820278659
+    ]
+  },
+  "blender": {
+    "local_axes": "Camera +X right, +Y up, -Z forward. World = stand in metres.",
+    "T_stand_from_blender_camera": [
+      [
+        0.013917900496827205,
+        -0.01971260692791638,
+        -0.9997088108170468,
+        -27.023373776967595
+      ],
+      [
+        -0.9981486758367466,
+        0.05892771921559571,
+        -0.015058140218146958,
+        -3.0731951554293158
+      ],
+      [
+        0.05920738856873323,
+        0.998067600468851,
+        -0.018855963172724394,
+        5.245365820278659
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "usage": "Use this matrix as camera.matrix_world if world = stand. Already converted from OpenCV with diag(1,-1,-1,1) on the right. Do not flip twice. Generate the rectified view with K before adding optional lens distortion."
+  },
+  "projection_test": {
+    "point_stand_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "expected_raw_uv_px": [
+      1659.3871362653565,
+      2263.2010839480977
+    ],
+    "expected_rectified_uv_px": [
+      1658.1218316967033,
+      2265.5558934286446
+    ],
+    "tolerance_px": 0.001,
+    "note": "Round-trip convention check only. O was used to solve the pose."
+  },
+  "provenance": {
+    "algorithm_sha256": "b090c2c0c23a182d7b606771664b3556a43eada1b2bd8f208151bd30e7c10194",
+    "camera_profile_sha256": "dd457b9c3827af98b6eaf42273d3f29e10dbd468437c71a3d0b4edc9ebcaefd8",
+    "sensor_config_sha256": "eefd48e00b9fa2c56cd351b38d07a19717e5ac85d0d8526142fd16b055d0e7a6",
+    "camera_intrinsics": "Estimated for the short, uncropped channel. Fixed fx=fy and p1=p2=k3=0. Verify on each physical camera and lens.",
+    "camera_lidar": "Fixed supplied T_camera_from_lidar. Inverse computed from that matrix.",
+    "stand_pose": "Manual O and X on RGB frame 1393 (zero-based) intersected with fitted OT128 ground. No input mounting height.",
+    "lidar_correction": "bundled_sdk_reference",
+    "lidar_time_window_s": [
+      60,
+      180
+    ],
+    "time_interval": "start inclusive, end exclusive",
+    "match_scope": "stop_count_only",
+    "observed_count": 3,
+    "expected_count": 3,
+    "stand_identity_verified": false,
+    "independent_ground_truth_verified": false,
+    "note": "Only stop count matched. Do not infer surveyed line dimensions, spacing or absolute pose accuracy from this result."
+  }
+}

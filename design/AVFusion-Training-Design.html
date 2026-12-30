@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVFusion · 飞机识别与鼻轮定位训练设计</title>
+<style>
+:root{--ink:#102d43;--dim:#526a7c;--teal:#006d68;--sea:#0b9387;--blue:#326ba6;--paper:#f3f6f8;--line:#dce5eb;--orange:#a34b19;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}button{background:none;border:none;padding:0}
+:focus-visible{outline:3px solid #32aaac;outline-offset:3px}
+h1,h2,h3,p,figure{margin:0}p{color:var(--dim)}strong{color:var(--ink)}
+.wrap{width:min(1160px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar,.brand,nav,.row,.legend,.tools,.print{display:flex;align-items:center}
+.bar{height:69px;gap:36px}.brand{gap:10px;font:bold 21px/1 Arial;letter-spacing:-.6px}.brand small{font:600 12px var(--mono);letter-spacing:1px;border-left:1px solid #c5d2dc;padding:4px 0 4px 14px;margin-left:5px;color:var(--dim)}
+nav{margin-left:auto;gap:28px;font-size:14px;color:var(--dim);height:100%}
+nav a{display:grid;align-items:center;height:100%;border-bottom:3px solid transparent;padding-top:3px}
+nav a:hover,nav a.on{color:var(--teal);border-color:var(--sea)}
+.print{gap:7px;font-size:13px;font-weight:600;padding:6px 13px;border:1px solid #c9d7de;border-radius:8px}
+.print:hover{background:#edf6f6}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:53% 47%;margin-top:26px;border-radius:20px;color:white;background:radial-gradient(ellipse at 83% 40%,#15495c,transparent 50%),linear-gradient(115deg,#0b2338,#0b3045)}
+.hero article{padding:42px 0 40px 44px;z-index:1}.hero .eyebrow{color:#79e0d1}
+.eyebrow,.num,.smallcap{font:600 12px/1.6 var(--mono);letter-spacing:1.6px}
+.eyebrow{display:flex;gap:10px;align-items:center}
+.eyebrow:before{content:'';display:block;height:2px;width:26px;background:currentColor}
+h1{font-size:clamp(32px,3.15vw,46px);line-height:1.35;letter-spacing:-1px;margin:18px 0 14px}
+.hero p{max-width:510px;color:#c7dce7;font-size:16px;line-height:1.9}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.tags span{border-radius:5px;color:#d6e5eb;background:#ffffff0d;border:1px solid #ffffff30;padding:3px 10px;font-size:12px}
+.tags span:last-child{background:#493c31;color:#ffdb9c;border-color:#805f40}
+.hero figure{display:flex;align-items:center;position:relative}
+.hero figure svg{width:100%;height:100%;max-height:360px}
+section{margin-top:40px}
+.title{display:flex;align-items:center;gap:14px;margin-bottom:17px}
+.num{font-size:15px;color:var(--teal);border-right:1px solid #bed0d9;padding-right:14px}
+h2{font-size:25px;letter-spacing:-.5px;line-height:1.5}.title p{margin-left:auto;font-size:13px}
+.card{background:white;border-radius:15px;border:1px solid var(--line);box-shadow:0 3px 6px #12345503}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.padded{padding:26px 29px}
+h3{font-size:19px;line-height:1.5;margin-bottom:9px}
+.smallcap{color:var(--teal);letter-spacing:1px;font-size:12px;margin-bottom:10px}
+.tabbox{display:grid;grid-template-columns:31% 1fr;overflow:hidden}
+.rail{padding:18px;background:#f9fbfc;border-right:1px solid var(--line)}
+.rail button{position:relative;text-align:left;display:flex;gap:13px;width:100%;align-items:center;padding:13px;border-radius:10px;border:1px solid transparent;line-height:1.5}
+.rail button+button{margin-top:6px}
+.icon{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:10px;background:#e9f0f5;color:#42647d}
+.icon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.6}
+.rail b{display:block;font-size:16px}.rail small{font:12px var(--mono);color:var(--dim)}
+.rail button:after{content:"›";font:22px/1 Arial;margin-left:auto;color:#8b9ca9}
+.rail button:hover{background:#ecf3f6}
+.rail button[aria-selected=true]{background:#e1f5f0;border-color:#a7dbd1;color:#005f59}
+.rail button[aria-selected=true] .icon{background:var(--teal);color:white}
+.rail button[aria-selected=true]:after{color:var(--teal)}
+.panel{padding:25px 32px}.panel h3{font-size:22px}.panel p{font-size:15px}
+.panel+.panel{border-top:1px solid var(--line)}
+.panel .row{flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:10px}
+.pill{display:inline-block;padding:3px 10px;border-radius:5px;background:#e8f2fd;color:#2b6199;font-size:12px;font-weight:600}
+.flow{display:flex;gap:10px;align-items:center;padding:17px 0}
+.flow b{flex:1;text-align:center;background:#f0f5f8;color:#284962;padding:10px 4px;border-radius:7px;font-size:14px}
+.flow b:last-of-type{color:var(--teal);background:#e7f6f3}
+.flow i{color:#6d8c9e;font-style:normal}
+.params{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:17px;border-top:1px solid var(--line);padding-top:15px}
+.params span{font-size:12px;color:var(--dim)}.params b{font:600 15px/1.6 var(--mono);display:block;color:var(--ink);margin-top:2px}
+.note{border-left:3px solid var(--sea);padding:6px 14px;margin:19px 0 0;font-size:14px}
+.split{display:flex;overflow:hidden;border-radius:6px;gap:2px;height:15px;margin:22px 0 16px;background:#fff}
+.split i{width:var(--size);background:var(--color)}
+.legend{flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--dim)}
+.legend span:before{content:"";display:inline-block;background:var(--color);height:9px;width:9px;border-radius:2px;margin-right:6px}
+.subtle{font-size:13px;color:var(--dim);margin-top:13px}
+.fold{display:grid;grid-template-columns:1fr 24px 1fr;align-items:center;gap:9px;margin:14px 0;color:#587084;text-align:center;font-size:14px}
+.fold b{background:#ecf3fa;border-radius:6px;color:#275883;padding:8px 4px}
+.fold b:nth-child(3n){background:#e2f4ef;color:#066a60}
+.logic{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:25px}
+.logic article{position:relative;padding-top:12px;border-top:2px solid #96d6c9}
+.logic article:before{counter-increment:step;content:'0' counter(step);font:600 13px var(--mono);color:var(--teal)}
+.logic h3{font-size:17px;margin:4px 0}.logic p{font-size:14px}
+.tools{border-top:1px solid var(--line);gap:12px;padding:22px 0 15px;flex-wrap:wrap}.tools h3{margin:0 auto 0 0}
+input,select{background:white;max-width:100%;font-size:14px;line-height:1.6;height:38px;padding:6px 10px;border:1px solid #c5d6df;border-radius:7px}
+input{width:174px}
+.count{color:var(--teal);font-size:13px;font-weight:600}
+.scroller{max-height:340px;overflow:auto;border-radius:8px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;border-bottom:1px solid #e7eef2;white-space:nowrap}
+th{background:#edf3f7;color:#426076;font-size:13px;font-weight:600;position:sticky;top:0;z-index:1}
+td:first-child{font-weight:600}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f7fbfc}.yes{color:#067267;background:#e4f6f1}.no{background:#edf1f5;color:#526778}
+.results{margin-bottom:20px;max-height:none}
+.results td:nth-child(3){font-weight:600}.results th{position:static}
+.metric{font:600 37px/1.35 var(--mono);letter-spacing:-1px;margin:14px 0 4px;color:#9d4716}
+.metric span{font:14px/1.5 "Noto Sans CJK SC",sans-serif;letter-spacing:0;color:var(--dim)}
+.keyline{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:10px;font-size:14px}
+.keyline b{font:600 14px var(--mono);white-space:nowrap}
+.track{height:9px;background:#edf2f5;border-radius:4px;position:relative;margin:6px 0 13px}
+.track i{display:block;height:100%;border-radius:4px;width:var(--size);background:var(--color,#36779e)}
+.limit:after{content:"";position:absolute;left:14.285714%;height:19px;top:-5px;border-left:2px dashed var(--teal)}
+.audit p{font-size:14px}.audit h3{margin:0}
+.warn{background:#fff5e9;color:#8c4316;border-radius:8px;font-size:14px;padding:12px 15px;margin:18px 0 0}
+.end{margin:24px 0 20px}.end h3{font-size:17px}
+.end ol{margin:7px 0 0;padding-left:22px;color:var(--dim)}
+details{border-top:1px solid var(--line);font-size:14px;color:var(--dim);margin:18px 0 0;padding-top:14px}
+summary{color:var(--teal);font-weight:600}
+details p{margin-top:10px;overflow-wrap:anywhere}code{font:13px var(--mono);overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim);padding:12px 0 40px}
+footer a{color:var(--teal);flex-shrink:0}
+[hidden]{display:none!important}
+@media(max-width:980px){
+.bar{gap:20px}.brand small{display:none}nav{gap:16px}
+.hero article{padding:32px 0 32px 30px}.hero p{font-size:15px}
+.rail{padding:10px}.rail button{gap:9px;padding:10px 8px}.rail button:after{display:none}
+.rail small{font-size:11px}.panel{padding:22px}.params b{font-size:13px}.flow{gap:4px}
+.two{gap:15px}.padded{padding:21px}.tools h3{font-size:17px}
+}
+@media(max-width:780px){
+.wrap{width:93%}.bar{height:auto;flex-wrap:wrap;gap:0;padding-top:12px}.brand{font-size:19px}.print{margin-left:auto;padding:4px 8px}
+nav{order:3;width:100%;height:44px;margin:4px 0 0;justify-content:space-between;gap:0;font-size:13px}
+html{scroll-padding-top:108px}.hero{margin-top:15px;grid-template-columns:1fr}.hero article{padding:24px 22px 0}.hero figure{height:230px}
+h1{font-size:clamp(26px,6.2vw,36px);margin:12px 0 10px}.hero p{font-size:14px}.tags{margin-top:15px;gap:6px}.tags span{padding:2px 7px}
+section{margin-top:28px}.title{gap:10px;flex-wrap:wrap;margin-bottom:12px}.title p{width:100%;margin:0}.num{padding-right:10px}
+h2{font-size:21px}.two,.tabbox,.logic{grid-template-columns:1fr}.logic{gap:18px}.rail{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:0;border-bottom:1px solid var(--line)}.rail button+button{margin:0}.rail b{font-size:14px}.rail small{display:none}.rail .icon{width:32px;height:32px;border-radius:7px}.icon svg{width:24px;height:24px}
+.panel,.padded{padding:18px}.panel h3{font-size:19px}.panel p,body{font-size:14px}.flow b{font-size:13px}.params{grid-template-columns:repeat(2,1fr)}
+.tools{gap:9px}.tools h3{width:100%}input,select{font-size:16px;width:100%}.metric{font-size:31px}.scroller{max-height:300px}.results{max-height:none}
+th,td{padding:9px 11px}.keyline{font-size:13px}.keyline b{font-size:13px}
+}
+@media(max-width:380px){.rail button{gap:5px;padding:8px 4px}.rail b{font-size:13px}.flow{flex-direction:column}.flow i{transform:rotate(90deg)}.flow b{width:100%}.title p{font-size:12px}.hero article{padding:18px 15px 0}}
+@media print{
+@page{margin:13mm}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{background:white;font-size:10pt}.wrap{width:100%}header,.rail,.print,.tools input,.tools select,.count,footer a,.title p{display:none!important}
+.hero{margin:0;grid-template-columns:55% 45%}.hero article{padding:20px}.hero p,.panel p,.logic p,.audit p{font-size:10pt}.hero figure{height:auto}h1{font-size:23pt}
+.panel[hidden]{display:block!important}tr[hidden]{display:table-row!important}.two,.tabbox{display:block}.card{box-shadow:none;overflow:visible}.panel,.two>.card,.logic,.end,.hero,.results,tr{break-inside:avoid}.panel,.padded{padding:14px}.two>.card{margin-bottom:12px}.params{grid-template-columns:repeat(4,1fr)}
+h2,h3,.title,.tools{break-after:avoid}.scroller{max-height:none;overflow:visible}th{position:static}th,td{padding:5px;font-size:9pt;white-space:normal}.flow{flex-direction:row}.flow i{transform:none}.logic{grid-template-columns:repeat(3,1fr)}section{margin-top:22px}details{display:block}details>summary{display:none}
+}
+@media print {
+@page{margin:11mm 13mm}
+body{line-height:1.5}
+.hero article{padding:20px 0 20px 24px}.hero figure{height:204px}.hero .tags{margin-top:10px}.tags span{font-size:8pt}
+h1{font-size:21pt;margin:10px 0}.title{margin-bottom:10px}.title h2{font-size:16pt}
+.panel h3,.padded h3{font-size:13pt}.panel p,.logic p,.audit p,.subtle{font-size:9pt}
+.panel{padding:14px 18px}.flow{padding:9px 0}.flow b{padding:6px 3px}.params{margin-top:10px;padding-top:9px}.params b{font-size:10pt}
+.panel .row{margin-bottom:6px}
+#dataset,#library,#performance{break-before:page}
+#dataset{break-before:auto}#dataset .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#dataset .card{font-size:9pt;margin:0}.fold{font-size:9pt;gap:4px}.legend{font-size:9pt}
+#dataset .split{margin:12px 0}
+#dataset details{margin-top:9px;padding-top:0;font-size:9pt;border:0}
+#library .logic{margin-bottom:10px;gap:14px}.logic article{padding-top:5px}.logic h3{font-size:11pt}
+#library .padded{padding:12px 14px}#library .tools{padding:9px 0 0}
+#library th,#library td{font-size:8pt;padding:1px 6px;line-height:1.3}
+#library .pill{font-size:8pt;padding:0 5px}
+#performance .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.audit .metric{font-size:22pt}.metric span{display:block;font-size:9pt}.warn{font-size:9pt;padding:8px}.keyline,.keyline b{font-size:9pt}
+.end{margin:4px 0 0;font-size:9pt}details{font-size:9pt}details code{font-size:8pt}.end p{margin:6px 0 0}footer{font-size:8pt}
+}
+</style></head>
+<body id="top">
+<header><div class="wrap bar">
+<a href="#top" class="brand" aria-label="AVFusion 返回顶部"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#006d68" rx="10"/><path d="M18 5 30 29 18 23 6 29Z" fill="#fff"/><path d="M18 13 22 23 18 21 14 23Z" fill="#0b9387"/></svg>AVFusion <small>VDGS</small></a>
+<nav aria-label="文档导航"><a href="#models" class="on">训练架构</a><a href="#dataset">数据划分</a><a href="#library">机型决策</a><a href="#performance">验证结果</a></nav>
+<button class="print" onclick="window.print()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM16 11.5h2"/></svg>打印 / PDF</button>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<article>
+<div class="eyebrow">VDGS &nbsp; / &nbsp; TRAINING DESIGN</div>
+<h1>飞机识别与鼻轮定位</h1>
+<p>四个模型分别学习整机姿态、鼻轮位置、图像检测和子型号分类。推理时，激光轮廓先筛选机型，鼻轮接地点由轮轴和局部道面独立求解。</p>
+<div class="tags"><span>模型组合 avf-002</span><span>PlaneLib 1.0</span><span>5 cm 目标未达标</span></div>
+</article>
+<figure>
+<svg viewBox="0 0 500 330" role="img" aria-label="飞机俯视几何示意，标出机长、翼展及鼻轮位置，非实测数据">
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" stroke="#82c6d7" stroke-opacity=".13" fill="none"/></pattern>
+<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".35" stop-color="white"/></linearGradient>
+<mask id="gr"><rect width="500" height="330" fill="url(#fade)"/></mask>
+<linearGradient id="fuse"><stop stop-color="#20637a"/><stop offset=".45" stop-color="#5897a6"/><stop offset="1" stop-color="#235970"/></linearGradient>
+<g id="half" stroke="#b9ebe9" stroke-width="1.45" stroke-linejoin="round">
+<path d="M240 128 121 195 113 185 118 204 207 186 240 184Z" fill="#25627a"/>
+<path d="M232 141 125 197M151 197 228 172M221 154 221 183M169 174 169 193" stroke-width=".85" fill="none"/>
+<path d="M190 165V131q10-4 20 0v34l-4 7h-12Z" fill="#17445b"/>
+<path d="M190 136h20m-20 17h20M200 172v8" fill="none" stroke-width=".85"/>
+<path d="M245 246 201 275 201 281 246 273Z" fill="#296a7d"/>
+<path d="M237 259 210 277" stroke-width="1"/>
+</g>
+</defs>
+<rect width="500" height="330" fill="url(#grid)" mask="url(#gr)"/>
+<g fill="none" stroke="#93d5df" opacity=".26"><circle cx="250" cy="165" r="122"/><circle cx="250" cy="165" r="91" stroke-dasharray="3 6"/><circle cx="250" cy="165" r="148" stroke-dasharray="1 8" stroke-width="2"/><path d="M44 165H454M250 0V330" stroke-dasharray="8 5"/></g>
+<use href="#half"/><use href="#half" transform="translate(500 0) scale(-1 1)"/>
+<path d="M250 35Q265 42 265 79V204Q265 234 253 281L250 290 247 281Q235 234 235 204V79Q235 42 250 35Z" stroke="#bde4ec" stroke-width="1.5" fill="url(#fuse)"/>
+<g fill="none" stroke="#bde4ec"><path d="M239 60Q250 50 261 60L260 65Q250 57 240 65Z" fill="#1b4054"/><path d="M250 37V286" stroke-dasharray="4 5" opacity=".6"/><path d="M239 80V212M261 80V212" stroke-width="2" stroke-dasharray="2 5"/><path d="M250 228 246 269 250 290 254 269Z" fill="#23546a"/></g>
+<g stroke="#65e1cc" fill="none" stroke-width="1.1">
+<path d="M112 181V99m276 82V99" stroke-dasharray="4 4" opacity=".65"/>
+<path d="M112 108H222m56 0h110m-281 5 10-10m266 10 10-10M74 35V290m-5-250 10-10M69 295l10-10"/>
+<path d="M74 35H231M74 290H234" opacity=".5" stroke-dasharray="4 4"/>
+<circle cx="250" cy="73" r="13"/><circle cx="250" cy="73" r="4" fill="#91ffe4"/>
+<path d="M263 73h41l22-22h23"/><path d="M249 160h-15m17 0h15" opacity=".7"/>
+</g>
+<g fill="#9ceedd" font-size="13" font-family="sans-serif"><text x="354" y="55">鼻轮位置</text><text x="161" y="99">翼展</text><text x="41" y="167">机长</text></g>
+<text x="468" y="308" text-anchor="end" fill="#8daebe" font-size="11" letter-spacing="1">几何示意 · 非实测</text>
+</svg></figure>
+</div>
+<section id="models">
+<div class="title"><span class="num">01</span><h2>四个模型如何训练</h2><p>选择模型，查看输入、监督目标与训练参数</p></div>
+<div class="tabbox card">
+<div class="rail" role="tablist" aria-label="模型选择" aria-orientation="vertical">
+<button role="tab" id="t1" aria-controls="p1" aria-selected="true"><span class="icon"><svg viewBox="0 0 32 32"><path d="M16 3 18 5 19 12 29 18 29 21 18 18 17 25 21 28 21 29 16 28 11 29 11 28 15 25 14 18 3 21 3 18 13 12 14 5Z"/></svg></span><span><b>整机定位</b><small>CenterPoint · Full</small></span></button>
+<button role="tab" id="t2" aria-controls="p2" aria-selected="false"><span class="icon"><svg viewBox="0 0 32 32"><rect x="5" y="11" width="8" height="15" rx="3"/><rect x="19" y="11" width="8" height="15" rx="3"/><path d="M13 18h6M16 5v13M3 28h26M11 5h10"/></svg></span><span><b>鼻轮精定位</b><small>CenterPoint · Gear</small></span></button>
+<button role="tab" id="t3" aria-controls="p3" aria-selected="false"><span class="icon"><svg viewBox="0 0 32 32"><path d="M4 11V5h7m10 0h7v6m0 10v6h-7m-10 0H4v-6"/><rect x="9" y="11" width="14" height="10" rx="1"/><path d="M14 16h4m-2-2v4"/></svg></span><span><b>飞机检测</b><small>YOLO26 · Detect</small></span></button>
+<button role="tab" id="t4" aria-controls="p4" aria-selected="false"><span class="icon"><svg viewBox="0 0 32 32"><path d="m16 4 13 7-13 7L3 11Z M3 16l13 7 13-7M3 21l13 7 13-7"/></svg></span><span><b>机型分类</b><small>YOLO26 · Classify</small></span></button>
+</div>
+<div>
+<article class="panel" id="p1" role="tabpanel" aria-labelledby="t1" tabindex="0">
+<div class="row"><div class="eyebrow" style="color:var(--teal)">LIDAR / 01</div><span class="pill">full-001 · 12 轮</span></div>
+<h3>先从全场点云找到飞机和机鼻</h3>
+<p>把 OT128 单圈点云变换到机位坐标系，按高度划分 9 层。平面先按 20 cm 分格，再合并到 40 cm，生成轻量鸟瞰图（BEV）。</p>
+<div class="flow"><b>整圈点云</b><i>→</i><b>多层鸟瞰图</b><i>→</i><b>整机框与航向</b></div>
+<p><strong>训练目标</strong>　使用中心热力图定位目标，联合学习中心偏移、长宽高、航向、机鼻锚点和辅助类别。验证时主要按中心误差与航向误差选择权重。</p>
+<div class="params"><span>输入尺寸<b>9 × 480 × 512</b></span><span>批量 × 梯度累积<b>8 × 2</b></span><span>优化器 / 初始学习率<b>AdamW · 0.002</b></span><span>北京中心误差中位数<b>17 cm</b></span></div>
+</article>
+<article class="panel" id="p2" role="tabpanel" aria-labelledby="t2" tabindex="0">
+<div class="row"><div class="eyebrow" style="color:var(--teal)">LIDAR / 02</div><span class="pill">gear-001 · 10 轮 · 选第 8 轮</span></div>
+<h3>从原始点云重新裁出鼻轮附近的细节</h3>
+<p>按预测机鼻和航向旋转局部坐标，将窗口中心放到机鼻向机尾约 6 m 处。窗口覆盖 15.36 m × 15.36 m，以 4 cm 分格，回归格内的连续偏移。</p>
+<div class="flow"><b>预测搜索窗</b><i>→</i><b>轮组框与轮轴</b><i>→</i><b>接地点求解</b></div>
+<p><strong>训练目标</strong>　网络学习轮组中心、尺寸和轮轴偏移。推理时检查双胎点云支撑，拟合道面，并将轮轴中点沿法向投影。证据不足时不输出接地点。</p>
+<div class="params"><span>输入尺寸<b>9 × 384 × 384</b></span><span>批量 × 梯度累积<b>12 × 2</b></span><span>优化器 / 初始学习率<b>AdamW · 0.002</b></span><span>北京轮组误差中位数<b>3.94 cm</b></span></div>
+</article>
+<article class="panel" id="p3" role="tabpanel" aria-labelledby="t3" tabindex="0">
+<div class="row"><div class="eyebrow" style="color:var(--teal)">CAMERA / 01</div><span class="pill">visual-001 · 8 轮</span></div>
+<h3>从整张图像检测飞机可见区域</h3>
+<p>从北京仿真视频抽样，原图为 1280 × 720。用几何投影派生可见框，保留可见比例至少 30%、框的短边至少 16 像素的样本。</p>
+<div class="flow"><b>相机原图</b><i>→</i><b>YOLO26n 检测</b><i>→</i><b>飞机二维框</b></div>
+<p><strong>训练目标</strong>　从预训练权重开始，只学习 aircraft 一个类别。使用缩放、平移和水平翻转增强。推理时通过激光整机框在原图上的投影关联正确飞机。</p>
+<div class="params"><span>输入尺寸<b>448 × 448</b></span><span>批量<b>24</b></span><span>优化器 / 初始学习率<b>AdamW · 0.001</b></span><span>北京检测 mAP50<b>0.804</b></span></div>
+</article>
+<article class="panel" id="p4" role="tabpanel" aria-labelledby="t4" tabindex="0">
+<div class="row"><div class="eyebrow" style="color:var(--teal)">CAMERA / 02</div><span class="pill">visual-001 · 8 轮</span></div>
+<h3>从飞机局部图像学习子型号差异</h3>
+<p>沿飞机框向外留出少量背景，裁剪后等比例缩放并填充成正方形。分类网络从飞机检测模型载入可迁移权重，再用 13 个子型号标签训练。</p>
+<div class="flow"><b>飞机裁剪图</b><i>→</i><b>YOLO26n-cls</b><i>→</i><b>13 类原始分数</b></div>
+<p><strong>使用条件</strong>　推理时先用激光缩小候选集合。只有全部候选都在视觉类别表内，才用分类器比较分数。视觉类别缺失时保留全部激光候选。</p>
+<div class="params"><span>输入尺寸<b>224 × 224</b></span><span>批量<b>48</b></span><span>优化器 / 初始学习率<b>AdamW · 0.001</b></span><span>北京分类 Top-1<b>66.7%</b></span></div>
+</article>
+</div>
+</div>
+<p class="note"><strong>版本关系</strong>　四个模型独立训练。avf-002 沿用 avf-001 的四份权重，增加 PlaneLib 和激光轮廓判断。机型不确定时仍可独立报告鼻轮观测。</p>
+</section>
+<section id="dataset">
+<div class="title"><span class="num">02</span><h2>训练数据如何划分</h2><p>按完整架次和飞机对象分组，避免相邻帧泄漏</p></div>
+<div class="two">
+<article class="card padded">
+<div class="smallcap">MQ &nbsp;/&nbsp; 603 组</div>
+<h3>只有北京的 186 组用于训练</h3>
+<p>北京共 401 组。鄂州共 202 组，其中 201 组为验收候选，1 组用于展示。鄂州数据未参与训练和选模。</p>
+<div class="split" aria-hidden="true"><i style="--size:30.85%;--color:#087f76"></i><i style="--size:20.07%;--color:#4182b2"></i><i style="--size:12.27%;--color:#89b9d4"></i><i style="--size:3.32%;--color:#8e82b4"></i><i style="--size:33.5%;--color:#9babb7"></i></div>
+<div class="legend"><span style="--color:#087f76">训练 186</span><span style="--color:#4182b2">验证 121</span><span style="--color:#89b9d4">测试 74</span><span style="--color:#8e82b4">盲测 20</span><span style="--color:#9babb7">鄂州 202</span></div>
+<p class="subtle">39 个仿真飞机对象只对应 13 份不同的几何数据。跨机场也可能使用相同的机体几何，泛化能力仍需独立验证。</p>
+</article>
+<article class="card padded">
+<div class="smallcap">OUT-OF-FOLD &nbsp;/&nbsp; 两折交叉预测</div>
+<h3>让鼻轮模型练习处理上游偏差</h3>
+<p>将训练架次分为 A、B 两组，交替训练临时整机模型。每组都由没有见过本组架次的模型预测机鼻和航向。</p>
+<div class="fold"><b>A 组训练整机模型</b>→<b>预测 B 组搜索窗</b><b>B 组训练整机模型</b>→<b>预测 A 组搜索窗</b></div>
+<p class="subtle">合并两组预测窗，再训练鼻轮模型。这样裁剪位置会带有真实的上游预测误差，验证集单独用整机最佳权重生成窗口。</p>
+</article>
+</div>
+<details><summary>查看标签来源和有效性处理</summary><p>从仿真场景派生整机框、机鼻锚点、轮组和轮轴等标签，对字段分别标记有效性。17 架次 B777-300ER 的轮轴与接地监督已屏蔽。图像可见性采用 4 像素网格近似，生成的二维框属于弱标签。推理时不读取真值或航班计划。</p></details>
+</section>
+<section id="library">
+<div class="title"><span class="num">03</span><h2>激光与视觉怎样确定机型</h2><p>PlaneLib 1.0 · 10 个系列 · 34 个子型号</p></div>
+<div class="card padded">
+<div class="logic">
+<article><h3>点云先筛选</h3><p>连续 3 次稳定扫描后，比对机长下界、翼展、机鼻至前轮轴距离、机身宽度与机鼻渐扩曲线。可靠候选唯一时直接确认。</p></article>
+<article><h3>多候选再分类</h3><p>若视觉模型覆盖全部候选，取候选的原始分数。实验门槛为第一名至少 0.85，领先至少 0.20。缺类或无图时尝试几何模板。</p></article>
+<article><h3>证据不足时回退</h3><p>能够确定同一系列时，保留上一级机型。例如无法区分 B777 的子型号时可输出 B777。连系列也无法确认时输出 UNKNOWN。</p></article>
+</div>
+<div class="tools"><h3>视觉分类覆盖 <span class="count">13 / 34</span></h3><span class="count" id="count" role="status">显示 34 项</span>
+<input id="search" type="search" aria-label="搜索机型" placeholder="搜索机型，如 B777">
+<select aria-label="视觉分类覆盖筛选" id="filter"><option value="all">全部子型号</option><option value="yes">视觉已覆盖</option><option value="no">视觉未覆盖</option></select>
+</div>
+<div class="scroller" tabindex="0" role="region" aria-label="机型尺寸与视觉分类覆盖表">
+<table id="planes"><thead><tr><th>子型号</th><th>视觉分类</th><th>机长 (m)</th><th>翼展 (m)</th><th>鼻尖至前轮轴 (m)</th><th>机身宽度 (m)</th></tr></thead><tbody>
+<tr data-visual="no"><td>A330-200</td><td><span class="pill no">未覆盖</span></td><td>58.37–59.00</td><td>60.30</td><td>6.67</td><td>5.64</td></tr>
+<tr data-visual="no"><td>A330-200F</td><td><span class="pill no">未覆盖</span></td><td>58.36–58.82</td><td>60.30</td><td>6.67</td><td>5.64</td></tr>
+<tr data-visual="yes"><td>A330-300</td><td><span class="pill yes">已覆盖</span></td><td>63.67–63.70</td><td>60.30</td><td>6.67</td><td>5.64</td></tr>
+<tr data-visual="no"><td>A330-800</td><td><span class="pill no">未覆盖</span></td><td>58.36–58.82</td><td>64.00</td><td>6.67</td><td>5.64</td></tr>
+<tr data-visual="no"><td>A330-900</td><td><span class="pill no">未覆盖</span></td><td>63.66–63.69</td><td>64.00</td><td>6.67</td><td>5.64</td></tr>
+<tr data-visual="no"><td>A340-200</td><td><span class="pill no">未覆盖</span></td><td>59.39–59.42</td><td>60.30</td><td>6.67</td><td>5.64</td></tr>
+<tr data-visual="yes"><td>A340-300</td><td><span class="pill yes">已覆盖</span></td><td>63.66–63.69</td><td>60.30</td><td>6.67</td><td>5.64</td></tr>
+<tr data-visual="no"><td>A340-500</td><td><span class="pill no">未覆盖</span></td><td>67.33–67.93</td><td>63.45</td><td>6.58</td><td>5.64*</td></tr>
+<tr data-visual="yes"><td>A340-600</td><td><span class="pill yes">已覆盖</span></td><td>74.77–75.36</td><td>63.45</td><td>6.58</td><td>5.64*</td></tr>
+<tr data-visual="yes"><td>A350-900</td><td><span class="pill yes">已覆盖</span></td><td>66.61–66.80</td><td>64.75</td><td>4.63</td><td>5.96</td></tr>
+<tr data-visual="no"><td>A350-1000</td><td><span class="pill no">未覆盖</span></td><td>73.59–73.79</td><td>64.75</td><td>4.63</td><td>5.96</td></tr>
+<tr data-visual="yes"><td>A350F</td><td><span class="pill yes">已覆盖</span></td><td>70.42–70.61</td><td>64.75</td><td>4.63</td><td>5.96</td></tr>
+<tr data-visual="yes"><td>A380-800</td><td><span class="pill yes">已覆盖</span></td><td>72.57–72.73</td><td>79.75</td><td>4.97</td><td>7.14</td></tr>
+<tr data-visual="yes"><td>B747-400</td><td><span class="pill yes">已覆盖</span></td><td>70.67</td><td>64.44–64.92</td><td>7.75</td><td>6.50</td></tr>
+<tr data-visual="no"><td>B757-200</td><td><span class="pill no">未覆盖</span></td><td>47.32</td><td>38.05</td><td>5.89</td><td>3.76</td></tr>
+<tr data-visual="yes"><td>B757-200F</td><td><span class="pill yes">已覆盖</span></td><td>47.32</td><td>38.05</td><td>5.89</td><td>3.76</td></tr>
+<tr data-visual="no"><td>B757-300</td><td><span class="pill no">未覆盖</span></td><td>54.43</td><td>38.06</td><td>5.89</td><td>3.76</td></tr>
+<tr data-visual="no"><td>B767-200</td><td><span class="pill no">未覆盖</span></td><td>48.51</td><td>47.57</td><td>4.55</td><td>5.03</td></tr>
+<tr data-visual="no"><td>B767-200ER</td><td><span class="pill no">未覆盖</span></td><td>48.51</td><td>47.57</td><td>4.55</td><td>5.03</td></tr>
+<tr data-visual="no"><td>B767-300</td><td><span class="pill no">未覆盖</span></td><td>54.94</td><td>47.57</td><td>4.55</td><td>5.03</td></tr>
+<tr data-visual="no"><td>B767-300ER</td><td><span class="pill no">未覆盖</span></td><td>54.94</td><td>47.57</td><td>4.55</td><td>5.03</td></tr>
+<tr data-visual="no"><td>B767-300F</td><td><span class="pill no">未覆盖</span></td><td>54.94</td><td>47.57</td><td>4.55</td><td>5.03</td></tr>
+<tr data-visual="no"><td>B767-400ER</td><td><span class="pill no">未覆盖</span></td><td>61.37</td><td>51.92</td><td>4.56</td><td>5.03</td></tr>
+<tr data-visual="no"><td>B777-200</td><td><span class="pill no">未覆盖</span></td><td>63.73</td><td>60.93</td><td>5.89</td><td>6.20</td></tr>
+<tr data-visual="yes"><td>B777-200ER</td><td><span class="pill yes">已覆盖</span></td><td>63.73</td><td>60.93</td><td>5.89*</td><td>6.20*</td></tr>
+<tr data-visual="yes"><td>B777-300</td><td><span class="pill yes">已覆盖</span></td><td>73.86</td><td>60.93</td><td>5.89</td><td>6.20</td></tr>
+<tr data-visual="no"><td>B777-200LR</td><td><span class="pill no">未覆盖</span></td><td>63.73</td><td>64.80</td><td>5.89</td><td>6.20</td></tr>
+<tr data-visual="yes"><td>B777-300ER</td><td><span class="pill yes">已覆盖</span></td><td>73.86</td><td>64.80</td><td>5.89</td><td>6.20</td></tr>
+<tr data-visual="no"><td>B777F</td><td><span class="pill no">未覆盖</span></td><td>63.73</td><td>64.80</td><td>5.89</td><td>6.20</td></tr>
+<tr data-visual="yes"><td>B787-8</td><td><span class="pill yes">已覆盖</span></td><td>56.72</td><td>60.12</td><td>5.41</td><td>5.77</td></tr>
+<tr data-visual="no"><td>B787-9</td><td><span class="pill no">未覆盖</span></td><td>62.81</td><td>60.12</td><td>5.41</td><td>5.77</td></tr>
+<tr data-visual="no"><td>B787-10</td><td><span class="pill no">未覆盖</span></td><td>68.30</td><td>60.12</td><td>5.41</td><td>5.77</td></tr>
+<tr data-visual="no"><td>MD-11</td><td><span class="pill no">未覆盖</span></td><td>61.20–61.60</td><td>51.97</td><td>8.50</td><td>6.00–6.02</td></tr>
+<tr data-visual="yes"><td>MD-11F</td><td><span class="pill yes">已覆盖</span></td><td>61.20–61.60</td><td>51.97</td><td>8.50</td><td>6.00–6.02</td></tr>
+</tbody></table><p id="nohits" hidden style="padding:18px">未找到匹配机型，请修改搜索词或筛选条件。</p></div>
+<p class="subtle">数据来自工程机型库。区间表示库内参考范围，* 表示沿用同系列参考值。视觉覆盖表示分类头能对该子型号打分，识别准确率需另行验证。</p>
+</div></section>
+<section id="performance">
+<div class="title"><span class="num">04</span><h2>如何看待验证结果</h2><p>模型验证、定位精度和接口联调分别统计</p></div>
+<div class="card scroller results" tabindex="0" role="region" aria-label="北京验证分区结果">
+<table><thead><tr><th>北京验证分区</th><th>评价对象</th><th>首轮结果</th></tr></thead>
+<tbody>
+<tr><td>整机定位</td><td>中心误差中位数 / 航向平均绝对误差</td><td>17 cm / 2.11°</td></tr>
+<tr><td>鼻轮精定位</td><td>轮组中心平面误差中位数 / P95</td><td>3.94 cm / 20.91 cm</td></tr>
+<tr><td>飞机检测</td><td>mAP50 / mAP50–95</td><td>0.804 / 0.431</td></tr>
+<tr><td>机型分类</td><td>视觉分类 Top-1 准确率</td><td>66.7%</td></tr>
+</tbody></table>
+</div>
+<div class="two audit">
+<article class="card padded">
+<div class="smallcap">ZHEC &nbsp;/&nbsp; avf-001 &nbsp;·&nbsp; 051、052</div>
+<h3>鄂州仿真抽测 · 鼻轮接地点</h3>
+<div class="metric">8.98% <span>52 / 579 个可评周期双轴达标</span></div>
+<p>两组共 900 个周期，579 个可评，527 个至少一轴超限。要求纵向和横向绝对误差均不超过 5 cm。</p>
+<div class="keyline"><span>纵向绝对误差 P95</span><b>10.83 cm</b></div><div class="track limit"><i style="--size:30.94%"></i></div>
+<div class="keyline"><span>横向绝对误差 P95</span><b>31.44 cm</b></div><div class="track limit"><i style="--size:89.83%"></i></div>
+<p class="subtle">两条横轴均为 0–35 cm，绿虚线标出 5 cm 门槛。P95 表示第 95 百分位数。</p>
+<div class="warn">4 cm 网格和 3.94 cm 的轮组中心误差中位数都不能证明接地点达标。外参、扫描时差和道面投影也会影响最终位置。</div>
+</article>
+<article class="card padded">
+<div class="smallcap">TRIAL29 &nbsp;/&nbsp; avf-002 &nbsp;·&nbsp; 0001</div>
+<h3>隔离回放 · 为什么没有确认机型</h3>
+<div class="metric">830 <span>次飞机检出均为 UNKNOWN</span></div>
+<p>900 圈扫描产生 725 次鼻轮框、440 次接地点实测和 404 次速度观测。机型拒识原因按飞机检出次数统计。</p>
+<div class="keyline"><span>几何特征不足</span><b>714 · 86.0%</b></div><div class="track"><i style="--size:86.02%;--color:#397499"></i></div>
+<div class="keyline"><span>视觉未覆盖全部候选</span><b>61 · 7.3%</b></div><div class="track"><i style="--size:7.35%;--color:#5373a5"></i></div>
+<div class="keyline"><span>机型库内无匹配</span><b>55 · 6.6%</b></div><div class="track"><i style="--size:6.63%;--color:#8199ad"></i></div>
+<p class="subtle">10 Hz 扫描对应 20 Hz 结果流，1,800 条记录含 900 个空周期。标定未核准，本例只验证接口和预览观测，未评价定位精度。</p>
+</article>
+</div>
+<article class="card padded end"><h3>下一轮建议 · 尚未执行</h3>
+<ol><li>扩充视觉分类训练集，优先覆盖当前缺失的 21 个子型号。</li><li>增强机翼、机尾等部位不可见时的轮廓识别，验证不同距离和遮挡条件下能否保留正确候选。</li><li>用独立多机型架次验证整条识别链。定位另行复核外参、逐点运动补偿和轮轴投影，报告两轴最大误差、超限次数和有效率。</li></ol>
+<details><summary>查看资料来源与版本</summary>
+<p>本页整理自 AVFusion 工程已有材料，数据截至 2026-12-30。首轮训练划分为 <code>split-1b4b9ecd8487</code>。首轮定位抽测以 5 Hz 记录，Trial29 使用 20 Hz 虚拟时钟，两个阶段的统计口径不同。</p>
+<p>训练记录见 <code>管理/首轮实验报告.md</code>、<code>算法/Model/Centerpoint/</code> 与 <code>算法/Model/YOLO/train.py</code>。分类策略及参考尺寸见 <code>管理/PlaneLib验证报告.md</code> 和 <code>算法/PlaneLib/catalog.json</code>。</p>
+<p>权重清单为 <code>avf-001.json</code> 与 <code>avf-002.json</code>。首例预览记录见 <code>算法/src/接口/Trial29/infer.md</code>，运行号 <code>run-d5f0b2ae49fb4686</code>。页面仅包含说明和汇总数据，不连接 Redis，也不调用模型。</p>
+</details></article>
+</section>
+</main>
+<footer class="wrap"><span>AVFusion &nbsp;/&nbsp; 训练设计与验证说明 &nbsp;·&nbsp; 2026-12-30</span><a href="#top">返回顶部 ↑</a></footer>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const tabs=all('[role=tab]');
+function showTab(i,focus=false){
+ tabs.forEach((t,j)=>{const selected=i===j;t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!selected});
+ if(focus)tabs[i].focus();
+}
+tabs.forEach((t,i)=>{
+ t.onclick=()=>showTab(i);
+ t.onkeydown=e=>{const next={ArrowUp:i-1,ArrowLeft:i-1,ArrowRight:i+1,ArrowDown:i+1,Home:0,End:3}[e.key];
+ if(next!==undefined){e.preventDefault();showTab((next+4)%4,true)}}
+});showTab(0);
+const planes=all('#planes tbody tr');
+function filterRows(){
+ const query=$('#search').value.trim().toUpperCase().replace(/[\s-]/g,''),choice=$('#filter').value;
+ let count=0;
+ planes.forEach(row=>{row.hidden=!row.cells[0].textContent.replace(/-/g,'').includes(query)||(choice!=='all'&&choice!==row.dataset.visual);if(!row.hidden)count++});
+ $('#nohits').hidden=count!==0;$('#count').textContent='显示 '+count+' 项';$('.scroller').scrollTop=0;
+}
+$('#search').oninput=filterRows;$('#filter').onchange=filterRows;
+const links=all('nav a'),sects=all('main section');
+function spy(){
+ let i=0;sects.forEach((s,n)=>{if(s.getBoundingClientRect().top<145)i=n});
+ links.forEach((a,k)=>a.classList.toggle('on',k===i));
+}
+window.addEventListener('scroll',spy,{passive:true});spy();
+window.addEventListener('beforeprint',()=>{all('details').forEach(d=>{d.dataset.opened=String(d.open);d.open=true});$('#nohits').hidden=true});
+window.addEventListener('afterprint',()=>{all('details').forEach(d=>d.open=d.dataset.opened==='true');filterRows()});
+</script>
+</body></html>

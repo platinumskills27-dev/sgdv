@@ -1,0 +1,47 @@
+{
+  "schema": "vdgs.bilateral-full-frame-review.v1",
+  "selected_sha256": "eaf7feae8fc1ddde1a8efc91fa9d56cdd13ba48496ab53bb67e88d9b5a1374e0",
+  "baseline_script_sha256": "d898110187f417c4e43451fb9202d445c772b935bbd87d389375917f237746b2",
+  "baseline_config_sha256": "2d60b20e94808b3bd3906d6515f81cdf5ac297a59949cb8b418cb198b31dadda",
+  "origin_px": [
+    0,
+    0
+  ],
+  "roi_size": [
+    1280,
+    720
+  ],
+  "prior_origin_px": [
+    360,
+    312
+  ],
+  "prior_roi_size": [
+    540,
+    258
+  ],
+  "eligible": "Original scan out of bounds AND local recheck and remote recovery agree on rejection AND no published calibration",
+  "method": "full_frame_bilateral_crossbar_seed_original_fit_three_disjoint_fixed_rgb_medians",
+  "trial_first": "0083",
+  "single_pass": true,
+  "frames_and_decisions": "All prior frame groups and gates. One independent candidate from the full-frame seven-frame median per group, used only to replace stripe coarse location. Unchanged vision.solve bytecode, original stripe sample grid, original peak search, fit, count-only match and all geometric checks. No frame, template, seed or result fallback. Fixed output +18.",
+  "cue": {
+    "search_forward_m": [
+      20.0,
+      95.0
+    ],
+    "grid_m": 0.025,
+    "arm_abs_m": [
+      0.4,
+      1.4
+    ],
+    "arm_grid_m": 0.05,
+    "background_offset_m": 0.45,
+    "min_yellow_exclusive": 6.0,
+    "min_contrast_exclusive": 10.0,
+    "local_peak_radius_m": 0.85,
+    "required_peak_ratio": 1.5,
+    "max_fit_delta_m": 0.85,
+    "criterion": "Single global maximum of weaker of two arm median chroma contrasts. Earliest grid point breaks ties inside the same local peak. Require both arms, no edge peak and strict ratio above the strongest distinct response more than 0.85 m away. No alternative candidate. Chroma = (R+G)/2 - B. Contrast background combines forward and backward offset samples equally."
+  },
+  "prior_pilot_method_sha256": "0588f6200d44868e37a1780dc228b1105ca231bb56ec31a8cd0f8a43d6cedc99"
+}

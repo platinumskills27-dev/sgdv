@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-sRTTd7hb9Qmq6JpqeB6tsFVAR7jb5iQ7+rrzVAGCV4U='; style-src 'self' 'unsafe-inline'; img-src blob:; base-uri 'none'; form-action 'none'">
+  <title>机位线模板编辑 · ZBAA 北京首都机场</title>
+  <style>:root{
+  --ink:#172f40;--muted:#597083;--teal:#006d63;--pale:#e4f4ef;--rule:#d9e2e7;
+  --navy:#102a3c;--gold:#ffc951;--cyan:#49e2d2;--red:#ac392e;
+  font:14px/1.55 system-ui,"Noto Sans CJK SC","Microsoft Yahei",sans-serif;color:var(--ink);
+  background:#f1f5f7;font-variant-numeric:tabular-nums
+}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{min-height:100vh}a{text-decoration:none;color:inherit}
+input,button,select,.btn{font:inherit;color:inherit;border:1px solid #cbd8df;background:white;border-radius:7px;padding:8px 12px;min-width:0;max-width:100%}
+input,select{height:40px;width:100%}input[type=checkbox]{height:16px;width:16px;accent-color:var(--teal);vertical-align:middle}
+button,select,.btn{cursor:pointer}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:550;line-height:1.5}
+button:hover:not(:disabled),.btn:hover{border-color:#509892;color:var(--teal)}
+button:disabled{opacity:.45;cursor:default}
+button.primary,.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.primary:hover:not(:disabled),.primary:hover{background:#00554f;color:white}
+:focus-visible{outline:3px solid #38b9a6;outline-offset:2px}
+[hidden]{display:none!important}
+header{background:white;border-bottom:1px solid var(--rule)}
+header>div,main{width:min(1540px,95%);margin:auto}
+header>div,.row,.actions,.brand,nav,.top,.heading,.label,.fieldline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div{min-height:69px;gap:36px}
+.brand{font-weight:750;font-size:16px;letter-spacing:.4px}
+.brand svg{height:34px;width:34px}
+.brand span{border-left:1px solid var(--rule);padding-left:11px;font-size:14px;letter-spacing:1px}
+nav{gap:6px}nav a{padding:9px 16px;border-radius:7px;font-weight:550;color:var(--muted)}
+nav a[aria-current],nav a:hover,button[aria-pressed=true]{color:var(--teal);background:var(--pale);border-color:#80bdb5}
+.local{margin-left:auto;color:var(--muted);font-size:12px}.local:before{content:"";display:inline-block;background:#1b9774;width:7px;height:7px;border-radius:50%;margin-right:7px}
+main{padding:22px 0 28px}.heading,.top,.label{justify-content:space-between}
+.heading{margin-bottom:19px}
+h1{font-size:24px;font-weight:680;letter-spacing:.5px}h2{font-size:16px}h3{font-size:14px}
+p,.hint,small{color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.heading p{margin-top:3px}.actions{gap:8px}.actions>*{white-space:nowrap}
+.grid{display:grid;gap:18px;align-items:start;grid-template-columns:minmax(0,1.6fr) minmax(345px,1fr)}
+.grid.video{grid-template-columns:minmax(0,1fr) clamp(335px,27vw,415px)}
+.stack{display:grid;gap:16px;min-width:0}.panel{border:1px solid var(--rule);border-radius:12px;background:white;min-width:0;overflow:hidden;box-shadow:0 2px 3px #0e2d3e04}
+.pad,.top{padding:16px 19px}.top+.pad{padding-top:0}
+.field{display:grid;gap:6px;min-width:0;flex:1}.label,label{font-size:13px;font-weight:550}
+.fieldline{align-items:flex-end;gap:12px;flex-wrap:nowrap}
+.top .badge,.badge,.number{display:inline-block;background:var(--pale);color:var(--teal);font:600 12px/1.55 system-ui;padding:4px 9px;border-radius:5px}
+.number{margin-right:6px}.quiet{background:none;border:0;font-size:12px;color:var(--teal);padding:5px}.danger{color:var(--red)}
+.error,.notice,.warning{border-radius:7px;padding:10px 13px;background:var(--pale);color:var(--teal);font-size:13px;overflow-wrap:anywhere}
+.error{background:#fff1ee;color:var(--red)}.warning{background:#fff6df;color:#8b5214}
+#message{margin-bottom:13px}#message:empty{display:none}
+.figure{background:var(--navy);line-height:0}.figure svg{width:100%;height:auto}
+.legend{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 18px;font-size:12px;color:#b2cbda;line-height:1.6;background:var(--navy)}
+.legend span:before{content:"";display:inline-block;width:15px;height:3px;vertical-align:middle;background:var(--gold);margin-right:6px}
+.legend span.cyan:before{background:var(--cyan)}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}th,td{padding:10px 17px;border-top:1px solid #e7eef1}th{font-size:12px;background:#f6f9fb;color:var(--muted);font-weight:500}
+td:last-child{overflow-wrap:anywhere}td:not(:last-child),th{white-space:nowrap}
+tr[data-i]{cursor:pointer}tr[data-i]:hover,tr.selected{background:#ebf7f4}tr.selected td:first-child{box-shadow:inset 3px 0 var(--teal)}
+td button{color:var(--teal);font-weight:700;border:none;background:none;padding:1px 3px}
+.scroll{overflow:auto;max-height:40vh}
+.segment{display:flex;gap:5px}.segment button{padding:8px 11px;flex:1;white-space:nowrap}
+.space{margin-top:15px}.line{border-top:1px solid var(--rule);margin:17px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;overflow:auto;max-height:265px}
+.chips button{font-size:12px;padding:5px 9px;max-width:100%;overflow-wrap:anywhere}
+.chips button[aria-pressed=true]:before{content:"✓";color:var(--teal)}
+#custom{flex:1}.wide{width:100%}.spacer{flex:1}
+.mono{font-family:ui-monospace,monospace}
+#stage{position:relative;background:#091c2b;overflow:hidden;isolation:isolate}
+#canvas{display:block;width:100%;aspect-ratio:16/9;touch-action:none;cursor:crosshair;outline-offset:-3px}
+.empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:17px;color:white;text-align:center;background:radial-gradient(ellipse at center,#1b4356 0%,#102b3e 80%)}
+.empty p{color:#b8cfdb}.empty svg{width:92px;height:70px}.empty strong{font-size:18px}
+#stage.drag{outline:3px dashed var(--cyan);outline-offset:-6px}
+.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 14px;border-top:1px solid var(--rule)}
+.toolbar button,.small{font-size:12px;padding:6px 10px}
+.toolbar input[type=range]{flex:1;min-width:70px;padding:0;height:24px;accent-color:var(--teal)}
+.toolbar .mono{font-size:12px;min-width:45px;text-align:center}
+#clock{font-size:12px;font-variant-numeric:tabular-nums}
+#frame{max-width:78px;height:32px;font-size:12px;padding:5px}
+#points{display:grid;gap:6px;margin:12px 0}
+#points button{display:flex;width:100%;min-height:42px;font-size:13px;justify-content:flex-start;text-align:left}
+#points b{font:700 14px ui-monospace,monospace;width:21px;color:var(--teal)}
+#points small{margin-left:auto;font:12px ui-monospace,monospace}
+#source{overflow-wrap:anywhere;max-width:70%;font-size:12px;color:var(--muted)}
+#stamp{max-height:145px}#stamp svg{max-height:144px}
+#check{font-size:12px;margin-top:9px}#review{display:flex;align-items:flex-start;gap:7px}#review input{flex:none}
+footer{font-size:12px;color:var(--muted);padding:15px 0}
+@media(max-width:1000px){
+.grid,.grid.video{grid-template-columns:minmax(0,1fr)}
+header>div{gap:12px;padding:10px 0}.local{display:none}.grid.video .stack:last-child{display:flex;flex-wrap:wrap;align-items:start}.grid.video .stack:last-child>.panel{flex:1 1 322px}
+}
+@media(max-width:600px){
+header>div,main{width:94%}.pad,.top{padding:13px}.heading{gap:12px}nav a{padding:6px 9px;font-size:13px}
+.actions{gap:6px}.actions>*{padding:7px 10px;font-size:13px}.fieldline{flex-wrap:wrap}.field{min-width:114px}
+th,td{padding:8px 7px}.scroll{max-height:46vh}.empty{gap:6px}.empty svg{height:41px}.empty strong{font-size:15px}.empty p{font-size:11px}.grid{gap:12px}
+}
+</style>
+</head>
+<body>
+<header><div id="brand"></div></header>
+<main id="editor">
+  <div class="heading">
+    <div><h1>机位线模板编辑</h1><p>以靠航站楼的 T 形交点为原点，沿中心线向机坪方向量取距离。</p></div>
+    <div class="actions">
+      <button id="open">打开 JSON</button><input id="input" type="file" accept=".json,application/json" hidden>
+      <button id="png">导出样图</button><button id="save">保存模板 JSON</button>
+      <button class="primary" id="use">用于关键帧标注 →</button>
+    </div>
+  </div>
+  <div id="message" role="status"></div>
+  <datalist id="gates"></datalist>
+  <div class="grid">
+    <div class="stack">
+      <section class="panel">
+        <div class="pad fieldline">
+          <label class="field" style="flex:2">从已有样式编辑<select id="layout"></select></label>
+          <div class="field"><label for="lookup">按机位查找</label><input list="gates" id="lookup" placeholder="如 G336"></div>
+          <button id="new">＋ 新建</button>
+        </div>
+        <div id="chart" class="figure"></div>
+        <div class="legend"><b>← 航站楼</b><span>机位线</span><span class="cyan">当前编辑</span><b>机坪 →</b></div>
+        <div class="pad fieldline">
+          <label class="field">模板名称<input id="name" maxlength="70" placeholder="为这套机位线命名"></label>
+          <span class="hint" id="state"></span>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="top"><h2>停止线明细　<span class="badge" id="count"></span></h2><button class="small" id="add">＋ 增加停止线</button></div>
+        <div id="rows" class="scroll"></div>
+      </section>
+    </div>
+    <section class="panel">
+      <div class="top"><h2><span class="number" id="index"></span>编辑停止线</h2><div class="actions"><button class="quiet" id="undo">撤销</button><button class="quiet danger" id="remove">删除此线</button></div></div>
+      <div class="pad">
+        <div class="fieldline">
+          <label class="field">距端点 / m<input id="distance" type="number" min="0" step="any" required></label>
+          <label class="field">单侧长度 / m<input id="width" type="number" min="0" step="any" required></label>
+        </div>
+        <div class="space field"><label>横线方向</label>
+          <div class="segment" id="side"><button data-side="both">双侧贯通</button><button data-side="left">左侧</button><button data-side="right">右侧</button></div>
+          <p id="guide"></p>
+        </div>
+        <div id="invalid" class="error space" hidden></div>
+        <div class="line"></div>
+        <div class="label"><h3>适用机型　<span id="nplanes" class="hint"></span></h3><button class="quiet" id="clear">清空选择</button></div>
+        <p>可多选。再次点击取消，留空表示无机型文字。</p>
+        <div class="chips" id="planes"></div>
+        <div class="row space"><input aria-label="自定义机型" id="custom" placeholder="输入机型，多个可用空格分开"><button id="append">添加机型</button></div>
+        <div class="line"></div>
+        <p>点击样图上的横线或下方表格切换编辑对象。保存时生成独立模板，原库和关联机位保持不变。</p>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="presets.js"></script>
+<script>"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[<>&"']/g, ch => ({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"})[ch]);
+const airport=presets.airport;
+const gate = s => airport==='ZBAA' && /^\d+$/.test(s.trim()) ? 'G'+s.trim() : s.trim().toUpperCase();
+const clone = v => structuredClone(v);
+const list = s => s.trim().split(/[\s,，、;；]+/u).filter(Boolean);
+const fmt = x => Number(x.toFixed(5)).toString();
+const sideName = r => r.y_range_m[0] === 0 ? '左侧' : r.y_range_m[1] === 0 ? '右侧' : '贯通';
+const message = (text='',kind='notice') => {
+  $('message').className=kind;
+  $('message').textContent=text;
+};
+function guard(fn) {
+  return async (...args) => {
+    try { await fn(...args); }
+    catch(err) { message(err.message,'error'); }
+  };
+}
+function download(name,blob){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=name;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function saveJSON(name,data){
+  download(name,new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+}
+function requireValue(ok,message){ if(!ok) throw Error(message); }
+function validGate(id){
+  if(airport==='ZHEC') requireValue(/^\d{1,30}[LR]?$/.test(id),'请输入花湖机位号，例如 105 或 216L。');
+  else requireValue(/^[A-Z][A-Z0-9_-]{0,30}$/.test(id),'请输入首都机位号，例如 G336。纯数字会自动加 G。');
+}
+function checkLayout(obj) {
+  const rows=obj?.stop_lines;
+  requireValue(Array.isArray(rows) && rows.length>0,'至少需要一条 T 形首线。');
+  requireValue(JSON.stringify(obj.centerline_start_m)==='[0,0]' && JSON.stringify(obj.centerline_direction)==='[1,0]','机位系须从 [0,0] 沿 +X 延伸。');
+  rows.forEach((r,i)=>{
+    requireValue(r?.id===i+1 && typeof r.aircraft==='string','请使用从 1 开始的连续编号和机型文本。');
+    requireValue(Number.isFinite(r.x_m) && r.x_m<Number.MAX_SAFE_INTEGER && (i===0 ? r.x_m===0 : r.x_m>rows[i-1].x_m),'S1 须为 0 m，其他停止线距离须大于零且不能重复。');
+    const y=r.y_range_m;
+    requireValue(Array.isArray(y) && y.length===2 && y.every(v=>Number.isFinite(v)&&Math.abs(v)<Number.MAX_SAFE_INTEGER) && y[0]<y[1] && y[0]<=0 && y[1]>=0 && (i>0 || y[0]*y[1]<0),'横线必须接触中心线，T 形首线须向两侧延伸。');
+  });
+}
+function checkAirport(obj){
+  const owner=obj?.airport || obj?.source?.airport;
+  requireValue(!owner || owner===airport,'文件所属机场与当前机场 '+airport+' 不一致。');
+  const scene=obj?.source?.scene;
+  requireValue(!scene || scene===presets.stand_library.source.scene,'机位库所属机场与当前机场 '+airport+' 不一致。');
+}
+function checkLibrary(lib){
+  checkAirport(lib);
+  requireValue(lib?.unit==='m' && lib.layouts && lib.stands && Object.keys(lib.layouts).length,'请打开以米为单位的机位线模板或 stand_library.json。');
+  for(const [id,layout] of Object.entries(lib.layouts)){
+    requireValue(/^[a-zA-Z0-9_-]{1,100}$/.test(id) && !Object.hasOwn(Object.prototype,id),'模板 ID 无效。');
+    checkLayout(layout);
+    requireValue(lib.layout_names?.[id]===undefined || typeof lib.layout_names[id]==='string','模板名称无效。');
+  }
+  for(const [stand,v] of Object.entries(lib.stands)){
+    validGate(stand);
+    requireValue(Object.hasOwn(lib.layouts,v?.layout_id),'机位 '+stand+' 引用了缺失的模板。');
+  }
+}
+function makeLayout(rows){
+  return {centerline_start_m:[0,0],centerline_direction:[1,0],stop_lines:clone(rows)};
+}
+function pack(id,name,layout) {
+  return {version:2,unit:'m',source:{kind:'manual_template',airport},layouts:{[id]:layout},layout_names:{[id]:name},stands:{}};
+}
+async function sha(bytes){
+  requireValue(window.crypto?.subtle,'请用本地文件、localhost 或 HTTPS 打开。');
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+}
+async function makeTemplate(name,rows) {
+  const obj=makeLayout(rows);
+  checkLayout(obj);
+  requireValue(name.trim(),'请填写模板名称。');
+  const hash=await sha(new TextEncoder().encode(JSON.stringify([name.trim(),obj])));
+  return pack('manual_'+hash.slice(0,20),name.trim(),obj);
+}
+let library=clone(presets.stand_library);
+let names={};
+// Earlier unscoped templates only existed for Beijing.
+const customStore='vdgs.manual.templates.v1'+(airport==='ZBAA'?'':'.'+airport);
+function refreshLibrary(selected){
+  const counts={},gates={};
+  for(const [key,v] of Object.entries(library.stands)){
+    (gates[v.layout_id]??=[]).push(key);
+  }
+  const ids=Object.keys(library.layouts).sort((a,b)=>
+    library.layouts[b].stop_lines.length-library.layouts[a].stop_lines.length ||
+    (gates[b]?.length||0)-(gates[a]?.length||0) || a.localeCompare(b));
+  const options=[];
+  names={};
+  for(const id of ids){
+    const n=library.layouts[id].stop_lines.length;
+    const code=String(n).padStart(2,'0')+String.fromCharCode(65+(counts[n]||0));
+    const named=library.layout_names?.[id];
+    if(!named) counts[n]=(counts[n]||0)+1;
+    names[id]=named || code+' · '+n+' 条停止线';
+    const links=gates[id]||[];
+    const codeTag=named?' · '+n+' 条 · '+id.slice(-5):'';
+    const usage=links.length===1?links[0]:links.length?links[0]+' 等 '+links.length+' 个机位':'自定义';
+    options.push(new Option(names[id]+codeTag+'　'+usage,id));
+  }
+  $('layout').replaceChildren(...options);
+  $('layout').value=Object.hasOwn(library.layouts,selected)?selected:ids[0];
+  $('gates').replaceChildren(...Object.keys(library.stands).sort().map(key=>new Option(key,key)));
+}
+function merge(lib){
+  checkLibrary(lib);
+  for(const [id,obj] of Object.entries(lib.layouts)){
+    if(Object.hasOwn(library.layouts,id)) {
+      const signature=o=>JSON.stringify(o.stop_lines.map(r=>[r.id,r.x_m,...r.y_range_m,r.aircraft]));
+      requireValue(signature(obj)===signature(library.layouts[id]),'同一模板 ID 对应不同内容，请先另存为新模板。');
+    }
+  }
+  Object.assign(library.layouts,clone(lib.layouts));
+  Object.assign(library.stands,clone(lib.stands));
+  for(const id of Object.keys(lib.layouts))if(lib.layout_names?.[id]) (library.layout_names??={})[id]=lib.layout_names[id];
+  return Object.keys(lib.layouts)[0];
+}
+function remember(lib){
+  const id=merge(lib);
+  try {
+    const stored=JSON.parse(localStorage.getItem(customStore)||'{}');
+    stored[id]=lib;
+    localStorage.setItem(customStore,JSON.stringify(stored));
+    return true;
+  } catch { return false; }
+}
+function start(){
+  const isEditor=!!$('editor');
+  $('brand').innerHTML=`<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#0a3646"/><path d="M7 9H29M18 9V30M10 16H18M10 23H18" fill="none" stroke="#ffce56" stroke-width="3"/></svg>VDGS <span>${airport} · ${presets.name}</span></div>
+  <nav><a href="editor.html" ${isEditor?'aria-current="page"':''}>模板编辑</a><a href="annotate.html" ${!isEditor?'aria-current="page"':''}>关键帧标注</a><a href="stand_library.html">机位线图册 ↗</a></nav>
+  <div class="local">本地处理 · 文件不上传</div>`;
+  checkLibrary(library);
+  try{
+    for(const obj of Object.values(JSON.parse(localStorage.getItem(customStore)||'{}'))) merge(obj);
+  } catch { message('本地模板缓存不可用，仍可使用 JSON 导入和保存。','warning'); }
+  let id=library.stands[presets.example].layout_id;
+  if(location.hash.startsWith('#template=')){
+    try {
+      const incoming=JSON.parse(decodeURIComponent(location.hash.slice(10)));
+      requireValue(incoming?.source?.kind==='manual_template' && !Object.keys(incoming.stands).length,'无效的模板链接。');
+      id=merge(incoming);
+    } catch { message('模板链接无效，请重新打开配置文件。','error'); }
+  }
+  refreshLibrary(id);
+}
+async function readJSON(file){
+  requireValue(file && file.size<=8*1024*1024,'请选择不超过 8 MB 的 JSON 配置。');
+  try {return JSON.parse((await file.text()).replace(/^\uFEFF/,''));}
+  catch {throw Error('无法解析 JSON，请检查文件内容。');}
+}
+function picker(id,fn){
+  $(id).onchange=guard(async e=>{
+    const file=e.target.files[0];
+    e.target.value='';
+    if(file) await fn(file);
+  });
+}
+function chart(rows,active=-1){
+  const W=880,H=304,mid=163,l=69;
+  const end=Math.max(4,rows.at(-1).x_m+1.35);
+  const half=Math.max(1.52,...rows.flatMap(r=>r.y_range_m.map(Math.abs)));
+  const scale=Math.min((W-l-53)/end,97/half);
+  const x=v=>l+v*scale, y=v=>mid-v*scale;
+  const step=Math.max(1,Math.ceil(32/scale));
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="停止线平面样图" font-family="system-ui,Noto Sans CJK SC,sans-serif">
+    <rect width="100%" height="100%" fill="#102a3c"/>`;
+  for(let j=0;j<=end;j+=step){
+    svg+=`<path d="M${x(j)} 54V272" stroke="#355465" stroke-dasharray="3 5"/><text x="${x(j)}" y="289" fill="#9eb9c6" font-size="13" text-anchor="middle">${j}</text>`;
+  }
+  svg+=`<path d="M${l} ${mid}H${x(end)}" stroke="#ffcc53" stroke-width="8"/>
+    <path d="M${x(end)} ${mid}H822" stroke="#ffcc53" stroke-dasharray="10 8" stroke-width="5" opacity=".62"/>
+    <g fill="#ffcc53" font-size="16"><text x="835" y="169">+X</text><text x="14" y="80">+Y</text></g>
+    <text x="840" y="289" fill="#b5cdd7" font-size="14">m</text>`;
+  const minGap=Math.min(...rows.slice(1).map((r,i)=>(r.x_m-rows[i].x_m)*scale));
+  for(const [i,r] of rows.entries()){
+    const a=x(r.x_m),color=active===i?'#54ebd2':'#ffcc53';
+    const text=i===active||minGap>36 || (!i && active<0);
+    svg+=`<g data-line="${i}" style="cursor:pointer"><title>S${r.id} · ${fmt(r.x_m)} m　${esc(r.aircraft)}</title>
+      <path d="M${a} ${y(r.y_range_m[1])} V${y(r.y_range_m[0])}" stroke="${color}" stroke-width="9"/>
+      <rect x="${a-15}" y="4" width="30" height="255" fill="transparent"/>`;
+    if(text) svg+=`<text text-anchor="middle" x="${a}" y="24" font-size="17" font-weight="650" fill="${color}">S${r.id}</text>`;
+    if(minGap>78 || active===i) svg+=`<text text-anchor="middle" x="${a}" y="45" font-size="14" fill="#deebf1">${r.x_m.toFixed(2)} m</text>`;
+    svg+='</g>';
+  }
+  return svg+'</svg>';
+}
+function lineTable(rows,active=-1,editable=false){
+  return '<table><thead><tr><th>编号</th><th>距端点 / m</th><th>方向</th><th>适用机型</th></tr></thead><tbody>'+
+    rows.map((r,i)=>`<tr ${editable?'data-i="'+i+'"':''} class="${i===active?'selected':''}"><td>${editable?'<button>S'+r.id+'</button>':'S'+r.id}</td><td>${fmt(r.x_m)}</td><td>${sideName(r)}</td><td>${esc(r.aircraft)||'未标注'}</td></tr>`).join('')+'</tbody></table>';
+}
+
+"use strict";
+start();
+let rows=[],active=0,source='',dirty=false;
+const historyRows=[];
+const types=new Set();
+const busyLock=['save','use','png','add','append','clear','remove'];
+function push(){
+  if(source && $('name').value===names[source]){
+    $('name').value=library.layout_names?.[source]
+      ? names[source].slice(0,65)+' 副本'
+      : '基于 '+names[source].split(' · ')[0]+' 的模板';
+  }
+  historyRows.push({rows:clone(rows),active});
+  if(historyRows.length>100) historyRows.shift();
+  dirty=true;
+}
+function side(r){
+  return r.y_range_m[0]===0?'left':r.y_range_m[1]===0?'right':'both';
+}
+function setSide(r,s,w){
+  r.y_range_m=[s==='left'?0:-w,s==='right'?0:w];
+}
+function showInvalid(text){
+  $('invalid').hidden=!text;
+  $('invalid').textContent=text;
+  busyLock.forEach(id=>$(id).disabled=!!text);
+  $('remove').disabled=!!text||active===0;
+  $('planes').querySelectorAll('button').forEach(b=>b.disabled=!!text);
+  $('side').querySelectorAll('button').forEach(b=>b.disabled=!!text||active===0);
+  $('undo').disabled=!text&&!historyRows.length;
+  $('state').textContent=text?'输入待修正':dirty?'未保存的修改':'独立模板';
+}
+function paint(resetInputs=true){
+  const row=rows[active],s=side(row);
+  $('index').textContent='S'+row.id;
+  $('count').textContent=rows.length+' 条';
+  $('chart').innerHTML=chart(rows,active);
+  $('rows').innerHTML=lineTable(rows,active,true);
+  if(resetInputs){
+    $('distance').value=row.x_m;
+    $('width').value=Math.max(...row.y_range_m.map(Math.abs));
+  }
+  $('distance').disabled=active===0;
+  $('guide').textContent=active===0?'首线为 T 形横线，距离固定为 0 m，不能删除。':'面朝机坪方向区分左右。距离变更后自动重新编号。';
+  for(const b of $('side').children) b.setAttribute('aria-pressed',b.dataset.side===s);
+  const selected=list(row.aircraft);
+  $('nplanes').textContent=selected.length+' 项已选';
+  const buttons=[...types].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(type=>{
+    const btn=document.createElement('button');
+    btn.textContent=type;
+    btn.setAttribute('aria-pressed',selected.includes(type));
+    btn.onclick=()=>changeTypes(selected.includes(type)?selected.filter(x=>x!==type):[...selected,type]);
+    return btn;
+  });
+  $('planes').replaceChildren(...buttons);
+  showInvalid('');
+}
+function changeTypes(arr){
+  push();
+  rows[active].aircraft=[...new Set(arr)].join(' ');
+  paint();
+}
+function reset(id){
+  source=id||'';
+  $('layout').value=source;
+  rows=id?clone(library.layouts[id].stop_lines):[{id:1,x_m:0,y_range_m:[-1.52,1.52],aircraft:''}];
+  for(const obj of Object.values(library.layouts)) {
+    for(const row of obj.stop_lines) for(const item of list(row.aircraft)){
+      types.add(item);
+      const group=item.match(/^([A-Z0-9]+-)([0-9]+(?:\/[0-9]+)+)$/);
+      if(group)for(const variant of group[2].split('/'))types.add(group[1]+variant);
+    }
+  }
+  $('name').value=id?names[id]:'新建机位线';
+  $('custom').value='';
+  historyRows.length=0;
+  active=0;
+  dirty=false;
+  paint();
+}
+function canSwitch(){
+  return !dirty||confirm('切换将放弃当前未保存的修改。确定继续吗？');
+}
+function selectRow(idx){
+  if(!$('invalid').hidden){$('invalid').scrollIntoView({block:'nearest'});return;}
+  active=idx;paint();
+}
+$('rows').onclick=e=>{const tr=e.target.closest('[data-i]');if(tr)selectRow(+tr.dataset.i);};
+$('chart').onclick=e=>{const g=e.target.closest('[data-line]');if(g)selectRow(+g.dataset.line);};
+$('new').onclick=()=>{if(canSwitch()){message();$('lookup').value='';reset();$('name').select();}};
+$('layout').onchange=()=>{
+  if(!canSwitch()){$('layout').value=source;return;}
+  message();$('lookup').value='';reset($('layout').value);
+};
+$('lookup').onchange=()=>{
+  const key=gate($('lookup').value);
+  if(!key) return;
+  const id=library.stands[key]?.layout_id;
+  if(!id){message('未找到机位 '+key+'，可新建模板。','warning');return;}
+  if(canSwitch()){reset(id);$('lookup').value=key;message('已载入 '+key+' 的模板。');}
+  else $('lookup').value='';
+};
+$('lookup').onkeydown=e=>{if(e.key==='Enter')e.target.blur();};
+$('name').oninput=()=>{dirty=true;$('state').textContent='未保存的修改';};
+$('open').onclick=()=>$('input').click();
+picker('input',async file=>{
+  const lib=await readJSON(file);
+  checkLibrary(lib);
+  if(!canSwitch())return;
+  const id=merge(lib);
+  refreshLibrary(id);reset(id);$('lookup').value='';
+  message('已读取 '+file.name+'，包含 '+Object.keys(lib.layouts).length+' 个模板。');
+});
+function geometry(){
+  const x=$('distance').valueAsNumber,w=$('width').valueAsNumber;
+  dirty=true;
+  if(!Number.isFinite(w)||w<=0||w>=Number.MAX_SAFE_INTEGER){showInvalid('请输入大于零的横线单侧长度。');return;}
+  if(!Number.isFinite(x)||x>=Number.MAX_SAFE_INTEGER||(active!==0&&x<=0)||rows.some((r,i)=>i!==active&&r.x_m===x)){
+    showInvalid('请输入正距离，不能与已有停止线重合。');return;
+  }
+  const row=rows[active];
+  if(row.x_m!==x || Math.max(...row.y_range_m.map(Math.abs))!==w){
+    push();
+    if(row.x_m!==x) row.x_m=x;
+    if(Math.max(...row.y_range_m.map(Math.abs))!==w)setSide(row,side(row),w);
+    rows.sort((a,b)=>a.x_m-b.x_m);
+    rows.forEach((r,i)=>r.id=i+1);
+    active=rows.indexOf(row);
+  }
+  paint(false);
+}
+$('distance').oninput=geometry;
+$('width').oninput=geometry;
+$('side').onclick=e=>{
+  const s=e.target.dataset.side;
+  if(!s||active===0||s===side(rows[active]))return;
+  push();setSide(rows[active],s,$('width').valueAsNumber);paint();
+};
+$('add').onclick=()=>{
+  push();
+  const last=rows.at(-1);
+  const x=Number((last.x_m+2.5).toFixed(5));
+  rows.push({id:rows.length+1,x_m:x,y_range_m:[0,1.52],aircraft:''});
+  active=rows.length-1;paint();$('distance').select();
+  $('rows').scrollTop=$('rows').scrollHeight;
+};
+$('remove').onclick=()=>{
+  if(!active)return;
+  push();rows.splice(active,1);
+  rows.forEach((r,i)=>r.id=i+1);
+  active=Math.min(active,rows.length-1);paint();
+};
+$('undo').onclick=()=>{
+  if(!$('invalid').hidden){paint();return;}
+  if(historyRows.length){({rows,active}=historyRows.pop());dirty=true;paint();}
+};
+$('clear').onclick=()=>changeTypes([]);
+$('append').onclick=()=>{
+  const arr=list($('custom').value.toUpperCase());
+  if(!arr.length)return;
+  for(const item of arr)types.add(item);
+  changeTypes([...list(rows[active].aircraft),...arr]);$('custom').value='';
+};
+$('custom').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('append').click();};
+
+async function output(){
+  if($('custom').value.trim()) $('append').click();
+  requireValue($('invalid').hidden,'请先修正停止线参数。');
+  return await makeTemplate($('name').value,rows);
+}
+$('save').onclick=guard(async()=>{
+  const lib=await output(),id=Object.keys(lib.layouts)[0];
+  saveJSON(id+'.json',lib);
+  const cached=remember(lib);
+  refreshLibrary(id);source=id;dirty=false;paint();
+  message('已导出模板 JSON。'+(cached?'也可在本浏览器的模板列表里选择。':'请在标注页导入下载的文件。'));
+});
+$('use').onclick=guard(async()=>{
+  const lib=await output();
+  const target='annotate.html#template='+encodeURIComponent(JSON.stringify(lib));
+  remember(lib);
+  window.open(target,'_blank','noopener');
+  message('已将模板传给标注页。请另存 JSON 以便长期使用。');
+});
+$('png').onclick=guard(async()=>{
+  const lib=await output();
+  message('正在生成二维样图…');
+  const id=Object.keys(lib.layouts)[0],lines=lib.layouts[id].stop_lines;
+  const svg=chart(lines);
+  const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+  const im=new Image();
+  try {
+    im.src=url;await im.decode();
+    const canvas=document.createElement('canvas');
+    const ctx=canvas.getContext('2d');
+    ctx.font='15px sans-serif';
+    const details=lines.map(r=>{
+      const pieces=[''];
+      for(const token of Array.from(r.aircraft||'未标注')){
+        if(ctx.measureText(pieces.at(-1)+token).width>545)pieces.push('');
+        pieces[pieces.length-1]+=token;
+      }
+      return pieces;
+    });
+    const height=410+details.reduce((acc,p)=>acc+22*p.length+15,0);
+    requireValue(height<=8100,'样图过长，请缩短机型文字或先保存 JSON。');
+    canvas.width=1760;canvas.height=2*height;
+    ctx.scale(2,2);ctx.fillStyle='#102a3c';ctx.fillRect(0,0,880,height);
+    ctx.font='bold 21px sans-serif';ctx.fillStyle='white';ctx.fillText(lib.layout_names[id],25,34,545);
+    ctx.font='15px sans-serif';ctx.fillStyle='#bcd3e1';ctx.fillText('← 航站楼      平面样图 · m      机坪 →',590,33);
+    ctx.drawImage(im,0,55,880,304);
+    let y=390;
+    lines.forEach((r,i)=>{
+      ctx.fillStyle='#ffcc53';ctx.fillText('S'+r.id,30,y);
+      ctx.fillStyle='#dcecf5';ctx.fillText(fmt(r.x_m)+' m',93,y,105);ctx.fillText(sideName(r),208,y);
+      for(const line of details[i]){ctx.fillText(line,287,y);y+=22;}
+      y+=15;
+    });
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve));
+    requireValue(blob,'生成 PNG 失败。');
+    download(id+'.png',blob);message('已导出含机型与距离的二维样图。');
+  } finally {URL.revokeObjectURL(url);}
+});
+reset($('layout').value);
+
+window.addEventListener('beforeunload',e=>{
+  if(dirty){e.preventDefault();e.returnValue=true;}
+});
+</script>
+</body>
+</html>

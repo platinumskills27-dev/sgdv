@@ -1,0 +1,1 @@
+tar cf - *.py prep.sh bg.sh run.sh *.c 2>/dev/null | wellocean 'mkdir -p mingqi_workspace/VDGS/06_Scripts/dock; cd mingqi_workspace/VDGS/06_Scripts/dock; tar xf -'

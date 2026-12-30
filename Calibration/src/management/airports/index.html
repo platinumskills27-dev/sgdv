@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机位线库 · VDGS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f8;color:#142f3f;font:16px/1.6 system-ui,"Noto Sans CJK SC",sans-serif}
+main{width:min(980px,92%);margin:8vh auto}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,40px);margin:.2em 0}p{color:#506b76}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:24px;margin:32px 0}
+article{background:white;border:1px solid #d4e2e5;border-radius:16px;overflow:hidden}
+header{padding:24px;background:#123347;color:white;display:flex;justify-content:space-between;align-items:center}
+strong{font-weight:700;letter-spacing:2px;color:#126d65}header strong{color:#ffd15b}h2{font-size:21px}
+article p,nav,footer{margin:22px}nav,footer{display:flex;gap:10px;flex-wrap:wrap}a{display:inline-block;text-decoration:none;font-weight:600;color:#00675e}
+nav a{flex:1;white-space:nowrap;text-align:center;border-radius:8px;padding:10px;color:#075f59;background:#edf6f4}nav a:first-child{background:#006b62;color:white;flex-basis:100%}
+a:hover{text-decoration:underline}footer{justify-content:space-between;font-size:14px;border-top:1px solid #dae6e7;padding-top:16px}
+</style>
+<main>
+<strong>VDGS　/　CALIBRATION</strong>
+<h1>机位线库</h1>
+<p>按机场查找机位线、编辑停止线模板，或在原始视频帧上标记 T 形交点。</p>
+<section>
+<article>
+<header><h2>北京首都机场</h2><strong>ZBAA</strong></header>
+<p>397 个机位 · 11 种模板 · 1,380 条停止线<br>数字编号自动补 G，例如 105 对应 G105。</p>
+<nav><a href="ZBAA/Reg/StandLibrary/stand_library.html">打开机位线图册</a><a href="ZBAA/Reg/StandLibrary/editor.html">模板编辑</a><a href="ZBAA/Reg/StandLibrary/annotate.html">关键帧标注</a></nav>
+<footer><a href="ZBAA/Reg/StandLibrary/StandViews/">俯视图目录</a><a href="ZBAA/Reg/StandLibrary/stand_library.json">机位线 JSON</a><a href="ZBAA/Reg/StandLibrary/audit.csv">核对表</a><a href="ZBAA/Reg/StandLibrary/README.md">说明</a></footer>
+</article>
+<article>
+<header><h2>鄂州花湖机场</h2><strong>ZHEC</strong></header>
+<p>151 个机位 · 20 种模板 · 523 条停止线<br>保留原编号，例如 105、216L、216R。</p>
+<nav><a href="ZHEC/Reg/StandLibrary/stand_library.html">打开机位线图册</a><a href="ZHEC/Reg/StandLibrary/editor.html">模板编辑</a><a href="ZHEC/Reg/StandLibrary/annotate.html">关键帧标注</a></nav>
+<footer><a href="ZHEC/Reg/StandLibrary/StandViews/">俯视图目录</a><a href="ZHEC/Reg/StandLibrary/stand_library.json">机位线 JSON</a><a href="ZHEC/Reg/StandLibrary/audit.csv">核对表</a><a href="ZHEC/Reg/StandLibrary/README.md">说明</a></footer>
+</article>
+</section>
+<p>每个机场独立保存机位配置和俯视图。人工编辑后请下载 JSON 副本，复核后再更新正式库。</p>
+</main>
+</html>

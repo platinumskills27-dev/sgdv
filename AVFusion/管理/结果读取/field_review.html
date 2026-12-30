@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鄂州 346 · 现场识别复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#193740;font:16px/1.65 system-ui,sans-serif}main{margin:auto;max-width:1160px;padding:24px}header,.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}small{color:#496572}h1{font-size:26px;margin:4px 0}h2{font-size:18px;margin:0}.layout{display:grid;grid-template-columns:2.8fr 1fr;gap:16px;margin:16px 0}section,aside{background:white;border:1px solid #dfe7e7;border-radius:12px;padding:16px}canvas{display:block;border-radius:6px;width:100%;background:#14222b}input{width:100%;accent-color:#087e83}button{padding:6px 12px;border:1px solid #bbd2d3;color:#085860;background:#f8ffff;font:inherit;cursor:pointer;border-radius:8px}.num{font-size:25px;font-weight:700;color:#08656c}p{margin:8px 0}hr{border:none;border-top:1px solid #e4eaea;margin:15px 0}a{color:#0b636b}#tip{background:#fff4da;color:#754302;border-radius:8px;padding:10px}#time{font-variant-numeric:tabular-nums} @media(max-width:800px){.layout{grid-template-columns:1fr}main{padding:12px}}
+</style><main>
+<header><div><small>AVFusion　/　avf-001　/　2026-12-23　/　short</small><h1>鄂州 346　夜间进位识别复核</h1></div><a href="recognition.csv" download>下载 1,478 个周期的识别记录</a></header>
+<p>约 85.9 秒起连续跟踪到片尾。机型未确认。短焦检测器在全部采样帧中均未输出飞机框，当前识别依据来自激光雷达。</p>
+<div class="layout"><section><canvas width="1280" height="938" id="pic"></canvas>
+<input type="range" min="0" max="24" value="17" aria-label="关键帧" id="seek">
+<div class="bar"><button id="prev">上一帧</button><button id="next">下一帧</button><b id="time"></b></div>
+<p><small>青色十字为激光机鼻预测，黄色框为激光鼻轮候选的相机投影。共选取 25 帧，按原视频时间标示，间隔不等。</small></p></section>
+<aside><h2>当前帧</h2><small>模型输出</small><div class="num" id="label"></div><p id="info"></p><div id="tip"></div><hr>
+<h2>连续跟踪段</h2><div class="num">1,049 个周期</div><p>轨迹 ac-016 保持连续。1,018 个周期输出鼻轮候选框。</p><p>B777 共 845 次，未知共 204 次，未稳定识别到子型号。</p>
+<hr><h2>空机位误报</h2><p>前 50 秒仍有 143 个周期输出飞机轨迹。请查看开头的青色十字对应位置。</p></aside></div>
+<div class="bar"><button data-i="0">空机位</button><button data-i="9">侧向进场</button><button data-i="11">对正</button><button data-i="14">靠近</button><button data-i="17">停稳</button><button data-i="24">地勤作业</button></div>
+<p><small>本页展示识别输出和人工抽查。无独立真值，输出占比不代表准确率。未见真值时也不将候选框解释为有效的接地点。</small></p></main>
+<script>
+const samples=/*SAMPLES*/,el=id=>document.getElementById(id),c=el('pic').getContext('2d')
+let i=17,serial=0
+function show(n){
+ i=Math.max(0,Math.min(samples.length-1,n));const r=samples[i],img=new Image(),id=++serial
+ el('seek').value=i;el('time').textContent=r.video_s.toFixed(2)+' 秒　原帧 #'+r.video_frame
+ el('label').textContent=({UNKNOWN:'未知',NO_TRACK:'未锁定'})[r.label]||r.label
+ el('info').textContent=(r.track||'无轨迹')+'　·　'+(r.gear_box?'有鼻轮候选':'无鼻轮候选')
+ el('tip').textContent=i<5?'画面中未见目标飞机，留意错误输出。':i<10?'目标由左侧进入，早期轨迹和类别不稳定。':i>=17?'鼻轮框可对照前轮。停稳段机鼻预测明显偏左，类别待核实。':'已连续跟踪，机型仅来自雷达。'
+ img.onload=()=>{if(id!==serial)return;c.drawImage(img,0,0);c.lineWidth=3
+ if(r.nose){let x=r.nose[0]*1280/4096,y=r.nose[1]*938/3000;c.strokeStyle='#4dffec';c.beginPath();c.moveTo(x-13,y);c.lineTo(x+13,y);c.moveTo(x,y-13);c.lineTo(x,y+13);c.stroke()}
+ if(r.gear_projection){let [x,y,u,v]=r.gear_projection;c.strokeStyle='#ffd442';c.strokeRect(x*1280/4096,y*938/3000,(u-x)*1280/4096,(v-y)*938/3000)}}
+ img.src='data:image/jpeg;base64,'+r.pic
+}
+el('seek').oninput=e=>show(+e.target.value);el('prev').onclick=()=>show(i-1);el('next').onclick=()=>show(i+1)
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>show(+b.dataset.i))
+show(17)
+</script></html>

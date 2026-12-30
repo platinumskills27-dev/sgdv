@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AVFusion · 靠泊识别复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f6;color:#132c38;font:15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif}header{background:#102f3b;color:white}main,header>div{max-width:1340px;margin:auto;padding:20px 4%}header>div,.bar,.controls{display:flex;gap:13px;align-items:center;flex-wrap:wrap}header strong{font-size:23px;letter-spacing:.25px}header span{color:#aed6d7}header small{margin-left:auto}h1{font-size:25px;margin:4px 0 0}h2{font-size:16px;margin:0 0 10px}p{margin:6px 0 14px;color:#506574}button,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #c6d2d7;border-radius:7px;padding:6px 12px}button,select,input{cursor:pointer}button:hover{background:#edf7fa}button.on,#play{background:#11685e;color:white}section,article{background:white;padding:16px 20px;border:1px solid #dde5e8;border-radius:10px;margin:12px 0}.grid{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}.grid article{margin-bottom:0}article b{font-size:26px;display:block;font-variant-numeric:tabular-nums}small{color:#72858f}header small{color:#bcd0d8}.fail{color:#ac341c}.x{color:#126392}.y{color:#c15026}#plot{width:100%;display:block;cursor:crosshair}input{width:100%;accent-color:#127060}#info{margin-left:auto}#row{padding:10px 0;font-variant-numeric:tabular-nums}.detail{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}.detail section{margin:0;min-width:0}#cam,#cloud{width:100%;aspect-ratio:1.36;background:#102f3b;border-radius:7px;display:block;object-fit:contain;color:#eee}#cloud{aspect-ratio:1}textarea{width:100%;resize:vertical;cursor:text}#details{font:14px/1.7 system-ui;white-space:pre-line;word-break:break-word}#issues{max-width:100%}.controls time{font-family:monospace;font-size:16px}#runs{margin-top:12px}#hint{font-size:13px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:7px;border-bottom:1px solid #e7ecee}section{overflow:auto}button:focus-visible{outline:3px solid #62bcc0}@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.detail{grid-template-columns:1fr}article b{font-size:21px}main{padding:12px}section{padding:12px}}
+</style>
+<header><div><strong>AVFusion</strong><span>靠泊识别复核</span><small>ZHEC　/　346 机位　 ·　 avf-001　 ·　 仿真回放</small></div></header>
+<main><h1>鼻轮接地点误差</h1><p>纵向与横向绝对误差各 ≤ 5 cm。曲线空白表示缺测或关联未通过。第 250 组仅供展示。</p>
+<div class="bar" id="runs"></div><div class="grid" id="cards"></div>
+<section><div class="bar"><h2>全程误差 · cm</h2><span class="x">━ 纵向 ΔX</span><span class="y">━ 横向 ΔY</span><small>绿色区域为 ±5 cm</small><small id="info"></small></div>
+<canvas id="plot" width="1180" height="210"></canvas>
+<input type="range" id="slider" min="0" max="449" step="1" aria-label="回放周期">
+<div class="controls"><button id="back">−200 ms</button><button id="play">播放</button><button id="next">+200 ms</button><time id="clock"></time><select id="issues" aria-label="事件跳转"></select><button id="peak">最大误差</button></div>
+<div id="row"></div></section>
+<div class="detail"><section><h2>原始画面 · 检测与投影</h2><img id="cam" alt="连接本地复核服务后按需读取"><p id="hint">绿框为视觉检测，黄框为鼻轮投影。暂停后读取当前帧。</p></section>
+<section><h2>鼻轮局部点云 · 3 m × 3 m</h2><canvas id="cloud" width="380" height="380"></canvas><small>白色十字为参考点，橙色圆点为预测。上方为 +X，左侧为 +Y。</small></section>
+<section><h2>当前周期</h2><div id="details"></div><textarea id="note" rows="2" placeholder="记录复核意见"></textarea><div class="bar"><button id="save">保存备注</button><small id="saved"></small></div></section></div>
+<section><h2>运行记录</h2><table><thead><tr><th>组号</th><th>用途</th><th>可评 / 总数</th><th>双轴合格</th><th>纵向 P95</th><th>横向 P95</th><th>处理 P95</th></tr></thead><tbody id="all"></tbody></table>
+<p>统计基准为机位首线，处理耗时包括离线解码。各组输入不同，仅并列展示。当前仅有一个模型组合，尚无同用例基线可供版本比较。</p><button id="download">导出逐周期 CSV</button></section>
+</main><script src="assets/runs.js"></script>
+<script>
+const $=id=>document.getElementById(id), fmt=(v,n=2)=>v==null?'—':Number(v).toFixed(n), names={OVER:'超限',MISSING:'缺测',WITHIN:'双轴合格',WRONG_TARGET:'关联未通过'},remote=location.protocol==='http:'
+let run,k=0,timer=0,delay=0,serial=0
+function peak(){return run.frames.reduce((m,f)=>Math.max(Math.abs(f.dx_cm),Math.abs(f.dy_cm))>Math.max(Math.abs(m.dx_cm),Math.abs(m.dy_cm))?f:m).seq}
+function draw(){
+ const a=$('plot'),c=a.getContext('2d'),X=i=>46+1116*i/449,Y=v=>93-v*1.62
+ c.clearRect(0,0,1180,210);c.fillStyle='#e0f4eb';c.fillRect(46,Y(5),1116,16.2);c.font='13px system-ui'
+ for(let v=-50;v<=50;v+=25){c.fillStyle='#637885';c.fillText(v,6,Y(v)+4);c.fillStyle='#dae3e6';c.fillRect(46,Y(v),1116,1)}
+ for(let i=0;i<450;i+=75){c.fillStyle='#697985';c.fillText(i/5+' s',X(i),202)}
+ for(const [field,color] of [['dx_cm','#126392'],['dy_cm','#c15026']]){
+  c.strokeStyle=color;c.lineWidth=1.9;c.beginPath();let on=false
+  run.frames.forEach((f,i)=>{let v=f[field];if(v==null){on=false;return}c[on?'lineTo':'moveTo'](X(i),Y(v));on=true});c.stroke()
+ }
+ c.fillStyle='#162c37';c.fillRect(X(k),5,1.5,178)
+}
+function scatter(f,points=[]){
+ const c=$('cloud').getContext('2d');c.clearRect(0,0,380,380);const [x,y]=f.reference_xy
+ c.fillStyle='#264956';for(let i=0;i<380;i+=38){c.fillRect(i,0,1,380);c.fillRect(0,i,380,1)}
+ for(let p of points){c.fillStyle=p[2]>.1?'#5ed7d6':'#6a8590';c.fillRect(189-(p[1]-y)*126,189-(p[0]-x)*126,3,3)}
+ c.fillStyle='white';c.fillRect(179,189,22,2);c.fillRect(189,179,2,22)
+ if(f.predicted){c.fillStyle='#ff925b';c.beginPath();c.arc(190-(f.predicted[1]-y)*126,190-(f.predicted[0]-x)*126,5,0,Math.PI*2);c.fill()}
+}
+function show(i){
+ k=Math.max(0,Math.min(449,+i));const f=run.frames[k],rid=run.s.run,id=++serial
+ $('slider').value=k;$('clock').textContent=fmt(k/5,1)+' s / 90 s · #'+k
+ $('row').textContent=names[f.state]+'　　 ΔX '+fmt(f.dx_cm)+' cm　　 ΔY '+fmt(f.dy_cm)+' cm　　 '+f.label+'　　 航向误差 '+fmt(f.heading_error_deg)+'°'
+ $('details').textContent=['轨迹　'+(f.track||'—')+'　'+f.state3d,'预测　'+(f.predicted||[]).map(x=>fmt(x,3)).join('  ')+' m','参考　'+f.reference_xy.map(x=>fmt(x,3)).join('  ')+' m','航向　'+fmt(f.heading)+'°　参考 '+fmt(f.gt_heading)+'°','处理　'+fmt(f.ms,1)+' ms','原因　'+f.reasons.join(' · ')].join('\n')
+ draw();scatter(f);clearTimeout(delay);$('cam').removeAttribute('src');$('saved').textContent='';$('note').value='';$('save').disabled=!!timer
+ if(!remote){$('hint').textContent='离线页面显示预测与参考。打开本地复核服务可查看 MQ 原图和点云。';$('note').value=localStorage.getItem(rid+k)||'';return}
+ if(timer)return
+ delay=setTimeout(()=>{
+  if(f.video!=null)$('cam').src='/camera/'+rid+'/'+k
+  if(f.lidar!=null)fetch('/cloud/'+rid+'/'+k).then(r=>r.json()).then(d=>{if(serial===id)scatter(f,d)}).catch(()=>{})
+  fetch('/notes/'+rid+'/'+k).then(r=>r.json()).then(d=>{if(serial===id)$('note').value=d.note||''})
+ },150)
+}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='播放'}
+function openRun(i){
+ stop();run=RUNS[i];const s=run.s
+ ;[...$('runs').children].forEach((b,j)=>b.className=j===i?'on':'')
+ $('cards').innerHTML=[['接地点覆盖率',fmt(100*s.covered,1)+'%'],['双轴合格 / 可评',s.within+' / '+s.valid],['纵向绝对误差 P95',fmt(s.x_cm?.p95)+' cm'],['横向绝对误差 P95',fmt(s.y_cm?.p95)+' cm']].map(([k,v],j)=>'<article><small>'+k+'</small><b class="'+(j>1?'fail':'')+'">'+v+'</b></article>').join('')
+ $('info').textContent=s.over+' 个周期超限 · '+s.missing+' 个缺测 · '+s.unmatched+' 个关联未通过'
+ $('issues').innerHTML='<option value="">跳转到异常段</option>'+run.events.map(e=>'<option value="'+e.peak+'">'+names[e.state]+'　'+fmt(e.start/5,1)+'–'+fmt(e.end/5,1)+' s</option>').join('')
+ show(peak())
+}
+RUNS.forEach((r,i)=>{let b=document.createElement('button'),s=r.s,usage=s.usage==='demo'?'展示':'独立抽测';b.textContent=s.group+' · '+usage;b.onclick=()=>openRun(i);$('runs').append(b)
+ $('all').insertAdjacentHTML('beforeend','<tr>'+[s.group,usage,s.valid+' / '+s.total,s.within,fmt(s.x_cm?.p95)+' cm',fmt(s.y_cm?.p95)+' cm',fmt(s.processing_ms.p95)+' ms'].map(v=>'<td>'+v+'</td>').join('')+'</tr>')})
+$('slider').oninput=e=>{stop();show(e.target.value)}
+$('plot').onclick=e=>{stop();show(Math.round((e.offsetX/$('plot').clientWidth*1180-46)/1116*449))}
+$('back').onclick=()=>{stop();show(k-1)};$('next').onclick=()=>{stop();show(k+1)}
+$('peak').onclick=()=>{stop();show(peak())}
+$('issues').onchange=e=>{if(e.target.value!==''){stop();show(e.target.value)}}
+$('play').onclick=()=>{if(timer){stop();show(k);return}if(k===449)show(0);$('play').textContent='暂停';timer=setInterval(()=>{if(k>=448)stop();show(k+1)},200)}
+$('save').onclick=async()=>{let note=$('note').value,rid=run.s.run;if(!remote){localStorage.setItem(rid+k,note);$('saved').textContent='已存本浏览器';return}
+ let r=await fetch('/notes/'+rid+'/'+k,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({note})});$('saved').textContent=r.ok?'已保存':'保存失败'}
+$('download').onclick=()=>{let cols=['seq','t_ms','state','dx_cm','dy_cm','label','heading_error_deg','ms'];let text=cols.join(',')+'\n'+run.frames.map(f=>cols.map(c=>f[c]).join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=run.s.run+'.csv';a.click();URL.revokeObjectURL(a.href)}
+openRun(0)
+</script></html>

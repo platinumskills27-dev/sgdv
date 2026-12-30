@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DataGen · VDGS 靠泊数据生成</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#183341;font:16px/1.75 system-ui,sans-serif}header{background:#0e3040;color:white;padding:36px 0}main,header div{width:min(1070px,92%);margin:auto}h1{font-size:clamp(24px,3.1vw,38px);margin:4px 0}header small{color:#89e0ca;letter-spacing:2px}h2{font-size:20px;margin:0 0 10px}p{margin:4px 0 10px}main{padding:22px 0 40px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}section{padding:21px 24px;border:1px solid #d3e2e6;background:white;border-radius:12px}a{color:#036d64;text-underline-offset:4px;display:inline-block;margin-right:16px;padding:3px 0}a:hover{color:#aa4f00}.full{grid-column:1/-1}code{background:#e7f1f3;padding:3px 7px;border-radius:5px;overflow-wrap:anywhere}aside{color:#506b76;margin-top:18px}@media(max-width:690px){.grid{grid-template-columns:1fr}section{padding:16px}}
+</style>
+<header><div><small>VDGS　 /　 DATA GENERATION</small><h1>靠泊数据生成工作区</h1>北京首都 ZBAA　·　鄂州花湖 ZHEC</div></header>
+<main><div class="grid">
+<section class="full"><h2>ZHEC 货机坪 · 横向偏移训练计划</h2>
+<p>2026 年 12 月 28 日整理时已通过静态预检，尚未启动。24 个机位，12 种机型，共 1,200 组。每个机位安装一次，立杆相对中心线最多偏移 3 米。</p>
+<a href="MQ/ZHEC/Reg/Plans/ZHEC_Lateral_20261228/index.html">浏览计划</a><a href="review/stands.csv">机位分配</a><a href="review/schedule.csv">逐组计划</a><a href="current/">当前脚本</a><a href="current/remote-sites.log">118 项预检</a><a href="current/limits.log">72 个位置检查</a></section>
+<section><h2>工程与脚本</h2><a href="README.md">使用说明</a><a href="00_Inbox/VDGS_Docking_Prompt.md">静态提示词</a><a href="docs/workflow.md">脚本与环境</a><a href="docs/history.md">历史批次</a><a href="06_Scripts/">全部脚本入口</a><a href="05_Models/">Blender 场景</a><a href="archive/README.md">归档与校验</a></section>
+<section><h2>346 机位试验</h2><a href="review/support-layout.png">支架布局图</a><a href="MQ/ZHEC/Reg/ZHEC_MastPilot_20261228/index.html">支架调整</a><a href="MQ/ZHEC/Reg/ZHEC_Shift6_20261228/index.html">后移 6 米对照</a><a href="review/config.json">CONFIG 样例</a><a href="MQ/ZHEC/GT/ZHEC_Shift6_20261228/0001/gt.json">GT 样例</a></section>
+<section><h2>MQ 正式数据</h2><a href="MQ/index.html">机场导航</a><a href="MQ/ZHEC/index.html">鄂州花湖</a><a href="MQ/ZBAA/index.html">北京首都</a><a href="docs/delivery.md">数据格式与验收</a><p>CONFIG 中包含目标停位线。盲测时与 GT 一起隔离。</p></section>
+<section><h2>只读检查</h2><p>在 DataGen 下执行</p><p><code>./bin/status</code> 读取 MQ 进度</p><p><code>./bin/check --remote</code> 核对本机及 wellocean</p></section>
+</div><aside>本页只提供本地文件导航，打开页面不会启动生成。访问交付文件前请确认 MQ 已挂载。</aside></main></html>

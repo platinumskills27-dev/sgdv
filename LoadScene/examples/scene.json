@@ -1,0 +1,116 @@
+{
+  "base": {
+    "schema_version": "1.0.0",
+    "airport_code": "ZSPD",
+    "airport_iata": "PVG",
+    "stand_id": "201",
+    "coord_frame": "S",
+    "coord_definition": {
+      "origin": "intersection_of_centerline_and_first_stop_line",
+      "x_axis": "right_when_facing_apron",
+      "y_axis": "along_centerline_away_from_terminal",
+      "z_axis": "upward_normal_to_apron",
+      "handedness": "right"
+    },
+    "origin_lla": {
+      "lat": 31.144344,
+      "lon": 121.808273,
+      "alt": 4.2
+    }
+  },
+  "stop_lines": {
+    "SL_0": {
+      "stop_line_id": "SL_0",
+      "name": "第一条停位线",
+      "frame_id": "S",
+      "template_y_m": 0.0,
+      "centerline": {
+        "start_xyz": [0.0, 0.0, 0.0],
+        "end_xyz": [0.0, 80.0, 0.0]
+      },
+      "stop_point_xyz": [0, 0, 0],
+      "stop_bar_segment": {
+        "left_xyz": [-3, 0, 0],
+        "right_xyz": [3, 0, 0]
+      },
+      "adapted_aircrafts": ["A320"]
+    },
+    "SL_A": {
+      "stop_line_id": "SL_A",
+      "name": "A321 停位线",
+      "frame_id": "S",
+      "template_y_m": 12.5,
+      "centerline": {
+        "start_xyz": [0.0, 0.0, 0.0],
+        "end_xyz": [0.0, 80.0, 0.0]
+      },
+      "stop_point_xyz": [0.0, 12.5, 0.0],
+      "stop_bar_segment": {
+        "left_xyz": [-3.0, 12.5, 0.0],
+        "right_xyz": [3.0, 12.5, 0.0]
+      },
+      "capture_zone_polygon_xy": [
+        [-18.0, 80.0],
+        [18.0, 80.0],
+        [18.0, 5.0],
+        [-18.0, 5.0]
+      ],
+      "adapted_aircrafts": ["A321"]
+    }
+  },
+  "aircraft_map": {
+    "A320": {
+      "aircraft_type": "A320",
+      "icao_code": "A320",
+      "stop_line_id": "SL_0"
+    },
+    "A321": {
+      "aircraft_type": "A321",
+      "icao_code": "A321",
+      "stop_line_id": "SL_A",
+      "nose_wheel_to_nose_m": 5.07,
+      "wingspan_m": 35.8,
+      "length_m": 44.51,
+      "engine_span_m": 11.5,
+      "stop_tolerance_m": 0.5
+    }
+  },
+  "calibration": {
+    "cam_front_0": {
+      "sensor_id": "cam_front_0",
+      "sensor_type": "video",
+      "resolution": [1920, 1080],
+      "fps": 30,
+      "pixel_convention": "pixel_center_0_0",
+      "distortion_model": "plumb_bob",
+      "intrinsic_k": [
+        [1420.5, 0.0, 960.0],
+        [0.0, 1420.5, 540.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "distortion_d": [-0.12, 0.04, 0.0001, -0.0002, 0.0],
+      "T_camera_from_lidar": [
+        [1.0, 0.0, 0.0, 0.05],
+        [0.0, 0.0, -1.0, -0.18],
+        [0.0, 1.0, 0.0, 0.12],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "T_S_from_camera_init": null
+    },
+    "lidar_ot128_0": {
+      "sensor_id": "lidar_ot128_0",
+      "sensor_type": "lidar",
+      "model": "HESAI_OT128",
+      "return_mode": "single",
+      "scan_hz": 10,
+      "nominal_mount_height_m": 6.0,
+      "T_S_from_lidar_init": null,
+      "roi_filter": {
+        "enabled": false,
+        "azimuth_deg": [-90.0, 90.0],
+        "range_m": [1.0, 150.0]
+      }
+    }
+  },
+  "connections": {}
+}

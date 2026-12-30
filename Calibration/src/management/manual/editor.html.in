@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob:; base-uri 'none'; form-action 'none'">
+  <title>机位线模板编辑 · VDGS</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="presets.js"></script>
+  <script defer src="shared.js"></script>
+  <script defer src="editor.js"></script>
+</head>
+<body>
+<header><div id="brand"></div></header>
+<main id="editor">
+  <div class="heading">
+    <div><h1>机位线模板编辑</h1><p>以靠航站楼的 T 形交点为原点，沿中心线向机坪方向量取距离。</p></div>
+    <div class="actions">
+      <button id="open">打开 JSON</button><input id="input" type="file" accept=".json,application/json" hidden>
+      <button id="png">导出样图</button><button id="save">保存模板 JSON</button>
+      <button class="primary" id="use">用于关键帧标注 →</button>
+    </div>
+  </div>
+  <div id="message" role="status"></div>
+  <datalist id="gates"></datalist>
+  <div class="grid">
+    <div class="stack">
+      <section class="panel">
+        <div class="pad fieldline">
+          <label class="field" style="flex:2">从已有样式编辑<select id="layout"></select></label>
+          <div class="field"><label for="lookup">按机位查找</label><input list="gates" id="lookup" placeholder="如 G336"></div>
+          <button id="new">＋ 新建</button>
+        </div>
+        <div id="chart" class="figure"></div>
+        <div class="legend"><b>← 航站楼</b><span>机位线</span><span class="cyan">当前编辑</span><b>机坪 →</b></div>
+        <div class="pad fieldline">
+          <label class="field">模板名称<input id="name" maxlength="70" placeholder="为这套机位线命名"></label>
+          <span class="hint" id="state"></span>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="top"><h2>停止线明细　<span class="badge" id="count"></span></h2><button class="small" id="add">＋ 增加停止线</button></div>
+        <div id="rows" class="scroll"></div>
+      </section>
+    </div>
+    <section class="panel">
+      <div class="top"><h2><span class="number" id="index"></span>编辑停止线</h2><div class="actions"><button class="quiet" id="undo">撤销</button><button class="quiet danger" id="remove">删除此线</button></div></div>
+      <div class="pad">
+        <div class="fieldline">
+          <label class="field">距端点 / m<input id="distance" type="number" min="0" step="any" required></label>
+          <label class="field">单侧长度 / m<input id="width" type="number" min="0" step="any" required></label>
+        </div>
+        <div class="space field"><label>横线方向</label>
+          <div class="segment" id="side"><button data-side="both">双侧贯通</button><button data-side="left">左侧</button><button data-side="right">右侧</button></div>
+          <p id="guide"></p>
+        </div>
+        <div id="invalid" class="error space" hidden></div>
+        <div class="line"></div>
+        <div class="label"><h3>适用机型　<span id="nplanes" class="hint"></span></h3><button class="quiet" id="clear">清空选择</button></div>
+        <p>可多选。再次点击取消，留空表示无机型文字。</p>
+        <div class="chips" id="planes"></div>
+        <div class="row space"><input aria-label="自定义机型" id="custom" placeholder="输入机型，多个可用空格分开"><button id="append">添加机型</button></div>
+        <div class="line"></div>
+        <p>点击样图上的横线或下方表格切换编辑对象。保存时生成独立模板，原库和关联机位保持不变。</p>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

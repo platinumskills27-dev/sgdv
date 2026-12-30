@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>ZHEC · 鄂州花湖机场机位线图册</title>
+<style>
+:root{--ink:#112e3c;--muted:#5a6d77;--line:#d7e1e4;--tint:#e2f4f0;--accent:#006c62;--paper:#fff;--apron:#142e40;--gold:#ffcf52}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f5;color:var(--ink);font:14px/1.5 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+main,header>div{max-width:1540px;margin:auto;padding:0 3.1vw}header{background:white;border-bottom:1px solid var(--line)}
+header>div,.line,.tabs,.tools,.brand,.filters,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div{min-height:78px;padding-block:12px;justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:21px;letter-spacing:1px}
+h2{font-size:23px}h3{font-size:15px}h3 span,small,.muted,footer{color:var(--muted);font-size:12px;font-weight:400}
+.brand small,.overline{font-size:10px;letter-spacing:2px;font-weight:700;color:var(--accent)}.brand{gap:13px}
+button,input,select{font:inherit;color:inherit}button,select,input{background:white;border:1px solid #cdd9de;border-radius:7px;padding:8px 13px}
+button,select,summary{cursor:pointer}button:hover,select:hover{border-color:var(--accent);color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #20a893;outline-offset:2px}
+.primary{background:var(--accent);border-color:var(--accent);color:white}.primary:hover{background:#084f4c;color:white}
+#status{font-size:12px;color:var(--accent);word-break:break-word}.tabs{gap:0;border:1px solid #cdd9de;border-radius:7px;overflow:hidden}
+.tabs button{border:none;border-radius:0;font-size:13px;padding:9px 15px}.tabs [aria-pressed=true]{background:var(--ink);color:white}
+.filters{margin:22px 0 17px;gap:10px}.filters input{min-width:205px;flex:1;max-width:350px}.filters input,.filters select{height:40px}
+#count{font-weight:650;margin-right:auto;font-variant-numeric:tabular-nums}#clear{font-size:13px;border:0;background:transparent;color:var(--accent);padding:5px}
+.layout{display:grid;grid-template-columns:clamp(253px,22vw,322px) minmax(0,1fr);gap:18px;align-items:start}
+.panel,.card{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 3px #172d3c03;overflow:hidden}
+.sidehead{padding:14px 16px;justify-content:space-between;border-bottom:1px solid var(--line)}
+#choices{max-height:calc(100vh - 235px);min-height:335px;overflow:auto;padding:6px;scrollbar-width:thin}
+.option{display:flex;align-items:center;width:100%;gap:11px;text-align:left;padding:7px 9px;border:1px solid transparent;border-radius:8px;margin:1px 0}
+.option[aria-pressed=true]{background:var(--tint);border-color:#78bbae;color:var(--accent)}
+.option strong{display:block;font-size:14px}.option .n{margin-left:auto;font-size:13px;font-weight:650}.option small{display:block;font-size:11px}
+.mini{background:var(--apron);border-radius:5px;flex:none;width:75px;height:42px}#detail{min-width:0}
+.head{padding:19px 22px 15px;justify-content:space-between}.head small{display:block;margin-top:4px;font-family:ui-monospace,monospace}
+.pill{background:var(--tint);color:var(--accent);border-radius:6px;padding:6px 12px;font-weight:650}
+.diagram{background:var(--apron);position:relative;padding:12px 17px 0;color:white}
+.diagram svg{display:block;width:100%;height:auto}.diagram .line{justify-content:space-between;color:#d0dee7;font-size:12px}
+.dash{display:inline-block;width:19px;height:3px;background:var(--gold);vertical-align:middle;margin-right:7px}
+.board{display:grid;grid-template-columns:minmax(300px,1.08fr) minmax(262px,1fr);gap:0}
+.block{padding:18px 21px 21px;min-width:0}.block+.block{border-left:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.55;margin-top:10px}
+td,th{padding:8px 7px;text-align:left;border-bottom:1px solid #e6edef;font-variant-numeric:tabular-nums}
+th{color:var(--muted);font-size:11px;font-weight:500;background:#f3f6f7;white-space:nowrap}
+td:first-child,td:nth-child(2){font:600 13px ui-monospace,monospace;white-space:nowrap}
+td:last-child{overflow-wrap:anywhere}tr.active{background:#fff6d9}tbody tr{cursor:pointer}
+td button{border:0;padding:0;color:var(--accent);font-weight:700;background:none}
+.gates{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;max-height:266px;overflow:auto;align-content:flex-start}
+.gate{padding:5px 8px;background:#f6f9fa;font:600 12.5px/1.5 ui-monospace,monospace;border:1px solid #dde6e9;border-radius:5px;position:relative}
+.gate.selected,.gate.hit{background:#006c62;border-color:#006c62;color:white}.gate.review{box-shadow:inset 0 -3px #e0a137}
+.gate.warn:after{content:'•';color:#de6932;position:absolute;right:1px;top:-5px;font-size:18px}
+.note{margin-top:12px;padding:10px 12px;background:#f1f7f8;border-radius:6px;font-size:12px;line-height:1.75;overflow-wrap:anywhere}
+.note b{color:var(--accent)}.attention{background:#fff3db;color:#814719}.meta{margin-top:11px;font-size:12px;color:var(--muted)}
+#overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card .head{padding:16px 18px}.card .block{padding:13px 18px 19px}.card .gates{max-height:none}.card h2{font-size:18px}
+.empty{padding:70px 25px;text-align:center}.empty p{margin:10px 0 22px;color:var(--muted)}
+#drop{max-width:720px;margin:12vh auto 0;padding:52px 28px;border:2px dashed #9bbcbc;background:white;border-radius:18px;text-align:center}
+#drop h2{margin:12px auto}#drop p{margin:12px auto 24px;max-width:420px;color:var(--muted)}
+body.dragging #drop,body.dragging #app{outline:4px solid #30ac9a}
+#alert{padding:12px;margin-top:12px;background:#ffebdf;color:#943f21;border-radius:7px;overflow-wrap:anywhere}
+footer{padding:17px 2px 25px;line-height:1.85}details{max-width:1050px}summary{font-weight:600}details p{margin:5px 0}
+[hidden]{display:none!important}
+@media(max-width:1100px){.board{grid-template-columns:1fr}.block+.block{border:0;border-top:1px solid var(--line)}.filters input{max-width:none}.gates{max-height:none}}
+@media(max-width:790px){.layout,#overview{grid-template-columns:1fr}#choices{display:flex;overflow-x:auto;min-height:0;max-height:none}.option{min-width:218px}.sidehead{display:none}.mini{width:58px}
+header>div{gap:8px}.tools{gap:7px}#status{display:none}.filters{margin:12px 0}.filters input{min-width:100%}.filters select{font-size:12px;padding:6px;flex:1}
+.head,.block{padding:14px}.head h2{font-size:18px}.diagram{padding:10px 8px 0}.diagram .line{font-size:10px;gap:4px}.diagram svg text{font-size:21px}
+td,th{padding:7px 4px}.tabs button{padding:8px 10px}.gates{max-height:none}}
+#coverage{color:var(--accent);font-size:12px;font-weight:600;overflow-wrap:anywhere}
+#coverage.incomplete{color:#9a5118}#disconnect{padding:4px 6px;background:transparent;border:0;font-size:12px;color:var(--muted)}
+#pickFolder{border-color:var(--accent);color:var(--accent);font-weight:600}
+.compare{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);border-top:1px solid var(--line);align-items:start}
+.compare .block{padding:14px 16px}.compare .gates{max-height:180px;position:relative}
+.compare .block+.block{border:0;border-top:1px solid var(--line)}
+.compare td,.compare th{padding:6px 5px}.compare .meta{margin-top:7px}
+.scene{min-width:0;background:var(--apron);color:white;align-self:start}
+.scene .diagram,.viewerBody .diagram{border-top:1px solid #3b5365}
+.scene .diagram text{font-size:17px}
+.photoBar,.caption{padding:9px 14px;display:flex;gap:10px;align-items:center;font-size:13px;color:#d3e3ea}
+.photoBar strong{font:700 18px ui-monospace,monospace;color:var(--gold)}.photoBar span{margin-right:auto}
+.photoBar button{border:1px solid #668598;background:transparent;color:#fff;font-size:16px;padding:1px 10px;line-height:1.5}
+.photoBar button:hover{background:#335166}.photoBar button:disabled{opacity:.4;cursor:default}
+#zoom{padding:0;border:0;border-radius:0;display:block;width:100%;cursor:zoom-in;background:var(--apron)}
+#photo,#bigPhoto{display:block;width:100%;height:auto;aspect-ratio:854/480;object-fit:contain}
+.noImage{display:grid;background:#233f52;place-items:center;min-height:160px;padding:24px;color:#ffdf9a;text-align:center}
+.caption{font-size:11px;color:#cdf;justify-content:space-between;flex-wrap:wrap;gap:0}.caption span{color:#8de1d1}
+.gate.missing:not(.selected){border-style:dashed;color:#82949c}
+dialog{padding:0;border:0;border-radius:12px;max-height:96vh;width:min(94vw,950px);background:var(--apron);color:white}
+dialog::backdrop{background:#051923d9}dialog .line{padding:9px 14px;justify-content:space-between;background:white;color:var(--ink)}
+dialog .line button{padding:3px 12px;font-size:14px}
+@media(max-width:1240px){.compare{grid-template-columns:1fr}.compare>div:last-child{display:grid;grid-template-columns:1fr 1fr}.compare .block+.block{border:0;border-left:1px solid var(--line)}}
+@media(max-width:790px){.compare>div:last-child{display:block}.compare .block+.block{border-top:1px solid var(--line);border-left:0}.tools button{padding:7px 9px;font-size:12px}.scene .diagram text{font-size:21px}#coverage{width:100%}.compare .gates{max-height:205px}}
+@media print{dialog{display:none!important}body{background:white}header,.filters,aside,footer,#detail,#drop,.card button.open{display:none!important}#overview,#overview[hidden]{display:block!important}.card{break-inside:avoid;margin-bottom:12px}.gates{max-height:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.tools a{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}.tools a:hover{text-decoration:underline}
+</style>
+<header><div>
+ <div class="brand"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="10" fill="#123247"/><path d="M11 10h20M21 10v26M11 18h10m-10 8h10" stroke="#ffd15b" stroke-width="3.3"/></svg>
+ <div><small>VDGS　/　ZHEC · 鄂州花湖机场</small><h1>机位线图册</h1></div></div>
+ <div class="tools"><a href="editor.html">模板编辑</a><a href="annotate.html">关键帧标注</a><span id="status" role="status">只读审核</span><button id="reload" hidden>重新读取</button><button type="button" class="primary" id="pick">打开 JSON</button>
+ <button type="button" id="pickFolder">选择俯视图目录</button><span id="coverage" hidden role="status"></span><button type="button" id="disconnect" hidden>移除目录</button></div>
+</div></header>
+<main>
+<input id="folder" type="file" webkitdirectory directory multiple hidden aria-label="选择俯视图目录">
+<dialog id="viewer" aria-labelledby="bigTitle"><div class="viewerBody"><div class="line"><strong id="bigTitle"></strong><button id="closeViewer">关闭 ×</button></div><img id="bigPhoto" alt=""><div id="bigDiagram"></div></div></dialog>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<p id="alert" role="alert" hidden></p>
+<section id="drop" hidden><span class="overline">STAND LIBRARY</span><h2>打开机位线库</h2><p>选择同一目录中的 <b>stand_library.json</b>，也可以将文件拖到此处。再选择本机 <b>StandViews</b> 目录，点击机位号核对俯视图。文件仅在浏览器内读取。</p><button class="primary" id="browse">选择 stand_library.json</button></section>
+<div id="app" hidden>
+ <div class="filters">
+  <input id="query" type="search" placeholder="搜索机位号、机型或样式编号" aria-label="搜索机位、机型或样式">
+  <select id="bars" aria-label="按停止线条数筛选"></select>
+  <select id="origin" aria-label="编号依据"><option value="">全部机位</option><option value="paired">两侧编号</option><option value="trace">位置匹配</option><option value="review">平面图判读</option><option value="warn">编号冲突</option></select>
+  <button id="clear">重置</button><div id="count" aria-live="polite"></div>
+  <div class="tabs"><button id="single" aria-pressed="true">逐类审核</button><button id="all" aria-pressed="false">全部样式</button></div>
+ </div>
+ <div id="focus" class="layout">
+  <aside class="panel"><div class="line sidehead"><b>样式目录</b><small>匹配机位数</small></div><div id="choices"></div></aside>
+  <section class="panel" id="detail"></section>
+ </div>
+ <div id="overview" hidden></div>
+ <div class="empty panel" id="empty" hidden><h2>未找到匹配项</h2><p>可尝试单独输入机位号或机型，或清除筛选条件。</p><button id="reset" class="primary">查看全部机位</button></div>
+ <footer><details><summary id="summary">标线说明与来源</summary>
+  <p>俯视图以靠航站楼的第一条停止线与中心线交点为原点。向右为 +X，向上为 +Y。各样式使用相同比例。虚线表示中心线继续延伸，图中只展示停止区。点击线号可对照下表。</p>
+  <p>组合位的左右分位保留原始编号。图册不用于判断能否同时停靠。</p>
+  <p id="source"></p><p>双击打开时使用本机场 JSON 的离线快照。可用“打开 JSON”重新加载。可另选 同目录的 StandViews 文件夹，按文件名匹配机位号。图片只在本地浏览，不上传。打印时列出当前筛选的全部样式。</p>
+ </details></footer>
+</div></main>
+<script src="presets.js"></script>
+<script>
+'use strict';
+const airport='ZHEC';
+const huahu=airport==='ZHEC';
+const el=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const natural=(a,b)=>a.localeCompare(b,'en',{numeric:true});
+const norm=v=>String(v).toUpperCase().replace(/[\s-]/g,'');
+function aircraftMatches(text,q){
+ if(norm(text).includes(q))return true;
+ return text.split(/\s+/).some(group=>{
+  const [model,variants]=group.split('-');
+  return variants?.split('/').some(v=>norm(model+v).includes(q));
+ });
+}
+const evidence={paired:'两侧地面编号一致',trace:'XP12 机位记录与标线对象匹配',review:'平面图判读，建议复核'};
+let data,styles=[],matches=[],selected,gate,active,overview=false,limit=14,currentFile=null;
+function parseLibrary(db){
+ if(!db||db.unit!=='m'||!db.layouts||!db.stands)throw Error('需要以米为单位的 layouts 和 stands。');
+ if(db.source?.scene!==presets.stand_library.source.scene)throw Error('机位库所属机场与 '+airport+' 不一致。');
+ const map=new Map();
+ for(const [id,obj] of Object.entries(db.layouts)){
+  const lines=obj.stop_lines;
+  if(!Array.isArray(lines)||!lines.length)throw Error('缺少停止线 '+id);
+  for(const [i,r] of lines.entries()){
+   if(!r||r.id!==i+1||!Number.isFinite(r.x_m)||(!i?r.x_m!==0:r.x_m<=lines[i-1].x_m)||!Array.isArray(r.y_range_m)||r.y_range_m.length!==2||!r.y_range_m.every(Number.isFinite)||r.y_range_m[0]>=r.y_range_m[1]||typeof r.aircraft!=='string')throw Error('停止线数据无效 '+id+' / S'+(i+1));
+  }
+  map.set(id,{id,lines,gates:[],n:lines.length});
+ }
+ for(const [name,obj] of Object.entries(db.stands)){
+  if(!(huahu?/^\d+[LR]?$/:/^[A-Z][A-Z0-9_-]*$/).test(name))throw Error('机位号不属于本机场 '+name);
+  if(!map.has(obj?.layout_id))throw Error('机位 '+name+' 关联的样式不存在。');
+  map.get(obj.layout_id).gates.push(name);
+ }
+ if(!map.size)throw Error('未找到样式。');
+ const list=[...map.values()].sort((a,b)=>b.n-a.n||b.gates.length-a.gates.length||natural(a.id,b.id));
+ const group={};
+ for(const item of list){
+  item.gates.sort(natural);
+  const sub=group[item.n]||0;group[item.n]=sub+1;
+  item.code=String(item.n).padStart(2,'0')+String.fromCharCode(65+sub);
+  item.label=item.n+' 条停止线';
+  const peers=list.filter(m=>m.n===item.n);
+  item.diff=item.lines.filter((l,i)=>peers.some(m=>m.lines[i].aircraft!==l.aircraft)).map(l=>'S'+l.id);
+ }
+ return list;
+}
+function drawing(item,mini=false,compact=false){
+ const lines=item.lines;
+ const W=mini?86:880,H=mini?46:246;
+ const left=mini?8:72,zero=mini?24:138;
+ const meter=(W-left-(mini?5:48))/limit;
+ const a=x=>left+x*meter,b=y=>zero-y*meter;
+ const stroke=mini?2.1:Math.min(11,meter*.195);
+ const txt=(x,y,v,col='#bdcfda',size=13)=>'<text text-anchor="middle" font-family="system-ui,sans-serif" font-weight="500" x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'">'+v+'</text>';
+ let svg='<svg '+(mini?'class="mini" ':'')+'viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(item.code+'，'+item.label)+'">';
+ if(!mini){
+  let grid='';
+  for(let i=0;i<=Math.min(120,limit);i++)grid+='M'+a(i)+' 21V226';
+  for(let i=-1;i<=1;i++)grid+='M28 '+b(i)+'H850';
+  svg+='<path d="'+grid+'" stroke="#aec8d4" opacity=".15" stroke-dasharray="2 4"/>';
+  svg+=txt(39,zero+4,'O','#fff',14)+txt(21,25,'+Y','#99acbb',12);
+  svg+='<path d="M'+a(0)+' 199v14m0 -7h'+meter+'m0 -7v14" stroke="#a7c2cb" fill="none"/>'+txt(a(.5),230,'1 m');
+ }
+ const end=Math.min(limit-.8,lines.at(-1).x_m+1.3);
+ svg+='<path d="M'+left+' '+zero+'H'+a(end)+'" stroke="#ffcf52" stroke-width="'+stroke+'"/><path d="M'+a(end)+' '+zero+' H'+a(limit)+'" stroke="#ffcf52" stroke-width="'+stroke+'" stroke-dasharray="'+(mini?'2 2':'12 9')+'" opacity=".65"/>';
+ if(!mini)svg+=txt(853,zero+4,'+X','#ffcf52');
+ for(const l of lines){
+  const x=a(l.x_m),y1=b(l.y_range_m[1]),y2=b(l.y_range_m[0]);
+  const on=!mini&&!compact&&active===l.id;
+  const attrs=mini||compact?'':' data-line="'+l.id+'" tabindex="0" role="button" aria-label="停止线 S'+l.id+'" style="cursor:pointer"';
+  svg+='<g'+attrs+'><title>'+esc('S'+l.id+' · '+l.x_m+' m · '+(l.aircraft||'未标机型'))+'</title>';
+  if(!mini){
+   svg+='<rect x="'+(x-(huahu?16:37))+'" y="2" width="'+(huahu?32:74)+'" height="195" fill="transparent"/>';
+   svg+=txt(x,21,'S'+l.id,on?'#84eddb':'#ffcf52',16)+txt(x,huahu?42+(l.id%2)*15:42,l.x_m.toFixed(2)+' m','#e4eef4',huahu?12:14);
+   if(on)svg+='<path d="M'+x+' '+y1+'V'+y2+'" stroke="#55e6cf" stroke-width="'+(stroke+9)+'" opacity=".28"/>';
+  }
+  svg+='<path d="M'+x+' '+y1+'V'+y2+'" stroke="'+(on?'#84eddb':'#ffcf52')+'" stroke-width="'+stroke+'"/>';
+  if(!mini&&!l.aircraft)svg+=txt(l.id===1?x+54:x,169,'未标注','#b9c9d1',12);
+  svg+='</g>';
+ }
+ return svg+'</svg>';
+}
+function board(t,compact=false){
+ return '<div class="diagram"><div class="line"><span>← 航站楼</span><span><i class="dash"></i>停止区俯视图　·　单位 m</span><span>机坪 →</span></div><div class="scroll">'+drawing(t,false,compact)+'</div></div>';
+}
+function head(t,compact=false){
+ return '<div class="head line"><div><h2>'+t.code+'　'+t.label+'</h2><small>'+esc(t.id)+'</small></div>'+(compact?'<button class="open" data-id="'+esc(t.id)+'">详细审核 ↗</button>':'<span class="pill">'+t.gates.length+' 个机位</span>')+'</div>';
+}
+function listGates(t,compact=false){
+ const buttons=t.visible.map(g=>{
+  const m=data.stands[g];
+  const cls=[g===gate&&!compact?'selected':'',m.note?'warn':'',m.evidence==='review'?'review':'',pictures&&!pictures.get(gateKey(g))?'missing':''].join(' ');
+  return '<button class="gate '+cls+'" data-gate="'+esc(g)+'" title="'+esc(m.note||evidence[m.evidence]||g)+'">'+esc(g)+'</button>';
+ });
+ const count=t.visible.length===t.gates.length?t.gates.length:t.visible.length+' / '+t.gates.length;
+ return '<h3>匹配机位　<span>'+count+' 个</span></h3><div class="gates">'+buttons.join('')+'</div>';
+}
+function lineTable(t,compact=false){
+ let rows=t.lines.map(l=>'<tr '+(compact?'':'data-line="'+l.id+'"')+' class="'+(!compact&&l.id===active?'active':'')+'"><td>'+(compact?'S'+l.id:'<button>S'+l.id+'</button>')+'</td><td title="'+l.x_m+' m">'+l.x_m.toFixed(3)+'</td><td>'+(l.aircraft?esc(l.aircraft):'<span class="muted">未标机型</span>')+'</td></tr>').join('');
+ const diff=t.diff.length?'<div class="meta">与同条数样式相比，机型标注有差异的线为 <b>'+t.diff.join('、')+'</b>。</div>':'';
+ return diff+'<table><thead><tr><th>线号</th><th>距原点 / m</th><th>地面机型标注</th></tr></thead><tbody>'+rows+'</tbody></table>';
+}
+// Keep directory entries as local File references. Only the current image gets a URL.
+let pictures=null,folderName='',imageURL='',imageFile=null;
+const gateKey=name=>!huahu&&/^\d+$/.test(name)?'G'+name:String(name).trim().toUpperCase();
+function releasePhoto(){
+ if(imageURL.startsWith('blob:'))URL.revokeObjectURL(imageURL);
+ imageURL='';imageFile=null;
+}
+function folderStatus(){
+ const label=el('coverage');
+ label.hidden=!pictures;
+ if(!pictures)return;
+ const ids=data?Object.keys(data.stands):[];
+ const good=ids.filter(g=>pictures.get(gateKey(g))).length;
+ const double=ids.filter(g=>pictures.get(gateKey(g))===null).length;
+ if(folderName===airport){label.textContent=airport+' · 随库俯视图';return;}
+ label.textContent=folderName+'　'+(data?'已匹配 '+good+' / '+ids.length:'已选 '+pictures.size+' 个机位')+(double?'　重名 '+double:'');
+ label.classList.toggle('incomplete',good!==ids.length);
+}
+function chooseFolder(files){
+ if(!files.length)return;
+ const next=new Map();
+ for(const file of files){
+  const m=/^([a-z]*\d+[a-z]?)\.(?:png|jpe?g|webp)$/i.exec(file.name);
+  if(!m)continue;
+  const id=gateKey(m[1]);
+  next.set(id,next.has(id)?null:file);
+ }
+ if(!next.size){error('未找到以机位号命名的 PNG、JPG 或 WebP 图片。请选择本机场的 StandViews 文件夹。');return;}
+ pictures=next;
+ folderName=files[0].webkitRelativePath?.split('/')[0]||'俯视图';
+ el('alert').hidden=true;
+ el('disconnect').hidden=false;
+ folderStatus();
+ if(data)render();
+}
+function photoPane(t){
+ const file=pictures.get(gateKey(gate));
+ const reason=file===null?'有重名图片，请选择只含一套图片的目录。':'缺少该机位的俯视图。';
+ const disabled=t.visible.length<2?' disabled':'';
+ const controls='<div class="photoBar"><strong>'+esc(gate)+'</strong><span>场景俯视图</span><button data-step="-1"'+disabled+' aria-label="上一机位">←</button><button data-step="1"'+disabled+' aria-label="下一机位">→</button></div>';
+ return '<div class="scene">'+controls+'<button id="zoom" title="放大对照" hidden><img id="photo" alt="'+esc(gate)+' 机位道面与停位线近景"></button><div id="missing" class="noImage"'+(file?' hidden':'')+'>'+esc(gate)+'　'+reason+'</div><div class="caption">上方为机坪道面，下方为停位线及机型标注。<span>点击图片放大</span></div>'+board(t)+'</div>';
+}
+function attachPhoto(){
+ const pic=el('photo');
+ const file=pic&&pictures.get(gateKey(gate));
+ if(imageFile!==file)releasePhoto();
+ if(!file||overview)return;
+ if(!imageURL){imageURL=typeof file==='string'?file:URL.createObjectURL(file);imageFile=file;}
+ pic.onerror=()=>{
+  if(!pic.isConnected)return;
+  el('zoom').hidden=true;
+  el('missing').textContent='图片读取失败，请重新选择俯视图目录。';
+  el('missing').hidden=false;
+ };
+ pic.src=imageURL;
+ el('zoom').hidden=false;
+}
+function zoom(){
+ const t=matches.find(m=>m.id===selected);
+ const dlg=el('viewer');
+ el('bigTitle').textContent=gate+'　·　'+t.code+'　'+t.label;
+ el('bigPhoto').src=imageURL;
+ el('bigPhoto').alt=gate+' 机位俯视图';
+ el('bigDiagram').innerHTML=board(t,true);
+ if(!dlg.open)dlg.showModal();
+}
+function stepGate(step){
+ const t=matches.find(m=>m.id===selected);
+ const n=t.visible.length;
+ if(n<2)return;
+ gate=t.visible[(t.visible.indexOf(gate)+step+n)%n];
+ detail(t);
+}
+el('pickFolder').onclick=()=>el('folder').click();
+el('folder').onchange=e=>{chooseFolder([...e.target.files]);e.target.value='';};
+el('disconnect').onclick=()=>{
+ releasePhoto();pictures=null;folderStatus();el('disconnect').hidden=true;el('alert').hidden=true;
+ if(data)render();
+};
+el('closeViewer').onclick=()=>el('viewer').close();
+el('viewer').onclick=e=>{if(e.target===el('viewer'))el('viewer').close();};
+el('viewer').onclose=()=>el('bigPhoto').removeAttribute('src');
+window.addEventListener('pagehide',e=>{if(!e.persisted)releasePhoto();});
+function detail(t){
+ const s=gate&&data.stands[gate];
+ const l=t.lines.find(a=>a.id===active);
+ const annotation=s?'<div class="note"><b>'+esc(gate)+'</b>　'+esc(evidence[s.evidence]||'库内映射')+(s.face!=null?'　·　停位标线面 #'+esc(s.face):'')+'</div>'+(s.note?'<div class="note attention">'+esc(s.note)+'</div>':''):'';
+ const lines='<div class="block"><h3>停止线明细</h3>'+lineTable(t)+'<div class="meta">'+(l?'S'+l.id+'　横向范围 '+l.y_range_m.join(' 至 ')+' m　·　线长 '+(l.y_range_m[1]-l.y_range_m[0]).toFixed(2)+' m':'点击停止线查看横向范围与线长。')+'</div></div>';
+ const gates='<div class="block">'+listGates(t)+annotation+'<div class="meta">点击机位号核对编号依据。左右分位保留 L 或 R 后缀。</div></div>';
+ const compare=pictures&&gate;
+ el('detail').innerHTML=head(t)+(compare?'<div class="compare">'+photoPane(t)+'<div>'+gates+lines+'</div></div>':board(t)+'<div class="board">'+lines+gates+'</div>');
+ attachPhoto();
+ if(gate){
+  const container=el('detail').querySelector('.gates');
+  const btn=container.querySelector('.selected');
+  if(btn&&container.scrollHeight>container.clientHeight)container.scrollTop=btn.offsetTop-container.offsetTop-48;
+ }
+}
+function render(){
+ const t=matches.find(m=>m.id===selected)||matches[0];
+ el('empty').hidden=!!t;
+ el('focus').hidden=overview||!t;el('overview').hidden=!overview||!t;
+ el('all').setAttribute('aria-pressed',overview);el('single').setAttribute('aria-pressed',!overview);
+ el('count').textContent=matches.length+' 种样式　·　'+matches.reduce((a,b)=>a+b.visible.length,0)+' 个机位';
+ if(!t){releasePhoto();el('overview').replaceChildren();el('detail').replaceChildren();return;}
+ selected=t.id;
+ if(!t.visible.includes(gate))gate=t.visible[0];
+ const prev=el('choices').scrollTop;
+ el('choices').innerHTML=matches.map(m=>'<button data-id="'+esc(m.id)+'" class="option" aria-pressed="'+(m.id===t.id)+'">'+drawing(m,true)+'<span><strong>'+m.code+'　'+m.n+' 条</strong><small>'+m.lines.filter(l=>l.aircraft).length+' 条有机型标注</small></span><span class="n">'+m.visible.length+'</span></button>').join('');
+ el('choices').scrollTop=prev;
+ const selectedButton=el('choices').querySelector('[aria-pressed=true]');
+ if(!overview&&selectedButton){
+  const box=el('choices'),x=selectedButton.getBoundingClientRect(),y=box.getBoundingClientRect();
+  if(x.bottom>y.bottom||x.top<y.top)box.scrollTop+=x.top-y.top-7;
+  if(x.right>y.right||x.left<y.left)box.scrollLeft+=x.left-y.left-7;
+ }
+ detail(t);
+ el('overview').innerHTML=matches.map(m=>'<section class="card">'+head(m,true)+board(m,true)+'<div class="block">'+listGates(m,true)+lineTable(m,true)+'</div></section>').join('');
+}
+function filter(){
+ const q=norm(el('query').value.trim()),n=+el('bars').value,f=el('origin').value;
+ const exact=Object.keys(data.stands).find(g=>norm(g)===q||(!huahu&&/^\d+$/.test(q)&&norm(g)==='G'+q));
+ matches=[];
+ for(const t of styles){
+  if(n&&t.n!==n)continue;
+  const byStyle=!q||norm(t.id).includes(q)||norm(t.code).includes(q)||t.lines.some(l=>aircraftMatches(l.aircraft,q));
+  const visible=t.gates.filter(g=>{
+   const o=data.stands[g];
+   const byOrigin=f==='warn'?!!o.note:!f||o.evidence===f;
+   return byOrigin&&(exact?g===exact:byStyle||norm(g).includes(q));
+  });
+  if(visible.length||(!t.gates.length&&byStyle&&!f))matches.push({...t,visible});
+ }
+ active=null;gate=exact||null;
+ if(q)selected=null;
+ render();
+}
+function reset(){
+ el('query').value='';el('bars').value='';el('origin').value='';selected=null;gate=null;active=null;filter();
+}
+function load(text,name,file){
+ const db=JSON.parse(text.replace(/^\uFEFF/,'')),list=parseLibrary(db);
+ limit=Math.max(14,...list.map(t=>Math.ceil(t.lines.at(-1).x_m+1.8)));
+ data=db;styles=list;currentFile=file;overview=false;
+ el('alert').hidden=true;el('drop').hidden=true;el('app').hidden=false;el('reload').hidden=false;
+ el('status').textContent='●  '+name+'  ·  v'+(db.version??'—');
+ el('bars').innerHTML='<option value="">全部条数</option>'+[...new Set(styles.map(t=>t.n))].sort((a,b)=>a-b).map(n=>'<option value="'+n+'">'+n+' 条停止线</option>').join('');
+ const src=db.source;
+ el('summary').textContent='标线说明与来源　·　'+list.length+' 种样式　/　'+Object.keys(db.stands).length+' 个机位';
+ el('source').textContent=src?'场景 '+src.scene+'　·　'+src.mesh+'。尺寸来自场景网格和 UV 贴图。'+(Number.isFinite(src.max_station_delta_m)?'对象原点与 XP12 机位参考点的最大平面差为 '+(1000*src.max_station_delta_m).toFixed(1)+' mm。':''):'';
+ if(!pictures || folderName===airport){
+  pictures=new Map(Object.keys(presets.stand_library.stands).map(g=>[g,'StandViews/'+g+'.png']));
+  folderName=airport;el('disconnect').hidden=false;
+ }
+ folderStatus();reset();
+}
+function error(message){el('alert').textContent=message;el('alert').hidden=false;if(!data)el('drop').hidden=false;}
+async function read(file){
+ try{
+  if(!file||!file.name.toLowerCase().endsWith('.json'))throw Error('请选择 JSON 文件。');
+  load(await file.text(),file.name,file);
+ }catch(e){error('无法打开文件。'+e.message);}
+}
+async function local(){
+ if(location.protocol==='file:'){load(JSON.stringify(presets.stand_library),'离线快照 · '+airport,null);return;}
+ try{
+  const r=await fetch('./stand_library.json',{cache:'no-store'});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  load(await r.text(),'stand_library.json',null);
+ }catch(e){error('无法读取同目录下的 stand_library.json。'+e.message);}
+}
+el('pick').onclick=el('browse').onclick=()=>el('file').click();
+el('file').onchange=e=>{if(e.target.files[0])read(e.target.files[0]);e.target.value='';};
+el('reload').onclick=()=>currentFile?el('file').click():local();
+el('clear').onclick=el('reset').onclick=reset;
+el('bars').onchange=el('origin').onchange=el('query').oninput=filter;
+el('all').onclick=()=>{overview=true;render();};
+el('single').onclick=()=>{overview=false;render();};
+el('app').addEventListener('click',e=>{
+ if(e.target.closest('#zoom')){zoom();return;}
+ const arrow=e.target.closest('[data-step]');
+ if(arrow){stepGate(+arrow.dataset.step);return;}
+ const btn=e.target.closest('[data-id],[data-gate],[data-line]');
+ if(!btn)return;
+ const k=btn.dataset;
+ if(k.line){
+  active=active===+k.line?null:+k.line;
+  detail(matches.find(m=>m.id===selected));return;
+ }
+ selected=k.id||data.stands[k.gate].layout_id;gate=k.gate||null;active=null;
+ const scroll=overview;overview=false;render();
+ if(scroll)window.scrollTo(0,0);
+ if(pictures&&k.gate&&el('photo')&&el('photo').getBoundingClientRect().top<0)el('detail').scrollIntoView({block:'start'});
+});
+el('app').addEventListener('keydown',e=>{if(e.target.matches('g[data-line]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+window.addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('dragging');});
+window.addEventListener('dragleave',()=>document.body.classList.remove('dragging'));
+window.addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('dragging');read(e.dataTransfer.files[0]);});
+local();
+</script>
+</html>

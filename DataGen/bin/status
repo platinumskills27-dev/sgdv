@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/../.."
+export PYTHONDONTWRITEBYTECODE=1
+PYTHONPATH=DataGen/current python3 - <<'PY'
+from delivery import M,B,guard,get
+import subprocess
+unit='vdgs-zhec-lateral-1200-1228.service'
+result=subprocess.run(['systemctl','--user','show',unit,'-p','ActiveState','-p','SubState','-p','NRestarts'],capture_output=True,text=True)
+service=dict(line.split('=',1) for line in result.stdout.splitlines() if '=' in line)
+print(unit,service or '未找到本批服务')
+guard(M)
+p=M/'Reg'/B/'QA'
+print(B)
+if (p/'progress.json').is_file():
+ data=get(p/'progress.json')
+ if data.get('state')=='running' and service.get('ActiveState') not in ('active','activating'):
+  print('服务当前未运行，请以服务日志为准。以下为 MQ 最后记录。')
+ print(data)
+elif (p/'locked.json').exists():print('计划已经写入 MQ，尚无进度文件。')
+elif any((M/k/B).exists() for k in ['Cal','GT','Reg','CONFIG']):print('已有批次目录，缺少锁定或进度文件，请核对。')
+else:print('MQ 未创建正式批次目录，当前只有生成计划。')
+PY

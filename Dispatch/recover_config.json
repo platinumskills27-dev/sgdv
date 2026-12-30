@@ -1,0 +1,15 @@
+{
+  "schema": "vdgs.rgb-recovery.v1",
+  "airport": "ZBAA",
+  "runtime_sha256": "391faa3c8edd47e05bfa7a13b25a62ed9852222f67f8315d93d1d512b61bf580",
+  "base_keyframes": [0, 75, 150, 225, 300, 375, 450],
+  "fixed_offsets": [18, 37, 56],
+  "required_passes": 3,
+  "output_offset": 18,
+  "max_pairwise_lidar_position_m": 0.10,
+  "max_pairwise_rotation_deg": 0.10,
+  "max_pairwise_stop_x_m": 0.15,
+  "max_pairwise_axis_at_60m_m": 0.15,
+  "required_full_algorithm": true,
+  "threshold_policy": "Every disjoint seven-frame median must pass all original gates; all three pairs must pass all geometry gates. No substitutions, averaging, alternate files, dropping or retries."
+}

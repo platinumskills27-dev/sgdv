@@ -1,0 +1,1 @@
+../../06_Scripts/open_scene.sh

@@ -1,0 +1,63 @@
+{
+  "schema": "vdgs.camera.v1",
+  "id": "short_4096x3000",
+  "stream": "short",
+  "status": "field_estimate",
+  "model": "opencv_pinhole",
+  "image_size": [
+    4096,
+    3000
+  ],
+  "pixel_origin": "center_of_top_left_pixel",
+  "K": [
+    [
+      3622.8455520624548,
+      0.0,
+      2061.478023558216
+    ],
+    [
+      0.0,
+      3622.8455520624548,
+      1514.8852579438685
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "distortion_order": [
+    "k1",
+    "k2",
+    "p1",
+    "p2",
+    "k3"
+  ],
+  "distortion": [
+    -0.05871201950652615,
+    0.036446505376823805,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rectification": "keep_K_and_size",
+  "fit": {
+    "method": "RGB edge distance to projected OT128 points on two stairways, fixed relative transform",
+    "constraints": [
+      "fx=fy",
+      "skew=0",
+      "p1=p2=k3=0"
+    ],
+    "source_video": "video25-20261223T134953Z-38d628f3484a/short/sample.mp4",
+    "source_sha256": "f380c03ab3ebee0e029dc785a99fdd1b0b4ac33a45c690fc92863e951428e3d7",
+    "frame_index_zero_based": 1392,
+    "source_frame_bgr_sha256": "6460e3a0c4570daa0d105f8d10c85782deb44ddb34f7a7b07a6909cef756d758",
+    "sensor_config_sha256": "eefd48e00b9fa2c56cd351b38d07a19717e5ac85d0d8526142fd16b055d0e7a6",
+    "estimator_sha256": "3f7d93b1a42af25bfe157fe7518fec69330f8728ed8b804154957726a0e7ead4",
+    "estimate_sha256": "0891eb61f61bea75977107b1b2789f18819bc34b48c3e3f6919ea4113f7641fe"
+  },
+  "limits": [
+    "Same lens, focus, zoom and uncropped sensor mode only.",
+    "Verify separately on each physical camera. No calibration target or independent ground truth."
+  ]
+}

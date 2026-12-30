@@ -1,0 +1,17 @@
+{
+  "id":"pilot-001",
+  "bundle":"avf-001",
+  "scope":"Offline simulation pilot, not airport acceptance",
+  "airport":"ZHEC",
+  "stand":"346",
+  "cases":["051","052"],
+  "selection":"First two MQ cases in ascending order, one per entry path",
+  "demo":["250"],
+  "period_ms":200,
+  "duration_ms":90000,
+  "max_abs_x_m":0.05,
+  "max_abs_y_m":0.05,
+  "diagnostic_nose_gate_m":10,
+  "minimum_coverage":null,
+  "formal_acceptance":false
+}

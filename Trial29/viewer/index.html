@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>VDGS · 鄂州花湖机场进位回放</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="ui.css"></head>
+<body><svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 2.5 7v10l9.5 5 9.5-5V7L12 2Zm0 20V12L2.5 7M12 12l9.5-5"/></symbol>
+<symbol id="cam" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-4v12l-6-4Z"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M2 9V3h6m8 0h6v6M2 15v6h6m8 0h6v-6"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></symbol>
+<symbol id="tv" viewBox="0 0 24 24"><rect x="1.8" y="3.5" width="20.4" height="14" rx="1"/><path d="M12 18v3m-4 0h8"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M4 2h10l6 6v14H4ZM14 2v6h6M8 12h8M8 16h8"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M5 5v14m14 0L8 12l11-7Z"/></symbol></defs></svg>
+<header><strong id="stand">ZHEC</strong><span class="tag">进位仿真</span><select id="cases" aria-label="选择案例"></select><span id="plan"></span><span class="bar"></span><span id="frame"></span><span id="time"></span><span class="sp"></span><span class="status" id="pair"></span><button id="summary">案例总览</button><button id="details"><svg><use href="#doc"/></svg>帧详情</button></header>
+<main>
+<section id="cloudPanel"><nav><svg><use href="#cube"/></svg><b>三维点云</b><span>S 系 · m</span><span class="sp"></span>
+<select id="color" aria-label="着色"><option>按高度</option><option>反射率</option></select>
+<div id="views"><button class="on">三维</button><button>俯视</button><button>正视</button></div></nav>
+<div class="body" id="space"><canvas id="cloud"></canvas>
+<div class="tl"><b id="ac"></b><small id="target"></small></div><div class="tr" id="source"></div>
+<div class="grad"><span id="scaleLabel">高度 Z · m</span><i></i><div id="scaleTicks"></div></div>
+<div id="zoompad"><button id="plus" title="放大">＋</button><button id="minus" title="缩小">−</button><button id="reset" title="重置"><svg><use href="#cross"/></svg></button></div>
+<div class="bl"><span id="points"></span><i></i>机位线<i></i>三维框</div></div></section>
+<section id="camPanel"><nav><svg><use href="#cam"/></svg><b>相机画面</b><span>RGB</span><span class="sp"></span><label><input id="project" type="checkbox">点云投影</label><label><input id="boxes" type="checkbox" checked>检测框</label></nav><div class="body"><canvas id="camera"></canvas></div></section>
+<section><nav><svg><use href="#cross"/></svg><b>鼻轮局部</b><span class="sp"></span><span id="contact"></span></nav><div class="body"><canvas id="wheel"></canvas></div></section>
+<section id="screen"><nav><svg><use href="#tv"/></svg><b>引导屏预览</b><span class="sp"></span><span id="sim">模拟</span></nav><div class="body"><canvas id="led"></canvas></div></section>
+</main>
+<div class="metrics"><article>机型识别<div id="type"></div></article><article>鼻轮接地点 · S 系<div id="xy"></div></article><article><span id="distlabel">距目标线</span><div id="dist"></div></article><article>驾驶员横偏<div id="lat"></div></article><article>相对航向<div id="heading"></div></article><article>接近速度<div id="speed"></div></article></div>
+<footer><button id="back" title="上一帧"><svg><use href="#prev"/></svg></button><button id="play">▶</button><button id="next" title="下一帧"><svg style="transform:rotate(180deg)"><use href="#prev"/></svg></button>
+<span id="clock"></span><div id="progress"><input type="range" id="seek" min="0" value="0" max="899" aria-label="回放进度"><div id="band"></div></div><button id="guideto" title="跳至下一段距离引导">引导</button><button id="stopto" title="跳至下一段模拟停止">停止帧</button><select id="rate" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select><span id="note">离线试验 · 未核准</span></footer>
+<dialog><div><strong>帧详情</strong><button id="close">关闭</button></div><pre id="data"></pre></dialog>
+<dialog id="overview"><div><strong>鄂州花湖机场 · 案例总览</strong><button id="return">关闭</button></div>
+<p id="breakdown"></p><p>每组 900 扫，点击组号可查看回放。计划机型未参与识别。0009 最大行差 1.4962 px，接近 1.5 px 上限。</p>
+<table><thead><tr><th>组号</th><th>机位</th><th>计划机型</th><th>标定方法</th><th>飞机框</th><th>鼻轮投影</th><th>接地点</th><th>距离引导</th><th>模拟停止</th></tr></thead><tbody id="overviewBody"></tbody></table>
+<p id="calcheck">原图抽查 · S1 上方 17 行横差中位数（向右为正）　0001 +12.88 px，0003 +14.13 px，0007 −2.12 px，0009 +0.95 px。两例自动复核仍见同向偏差。首圈地面片绝对高度中位数 3.76～3.90 mm，仅表示内部一致性，未验证绝对精度。</p>
+<p>蓝色为方位指示，黄色为距离引导，红色为模拟停止。等待或捕获阶段以灰色显示。停止也可能由测量中断触发，不代表飞机已停稳。所有外参均为未核准候选。</p></dialog>
+<div id="loading">读取本组数据…</div>
+<script src="catalog.js"></script><script src="ips.js"></script></body></html>

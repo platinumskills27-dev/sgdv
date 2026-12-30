@@ -1,0 +1,1308 @@
+{
+  "version": "pl-1.0",
+  "units": "m",
+  "sources": {
+    "747-400_Rev_F": {
+      "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-400_Rev_F.pdf",
+      "sha256": "9dd5baf00f3b9e5fdaa0bdf25425e1e65c9c6ee440d5b5c547956f95ccacef08"
+    },
+    "757_Rev_H": {
+      "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf",
+      "sha256": "7f2dde89ecbdecbc8d3254cd4c028d8ece96aae4aa56f8a314406dd996dc4079"
+    },
+    "767_REV_K": {
+      "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf",
+      "sha256": "af2a91f1cba372f09592aadf0b3f60fdc6cd8144034941292b45ddd695d3d3eb"
+    },
+    "777-200-200ER-300_Rev_E": {
+      "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf",
+      "sha256": "ef189aefb353fc15a33866453c51fe2e6251d54a8ca979ba639e9980e5cf19a5"
+    },
+    "777-200LR-300ER-F_Rev_G": {
+      "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf",
+      "sha256": "9c98f2e9c013615c0eaa9dc87ccb82544b7a3333ed1b725d996e283d50da142a"
+    },
+    "787_ACAP_Rev_Q": {
+      "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf",
+      "sha256": "b9f0398de13da78aa0391b9aefa32b1ecdecf5032d83413381018aeae81c57f6"
+    },
+    "MD11": {
+      "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/MD11.pdf",
+      "sha256": "eb44810f8e8800b680137a52fbdf3c188aa67db6b6315b20318edea7e2e503e6"
+    },
+    "a350-aircraft-characteristics-airport-and-maintenance-planning": {
+      "url": "https://mediaassets.airbus.com/pm_38_916_916746-gxtwm2qvq4.pdf?fileName=a350-aircraft-characteristics-airport-and-maintenance-planning.pdf",
+      "sha256": "6215b841fa8acf5a47411a7cc3654b3feb070892c572db68a4bde8403a4292f0"
+    },
+    "ac-a330-dec-2026": {
+      "url": "https://mediaassets.airbus.com/pm_38_947_947445-4pkcw1ooov.pdf?fileName=ac-a330-dec-2026.pdf",
+      "sha256": "69c7960ccd6d59e03e9fe447bf9f4565b980afb31033ca3a4fc03dbf8c89561b"
+    },
+    "ac-a340-200-300-dec-2026": {
+      "url": "https://mediaassets.airbus.com/pm_38_947_947439-n8sqa3xb3t.pdf?fileName=ac-a340-200-300-dec-2026.pdf",
+      "sha256": "1bc92962b19936ce6dc4bc239a3a7adbd26b247e480a7c7e93ef9f2665035253"
+    },
+    "ac-a340-500-600-dec-2026": {
+      "url": "https://mediaassets.airbus.com/pm_38_947_947436-qwgyab6qjo.pdf?fileName=ac-a340-500-600-dec-2026.pdf",
+      "sha256": "4e581c2ef73ab0308f673dcebc3f7ae88f2b58fec3f19c77c0d80bd88208ea60"
+    },
+    "airbus-commercial-aircraft-ac-a380-dec-2026": {
+      "url": "https://mediaassets.airbus.com/pm_38_947_947448-2ahmdopq8d.pdf?fileName=airbus-commercial-aircraft-ac-a380-dec-2026.pdf",
+      "sha256": "b61344e6893965992e9c3894c07980aff4bfdf8d10b0cc7679f86a83d05fd617"
+    }
+  },
+  "profiles": {
+    "A330": {
+      "document": "ac-a330-dec-2026",
+      "page": 62,
+      "width_at_1_2_4_m": [
+        2.05,
+        3,
+        4.23
+      ],
+      "width_reference_m": 5.64,
+      "kind": "drawing_estimate"
+    },
+    "A340-early": {
+      "document": "ac-a340-200-300-dec-2026",
+      "page": 40,
+      "width_at_1_2_4_m": [
+        2.05,
+        2.86,
+        4.09
+      ],
+      "width_reference_m": 5.64,
+      "kind": "drawing_estimate"
+    },
+    "A340-late": {
+      "document": "ac-a340-500-600-dec-2026",
+      "page": 42,
+      "width_at_1_2_4_m": [
+        2.11,
+        2.95,
+        4.35
+      ],
+      "width_reference_m": 5.64,
+      "kind": "drawing_estimate"
+    },
+    "A350": {
+      "document": "a350-aircraft-characteristics-airport-and-maintenance-planning",
+      "page": 51,
+      "width_at_1_2_4_m": [
+        2.13,
+        2.93,
+        4.13
+      ],
+      "width_reference_m": 5.96,
+      "kind": "drawing_estimate"
+    },
+    "A380": {
+      "document": "airbus-commercial-aircraft-ac-a380-dec-2026",
+      "page": 35,
+      "width_at_1_2_4_m": [
+        3.04,
+        3.9,
+        5.2
+      ],
+      "width_reference_m": 7.14,
+      "kind": "drawing_estimate"
+    },
+    "B747": {
+      "document": "747-400_Rev_F",
+      "page": 31,
+      "width_at_1_2_4_m": [
+        2.48,
+        3.24,
+        4.2
+      ],
+      "width_reference_m": 6.5,
+      "kind": "drawing_estimate"
+    },
+    "B757": {
+      "document": "757_Rev_H",
+      "page": 20,
+      "width_at_1_2_4_m": [
+        1.76,
+        2.85,
+        3.53
+      ],
+      "width_reference_m": 3.76,
+      "kind": "drawing_estimate"
+    },
+    "B767": {
+      "document": "767_REV_K",
+      "page": 30,
+      "width_at_1_2_4_m": [
+        2.33,
+        3.1,
+        4.4
+      ],
+      "width_reference_m": 5.03,
+      "kind": "drawing_estimate"
+    },
+    "B777": {
+      "document": "777-200-200ER-300_Rev_E",
+      "page": 20,
+      "width_at_1_2_4_m": [
+        2.56,
+        3.24,
+        4.6
+      ],
+      "width_reference_m": 6.2,
+      "kind": "drawing_estimate"
+    },
+    "B787": {
+      "document": "787_ACAP_Rev_Q",
+      "page": 21,
+      "width_at_1_2_4_m": [
+        2.35,
+        3.13,
+        4.43
+      ],
+      "width_reference_m": 5.77,
+      "kind": "drawing_estimate"
+    },
+    "MD-11": {
+      "document": "MD11",
+      "page": 14,
+      "width_at_1_2_4_m": [
+        2.65,
+        3.54,
+        4.64
+      ],
+      "width_reference_m": 6.0,
+      "kind": "drawing_estimate"
+    }
+  },
+  "aircraft": [
+    {
+      "subtype": "A330-200",
+      "family": "A330",
+      "aliases": [],
+      "document": "ac-a330-dec-2026",
+      "pages": [
+        63,
+        64,
+        65,
+        103
+      ],
+      "reference_m": {
+        "length": [
+          58.37,
+          59
+        ],
+        "span": [
+          60.3,
+          60.3
+        ],
+        "nose_to_nlg": [
+          6.67,
+          6.67
+        ],
+        "fuselage_width": [
+          5.64,
+          5.64
+        ]
+      },
+      "profile": "A330",
+      "engine_count": 2,
+      "note": "Pre/Post Mod 48979",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "A330-200F",
+      "family": "A330",
+      "aliases": [],
+      "document": "ac-a330-dec-2026",
+      "pages": [
+        71,
+        72,
+        103
+      ],
+      "reference_m": {
+        "length": [
+          58.36,
+          58.82
+        ],
+        "span": [
+          60.3,
+          60.3
+        ],
+        "nose_to_nlg": [
+          6.67,
+          6.67
+        ],
+        "fuselage_width": [
+          5.64,
+          5.64
+        ]
+      },
+      "profile": "A330",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "A330-300",
+      "family": "A330",
+      "aliases": [],
+      "document": "ac-a330-dec-2026",
+      "pages": [
+        61,
+        62,
+        103
+      ],
+      "reference_m": {
+        "length": [
+          63.67,
+          63.7
+        ],
+        "span": [
+          60.3,
+          60.3
+        ],
+        "nose_to_nlg": [
+          6.67,
+          6.67
+        ],
+        "fuselage_width": [
+          5.64,
+          5.64
+        ]
+      },
+      "profile": "A330",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "A330-800",
+      "family": "A330",
+      "aliases": [],
+      "document": "ac-a330-dec-2026",
+      "pages": [
+        68,
+        69,
+        103
+      ],
+      "reference_m": {
+        "length": [
+          58.36,
+          58.82
+        ],
+        "span": [
+          64.0,
+          64.0
+        ],
+        "nose_to_nlg": [
+          6.67,
+          6.67
+        ],
+        "fuselage_width": [
+          5.64,
+          5.64
+        ]
+      },
+      "profile": "A330",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "A330-900",
+      "family": "A330",
+      "aliases": [],
+      "document": "ac-a330-dec-2026",
+      "pages": [
+        66,
+        67,
+        103
+      ],
+      "reference_m": {
+        "length": [
+          63.66,
+          63.69
+        ],
+        "span": [
+          64,
+          64
+        ],
+        "nose_to_nlg": [
+          6.67,
+          6.67
+        ],
+        "fuselage_width": [
+          5.64,
+          5.64
+        ]
+      },
+      "profile": "A330",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "A340-200",
+      "family": "A340",
+      "aliases": [],
+      "document": "ac-a340-200-300-dec-2026",
+      "pages": [
+        41,
+        42,
+        59
+      ],
+      "reference_m": {
+        "length": [
+          59.39,
+          59.42
+        ],
+        "span": [
+          60.3,
+          60.3
+        ],
+        "nose_to_nlg": [
+          6.67,
+          6.67
+        ],
+        "fuselage_width": [
+          5.64,
+          5.64
+        ]
+      },
+      "profile": "A340-early",
+      "engine_count": 4,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "A340-300",
+      "family": "A340",
+      "aliases": [],
+      "document": "ac-a340-200-300-dec-2026",
+      "pages": [
+        39,
+        40,
+        59
+      ],
+      "reference_m": {
+        "length": [
+          63.66,
+          63.69
+        ],
+        "span": [
+          60.3,
+          60.3
+        ],
+        "nose_to_nlg": [
+          6.67,
+          6.67
+        ],
+        "fuselage_width": [
+          5.64,
+          5.64
+        ]
+      },
+      "profile": "A340-early",
+      "engine_count": 4,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "A340-500",
+      "family": "A340",
+      "aliases": [],
+      "document": "ac-a340-500-600-dec-2026",
+      "pages": [
+        43,
+        44,
+        60
+      ],
+      "reference_m": {
+        "length": [
+          67.33,
+          67.93
+        ],
+        "span": [
+          63.45,
+          63.45
+        ],
+        "nose_to_nlg": [
+          6.58,
+          6.58
+        ],
+        "fuselage_width": [
+          5.64,
+          5.64
+        ]
+      },
+      "profile": "A340-late",
+      "engine_count": 4,
+      "note": "截面宽度用同系列前机身参考，非本子型号独立宽度标注",
+      "width_source": "family_proxy",
+      "nose_source": "manufacturer",
+      "width_reference": {
+        "document": "ac-a340-200-300-dec-2026",
+        "page": 59
+      }
+    },
+    {
+      "subtype": "A340-600",
+      "family": "A340",
+      "aliases": [],
+      "document": "ac-a340-500-600-dec-2026",
+      "pages": [
+        41,
+        42,
+        60
+      ],
+      "reference_m": {
+        "length": [
+          74.77,
+          75.36
+        ],
+        "span": [
+          63.45,
+          63.45
+        ],
+        "nose_to_nlg": [
+          6.58,
+          6.58
+        ],
+        "fuselage_width": [
+          5.64,
+          5.64
+        ]
+      },
+      "profile": "A340-late",
+      "engine_count": 4,
+      "note": "截面宽度用同系列前机身参考，非本子型号独立宽度标注",
+      "width_source": "family_proxy",
+      "nose_source": "manufacturer",
+      "width_reference": {
+        "document": "ac-a340-200-300-dec-2026",
+        "page": 59
+      }
+    },
+    {
+      "subtype": "A350-900",
+      "family": "A350",
+      "aliases": [],
+      "document": "a350-aircraft-characteristics-airport-and-maintenance-planning",
+      "pages": [
+        50,
+        51
+      ],
+      "reference_m": {
+        "length": [
+          66.61,
+          66.8
+        ],
+        "span": [
+          64.75,
+          64.75
+        ],
+        "nose_to_nlg": [
+          4.63,
+          4.63
+        ],
+        "fuselage_width": [
+          5.96,
+          5.96
+        ]
+      },
+      "profile": "A350",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "A350-1000",
+      "family": "A350",
+      "aliases": [],
+      "document": "a350-aircraft-characteristics-airport-and-maintenance-planning",
+      "pages": [
+        52,
+        53
+      ],
+      "reference_m": {
+        "length": [
+          73.59,
+          73.79
+        ],
+        "span": [
+          64.75,
+          64.75
+        ],
+        "nose_to_nlg": [
+          4.63,
+          4.63
+        ],
+        "fuselage_width": [
+          5.96,
+          5.96
+        ]
+      },
+      "profile": "A350",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "A350F",
+      "family": "A350",
+      "aliases": [
+        "A350-1000F"
+      ],
+      "document": "a350-aircraft-characteristics-airport-and-maintenance-planning",
+      "pages": [
+        54,
+        55
+      ],
+      "reference_m": {
+        "length": [
+          70.42,
+          70.61
+        ],
+        "span": [
+          64.75,
+          64.75
+        ],
+        "nose_to_nlg": [
+          4.63,
+          4.63
+        ],
+        "fuselage_width": [
+          5.96,
+          5.96
+        ]
+      },
+      "profile": "A350",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "A380-800",
+      "family": "A380",
+      "aliases": [],
+      "document": "airbus-commercial-aircraft-ac-a380-dec-2026",
+      "pages": [
+        34,
+        35
+      ],
+      "reference_m": {
+        "length": [
+          72.57,
+          72.73
+        ],
+        "span": [
+          79.75,
+          79.75
+        ],
+        "nose_to_nlg": [
+          4.97,
+          4.97
+        ],
+        "fuselage_width": [
+          7.14,
+          7.14
+        ]
+      },
+      "profile": "A380",
+      "engine_count": 4,
+      "note": "前轮到翼下主轮轴",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B747-400",
+      "family": "B747",
+      "aliases": [],
+      "document": "747-400_Rev_F",
+      "pages": [
+        31
+      ],
+      "reference_m": {
+        "length": [
+          70.67,
+          70.67
+        ],
+        "span": [
+          64.44,
+          64.92
+        ],
+        "nose_to_nlg": [
+          7.75,
+          7.75
+        ],
+        "fuselage_width": [
+          6.5,
+          6.5
+        ]
+      },
+      "profile": "B747",
+      "engine_count": 4,
+      "note": "含机翼载荷变化，不含 Domestic 构型",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B757-200",
+      "family": "B757",
+      "aliases": [],
+      "document": "757_Rev_H",
+      "pages": [
+        20
+      ],
+      "reference_m": {
+        "length": [
+          47.32,
+          47.32
+        ],
+        "span": [
+          38.05,
+          38.05
+        ],
+        "nose_to_nlg": [
+          5.89,
+          5.89
+        ],
+        "fuselage_width": [
+          3.76,
+          3.76
+        ]
+      },
+      "profile": "B757",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B757-200F",
+      "family": "B757",
+      "aliases": [
+        "B757-200PF"
+      ],
+      "document": "757_Rev_H",
+      "pages": [
+        20
+      ],
+      "reference_m": {
+        "length": [
+          47.32,
+          47.32
+        ],
+        "span": [
+          38.05,
+          38.05
+        ],
+        "nose_to_nlg": [
+          5.89,
+          5.89
+        ],
+        "fuselage_width": [
+          3.76,
+          3.76
+        ]
+      },
+      "profile": "B757",
+      "engine_count": 2,
+      "note": "项目标签对应原厂 757-200PF 尺寸，不含改装翼梢",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B757-300",
+      "family": "B757",
+      "aliases": [],
+      "document": "757_Rev_H",
+      "pages": [
+        21
+      ],
+      "reference_m": {
+        "length": [
+          54.43,
+          54.43
+        ],
+        "span": [
+          38.06,
+          38.06
+        ],
+        "nose_to_nlg": [
+          5.89,
+          5.89
+        ],
+        "fuselage_width": [
+          3.76,
+          3.76
+        ]
+      },
+      "profile": "B757",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B767-200",
+      "family": "B767",
+      "aliases": [],
+      "document": "767_REV_K",
+      "pages": [
+        28
+      ],
+      "reference_m": {
+        "length": [
+          48.51,
+          48.51
+        ],
+        "span": [
+          47.57,
+          47.57
+        ],
+        "nose_to_nlg": [
+          4.55,
+          4.55
+        ],
+        "fuselage_width": [
+          5.03,
+          5.03
+        ]
+      },
+      "profile": "B767",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B767-200ER",
+      "family": "B767",
+      "aliases": [],
+      "document": "767_REV_K",
+      "pages": [
+        28
+      ],
+      "reference_m": {
+        "length": [
+          48.51,
+          48.51
+        ],
+        "span": [
+          47.57,
+          47.57
+        ],
+        "nose_to_nlg": [
+          4.55,
+          4.55
+        ],
+        "fuselage_width": [
+          5.03,
+          5.03
+        ]
+      },
+      "profile": "B767",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B767-300",
+      "family": "B767",
+      "aliases": [],
+      "document": "767_REV_K",
+      "pages": [
+        29
+      ],
+      "reference_m": {
+        "length": [
+          54.94,
+          54.94
+        ],
+        "span": [
+          47.57,
+          47.57
+        ],
+        "nose_to_nlg": [
+          4.55,
+          4.55
+        ],
+        "fuselage_width": [
+          5.03,
+          5.03
+        ]
+      },
+      "profile": "B767",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B767-300ER",
+      "family": "B767",
+      "aliases": [],
+      "document": "767_REV_K",
+      "pages": [
+        29
+      ],
+      "reference_m": {
+        "length": [
+          54.94,
+          54.94
+        ],
+        "span": [
+          47.57,
+          47.57
+        ],
+        "nose_to_nlg": [
+          4.55,
+          4.55
+        ],
+        "fuselage_width": [
+          5.03,
+          5.03
+        ]
+      },
+      "profile": "B767",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B767-300F",
+      "family": "B767",
+      "aliases": [],
+      "document": "767_REV_K",
+      "pages": [
+        30
+      ],
+      "reference_m": {
+        "length": [
+          54.94,
+          54.94
+        ],
+        "span": [
+          47.57,
+          47.57
+        ],
+        "nose_to_nlg": [
+          4.55,
+          4.55
+        ],
+        "fuselage_width": [
+          5.03,
+          5.03
+        ]
+      },
+      "profile": "B767",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B767-400ER",
+      "family": "B767",
+      "aliases": [],
+      "document": "767_REV_K",
+      "pages": [
+        31
+      ],
+      "reference_m": {
+        "length": [
+          61.37,
+          61.37
+        ],
+        "span": [
+          51.92,
+          51.92
+        ],
+        "nose_to_nlg": [
+          4.56,
+          4.56
+        ],
+        "fuselage_width": [
+          5.03,
+          5.03
+        ]
+      },
+      "profile": "B767",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B777-200",
+      "family": "B777",
+      "aliases": [],
+      "document": "777-200-200ER-300_Rev_E",
+      "pages": [
+        20
+      ],
+      "reference_m": {
+        "length": [
+          63.73,
+          63.73
+        ],
+        "span": [
+          60.93,
+          60.93
+        ],
+        "nose_to_nlg": [
+          5.89,
+          5.89
+        ],
+        "fuselage_width": [
+          6.2,
+          6.2
+        ]
+      },
+      "profile": "B777",
+      "engine_count": 2,
+      "note": "200/200ER 共用基本外形",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B777-200ER",
+      "family": "B777",
+      "aliases": [],
+      "document": "777-200-200ER-300_Rev_E",
+      "pages": [
+        20
+      ],
+      "reference_m": {
+        "length": [
+          63.73,
+          63.73
+        ],
+        "span": [
+          60.93,
+          60.93
+        ],
+        "nose_to_nlg": [
+          5.89,
+          5.89
+        ],
+        "fuselage_width": [
+          6.2,
+          6.2
+        ]
+      },
+      "profile": "B777",
+      "engine_count": 2,
+      "note": "原厂 200 系列公用外形，机鼻及截面借用 200 图纸。长度和翼展另见 https://www.boeing.com/Commercial/777",
+      "width_source": "family_proxy",
+      "nose_source": "family_proxy"
+    },
+    {
+      "subtype": "B777-300",
+      "family": "B777",
+      "aliases": [],
+      "document": "777-200-200ER-300_Rev_E",
+      "pages": [
+        21
+      ],
+      "reference_m": {
+        "length": [
+          73.86,
+          73.86
+        ],
+        "span": [
+          60.93,
+          60.93
+        ],
+        "nose_to_nlg": [
+          5.89,
+          5.89
+        ],
+        "fuselage_width": [
+          6.2,
+          6.2
+        ]
+      },
+      "profile": "B777",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B777-200LR",
+      "family": "B777",
+      "aliases": [],
+      "document": "777-200LR-300ER-F_Rev_G",
+      "pages": [
+        17
+      ],
+      "reference_m": {
+        "length": [
+          63.73,
+          63.73
+        ],
+        "span": [
+          64.8,
+          64.8
+        ],
+        "nose_to_nlg": [
+          5.89,
+          5.89
+        ],
+        "fuselage_width": [
+          6.2,
+          6.2
+        ]
+      },
+      "profile": "B777",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B777-300ER",
+      "family": "B777",
+      "aliases": [],
+      "document": "777-200LR-300ER-F_Rev_G",
+      "pages": [
+        18
+      ],
+      "reference_m": {
+        "length": [
+          73.86,
+          73.86
+        ],
+        "span": [
+          64.8,
+          64.8
+        ],
+        "nose_to_nlg": [
+          5.89,
+          5.89
+        ],
+        "fuselage_width": [
+          6.2,
+          6.2
+        ]
+      },
+      "profile": "B777",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B777F",
+      "family": "B777",
+      "aliases": [],
+      "document": "777-200LR-300ER-F_Rev_G",
+      "pages": [
+        19
+      ],
+      "reference_m": {
+        "length": [
+          63.73,
+          63.73
+        ],
+        "span": [
+          64.8,
+          64.8
+        ],
+        "nose_to_nlg": [
+          5.89,
+          5.89
+        ],
+        "fuselage_width": [
+          6.2,
+          6.2
+        ]
+      },
+      "profile": "B777",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B787-8",
+      "family": "B787",
+      "aliases": [],
+      "document": "787_ACAP_Rev_Q",
+      "pages": [
+        21
+      ],
+      "reference_m": {
+        "length": [
+          56.72,
+          56.72
+        ],
+        "span": [
+          60.12,
+          60.12
+        ],
+        "nose_to_nlg": [
+          5.41,
+          5.41
+        ],
+        "fuselage_width": [
+          5.77,
+          5.77
+        ]
+      },
+      "profile": "B787",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B787-9",
+      "family": "B787",
+      "aliases": [],
+      "document": "787_ACAP_Rev_Q",
+      "pages": [
+        22
+      ],
+      "reference_m": {
+        "length": [
+          62.81,
+          62.81
+        ],
+        "span": [
+          60.12,
+          60.12
+        ],
+        "nose_to_nlg": [
+          5.41,
+          5.41
+        ],
+        "fuselage_width": [
+          5.77,
+          5.77
+        ]
+      },
+      "profile": "B787",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "B787-10",
+      "family": "B787",
+      "aliases": [],
+      "document": "787_ACAP_Rev_Q",
+      "pages": [
+        23
+      ],
+      "reference_m": {
+        "length": [
+          68.3,
+          68.3
+        ],
+        "span": [
+          60.12,
+          60.12
+        ],
+        "nose_to_nlg": [
+          5.41,
+          5.41
+        ],
+        "fuselage_width": [
+          5.77,
+          5.77
+        ]
+      },
+      "profile": "B787",
+      "engine_count": 2,
+      "note": "",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "MD-11",
+      "family": "MD-11",
+      "aliases": [],
+      "document": "MD11",
+      "pages": [
+        12,
+        13,
+        14,
+        22
+      ],
+      "reference_m": {
+        "length": [
+          61.2,
+          61.6
+        ],
+        "span": [
+          51.97,
+          51.97
+        ],
+        "nose_to_nlg": [
+          8.5,
+          8.5
+        ],
+        "fuselage_width": [
+          6.0,
+          6.02
+        ]
+      },
+      "profile": "MD-11",
+      "engine_count": 3,
+      "note": "共用基本外形，长度随发动机构型变化",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    },
+    {
+      "subtype": "MD-11F",
+      "family": "MD-11",
+      "aliases": [],
+      "document": "MD11",
+      "pages": [
+        12,
+        13,
+        14,
+        22
+      ],
+      "reference_m": {
+        "length": [
+          61.2,
+          61.6
+        ],
+        "span": [
+          51.97,
+          51.97
+        ],
+        "nose_to_nlg": [
+          8.5,
+          8.5
+        ],
+        "fuselage_width": [
+          6.0,
+          6.02
+        ]
+      },
+      "profile": "MD-11",
+      "engine_count": 3,
+      "note": "共用基本外形，长度随发动机构型变化",
+      "width_source": "manufacturer",
+      "nose_source": "manufacturer"
+    }
+  ]
+}

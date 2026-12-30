@@ -1,0 +1,12 @@
+{
+  "version": "contour-1.0",
+  "status": "experimental_uncalibrated",
+  "stable_cycles": 3,
+  "max_gap_s": 0.30,
+  "error_budget_m": {"span": 1.5, "length": 1.5, "nose_to_nlg": 0.65, "fuselage_width": 0.35},
+  "drawing_error_m": 0.55,
+  "template_max_rms": 1.0,
+  "template_min_margin": 1.0,
+  "visual_min_score": 0.85,
+  "visual_margin": 0.20
+}

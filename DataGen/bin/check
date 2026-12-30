@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Inspect without launching simulations, timers, uploads or notifications.
+set -euo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
+cd "$root"
+p=06_Scripts/airports/ZHEC_Lateral
+case "${1:-local}" in
+ local|--remote) ;;
+ *) echo '用法：DataGen/bin/check [--remote]' >&2; exit 2 ;;
+esac
+export PYTHONDONTWRITEBYTECODE=1
+test "$p" -ef DataGen/current
+test 00_Inbox/VDGS_Docking_Prompt.md -ef DataGen/00_Inbox/VDGS_Docking_Prompt.md
+sha256sum -c --quiet "$p/worker.sha256"
+test -x 02_Tools/tour-env/bin/python
+test -x 02_Tools/blender-4.5.18-linux-x64/blender
+python3 - <<'PY'
+from pathlib import Path
+import json, collections
+base=Path('DataGen')
+broken=[str(f) for f in base.rglob('*') if f.is_symlink() and not f.exists()]
+if broken:raise SystemExit('无法访问的链接 '+', '.join(broken))
+cur=base/'current'
+data=json.loads((cur/'planned.json').read_bytes())
+ms=json.loads((cur/'mounts.json').read_bytes())
+print('机位',len(ms),'计划组数',len(data),'机型',len({i['model'] for i in data.values()}))
+print('按立杆方向统计',dict(collections.Counter('左' if ms[i['stand']]['mast_lateral_m']>0 else '右' for i in data.values())))
+PY
+python3 DataGen/current/batch.py check
+if [[ "${1:-local}" == --remote ]]; then
+  wellocean 'set -eu;cd ~/mingqi_workspace/VDGS
+    test -x 02_Tools/blender-4.5.18-linux-x64/blender
+    test -d 02_Tools/vdpk && test -d 02_Tools/hesai
+    test -s 06_Scripts/pilot/packet.so && test -x 06_Scripts/pilot/offline
+    test -s 06_Scripts/blind10b/layered.so
+    nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
+    sha256sum -c --quiet -' <"$p/worker.sha256"
+  echo 'wellocean 依赖和计算脚本校验通过'
+fi

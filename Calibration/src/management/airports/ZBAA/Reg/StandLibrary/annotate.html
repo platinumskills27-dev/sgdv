@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-cl8T+31MPPZds1AWSEIhCuBVbZ3a/jcAxbo00+RiIQk='; style-src 'self' 'unsafe-inline'; img-src blob:; media-src blob:; base-uri 'none'; form-action 'none'">
+  <title>关键帧标注 · ZBAA 北京首都机场</title>
+  <style>:root{
+  --ink:#172f40;--muted:#597083;--teal:#006d63;--pale:#e4f4ef;--rule:#d9e2e7;
+  --navy:#102a3c;--gold:#ffc951;--cyan:#49e2d2;--red:#ac392e;
+  font:14px/1.55 system-ui,"Noto Sans CJK SC","Microsoft Yahei",sans-serif;color:var(--ink);
+  background:#f1f5f7;font-variant-numeric:tabular-nums
+}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{min-height:100vh}a{text-decoration:none;color:inherit}
+input,button,select,.btn{font:inherit;color:inherit;border:1px solid #cbd8df;background:white;border-radius:7px;padding:8px 12px;min-width:0;max-width:100%}
+input,select{height:40px;width:100%}input[type=checkbox]{height:16px;width:16px;accent-color:var(--teal);vertical-align:middle}
+button,select,.btn{cursor:pointer}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:550;line-height:1.5}
+button:hover:not(:disabled),.btn:hover{border-color:#509892;color:var(--teal)}
+button:disabled{opacity:.45;cursor:default}
+button.primary,.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.primary:hover:not(:disabled),.primary:hover{background:#00554f;color:white}
+:focus-visible{outline:3px solid #38b9a6;outline-offset:2px}
+[hidden]{display:none!important}
+header{background:white;border-bottom:1px solid var(--rule)}
+header>div,main{width:min(1540px,95%);margin:auto}
+header>div,.row,.actions,.brand,nav,.top,.heading,.label,.fieldline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div{min-height:69px;gap:36px}
+.brand{font-weight:750;font-size:16px;letter-spacing:.4px}
+.brand svg{height:34px;width:34px}
+.brand span{border-left:1px solid var(--rule);padding-left:11px;font-size:14px;letter-spacing:1px}
+nav{gap:6px}nav a{padding:9px 16px;border-radius:7px;font-weight:550;color:var(--muted)}
+nav a[aria-current],nav a:hover,button[aria-pressed=true]{color:var(--teal);background:var(--pale);border-color:#80bdb5}
+.local{margin-left:auto;color:var(--muted);font-size:12px}.local:before{content:"";display:inline-block;background:#1b9774;width:7px;height:7px;border-radius:50%;margin-right:7px}
+main{padding:22px 0 28px}.heading,.top,.label{justify-content:space-between}
+.heading{margin-bottom:19px}
+h1{font-size:24px;font-weight:680;letter-spacing:.5px}h2{font-size:16px}h3{font-size:14px}
+p,.hint,small{color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.heading p{margin-top:3px}.actions{gap:8px}.actions>*{white-space:nowrap}
+.grid{display:grid;gap:18px;align-items:start;grid-template-columns:minmax(0,1.6fr) minmax(345px,1fr)}
+.grid.video{grid-template-columns:minmax(0,1fr) clamp(335px,27vw,415px)}
+.stack{display:grid;gap:16px;min-width:0}.panel{border:1px solid var(--rule);border-radius:12px;background:white;min-width:0;overflow:hidden;box-shadow:0 2px 3px #0e2d3e04}
+.pad,.top{padding:16px 19px}.top+.pad{padding-top:0}
+.field{display:grid;gap:6px;min-width:0;flex:1}.label,label{font-size:13px;font-weight:550}
+.fieldline{align-items:flex-end;gap:12px;flex-wrap:nowrap}
+.top .badge,.badge,.number{display:inline-block;background:var(--pale);color:var(--teal);font:600 12px/1.55 system-ui;padding:4px 9px;border-radius:5px}
+.number{margin-right:6px}.quiet{background:none;border:0;font-size:12px;color:var(--teal);padding:5px}.danger{color:var(--red)}
+.error,.notice,.warning{border-radius:7px;padding:10px 13px;background:var(--pale);color:var(--teal);font-size:13px;overflow-wrap:anywhere}
+.error{background:#fff1ee;color:var(--red)}.warning{background:#fff6df;color:#8b5214}
+#message{margin-bottom:13px}#message:empty{display:none}
+.figure{background:var(--navy);line-height:0}.figure svg{width:100%;height:auto}
+.legend{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 18px;font-size:12px;color:#b2cbda;line-height:1.6;background:var(--navy)}
+.legend span:before{content:"";display:inline-block;width:15px;height:3px;vertical-align:middle;background:var(--gold);margin-right:6px}
+.legend span.cyan:before{background:var(--cyan)}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}th,td{padding:10px 17px;border-top:1px solid #e7eef1}th{font-size:12px;background:#f6f9fb;color:var(--muted);font-weight:500}
+td:last-child{overflow-wrap:anywhere}td:not(:last-child),th{white-space:nowrap}
+tr[data-i]{cursor:pointer}tr[data-i]:hover,tr.selected{background:#ebf7f4}tr.selected td:first-child{box-shadow:inset 3px 0 var(--teal)}
+td button{color:var(--teal);font-weight:700;border:none;background:none;padding:1px 3px}
+.scroll{overflow:auto;max-height:40vh}
+.segment{display:flex;gap:5px}.segment button{padding:8px 11px;flex:1;white-space:nowrap}
+.space{margin-top:15px}.line{border-top:1px solid var(--rule);margin:17px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;overflow:auto;max-height:265px}
+.chips button{font-size:12px;padding:5px 9px;max-width:100%;overflow-wrap:anywhere}
+.chips button[aria-pressed=true]:before{content:"✓";color:var(--teal)}
+#custom{flex:1}.wide{width:100%}.spacer{flex:1}
+.mono{font-family:ui-monospace,monospace}
+#stage{position:relative;background:#091c2b;overflow:hidden;isolation:isolate}
+#canvas{display:block;width:100%;aspect-ratio:16/9;touch-action:none;cursor:crosshair;outline-offset:-3px}
+.empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:17px;color:white;text-align:center;background:radial-gradient(ellipse at center,#1b4356 0%,#102b3e 80%)}
+.empty p{color:#b8cfdb}.empty svg{width:92px;height:70px}.empty strong{font-size:18px}
+#stage.drag{outline:3px dashed var(--cyan);outline-offset:-6px}
+.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 14px;border-top:1px solid var(--rule)}
+.toolbar button,.small{font-size:12px;padding:6px 10px}
+.toolbar input[type=range]{flex:1;min-width:70px;padding:0;height:24px;accent-color:var(--teal)}
+.toolbar .mono{font-size:12px;min-width:45px;text-align:center}
+#clock{font-size:12px;font-variant-numeric:tabular-nums}
+#frame{max-width:78px;height:32px;font-size:12px;padding:5px}
+#points{display:grid;gap:6px;margin:12px 0}
+#points button{display:flex;width:100%;min-height:42px;font-size:13px;justify-content:flex-start;text-align:left}
+#points b{font:700 14px ui-monospace,monospace;width:21px;color:var(--teal)}
+#points small{margin-left:auto;font:12px ui-monospace,monospace}
+#source{overflow-wrap:anywhere;max-width:70%;font-size:12px;color:var(--muted)}
+#stamp{max-height:145px}#stamp svg{max-height:144px}
+#check{font-size:12px;margin-top:9px}#review{display:flex;align-items:flex-start;gap:7px}#review input{flex:none}
+footer{font-size:12px;color:var(--muted);padding:15px 0}
+@media(max-width:1000px){
+.grid,.grid.video{grid-template-columns:minmax(0,1fr)}
+header>div{gap:12px;padding:10px 0}.local{display:none}.grid.video .stack:last-child{display:flex;flex-wrap:wrap;align-items:start}.grid.video .stack:last-child>.panel{flex:1 1 322px}
+}
+@media(max-width:600px){
+header>div,main{width:94%}.pad,.top{padding:13px}.heading{gap:12px}nav a{padding:6px 9px;font-size:13px}
+.actions{gap:6px}.actions>*{padding:7px 10px;font-size:13px}.fieldline{flex-wrap:wrap}.field{min-width:114px}
+th,td{padding:8px 7px}.scroll{max-height:46vh}.empty{gap:6px}.empty svg{height:41px}.empty strong{font-size:15px}.empty p{font-size:11px}.grid{gap:12px}
+}
+</style>
+</head>
+<body>
+<header><div id="brand"></div></header>
+<main>
+  <div class="heading">
+    <div><h1>关键帧标注</h1><p>标出 T 形终点与中心线方向，再选择当前机位的模板。人工配置独立保存。</p></div>
+    <div class="actions">
+      <button id="choose">打开视频或图片</button><input id="file" type="file" accept="video/*,image/jpeg,image/png,image/webp" hidden>
+      <button id="restore">载入标注、现场投影或拒绝记录</button><input id="annotation" type="file" accept=".json,application/json" hidden>
+      <button class="primary" id="save" disabled>保存标注 JSON</button>
+    </div>
+  </div>
+  <div id="message" role="status"></div>
+  <div class="warning" style="margin-bottom:14px" id="failure" hidden>
+    <button class="small" id="detach" style="float:right">解除关联</button>
+    <strong id="reason"></strong>
+    <div id="failureSource"></div>
+  </div>
+  <div class="grid video">
+    <div class="stack">
+      <section class="panel">
+        <div class="top"><h2>标注画面</h2><span id="source">尚未打开文件</span></div>
+        <div id="stage">
+          <canvas id="canvas" tabindex="0" aria-label="关键帧标注画布"></canvas>
+          <div class="empty" id="empty">
+            <svg viewBox="0 0 96 74" aria-hidden="true" fill="none" stroke-width="2"><path d="M6 26V6H26M70 6H90V26M6 48V68H26M70 68H90V48" stroke="#7ab3c6"/><path d="M23 50H73M48 50V12M33 39H48M35 30H48M37 22H48" stroke="#ffcd56" stroke-width="3"/><circle cx="48" cy="50" r="6" stroke="#62edda" fill="#143949"/></svg>
+            <strong>拖入靠泊视频或单张关键帧</strong>
+            <p>可直接选择算法输出的 frame.png 或打开视频</p>
+            <button id="browse">选择本地文件</button>
+          </div>
+        </div>
+        <div class="legend"><span class="cyan">人工标注</span><span>模板投影 · 非实测</span><b class="mono" id="cursor">原图像素坐标</b></div>
+        <div class="toolbar" id="timeline" hidden>
+          <button id="prev" title="上一帧">−1 帧</button>
+          <input type="range" id="seek" min="0" step="1" value="0" aria-label="选择视频帧">
+          <button id="next" title="下一帧">+1 帧</button>
+          <input id="frame" type="number" min="0" step="1" value="0" aria-label="帧号">
+          <span id="clock"></span>
+          <select id="keyframes" aria-label="跳到关键帧" style="width:114px"></select>
+        </div>
+        <div class="toolbar">
+          <button id="focus">放大停止区</button><button id="minus" aria-label="缩小">−</button><span id="scale" class="mono">1.0×</span><button id="plus" aria-label="放大">＋</button><button id="fit">全图</button>
+          <button id="pan" aria-pressed="false">平移</button>
+          <div class="spacer"></div>
+          <label><input type="checkbox" id="contrast"> 增强对比</label>
+          <label><input type="checkbox" id="show" checked> 投影</label>
+          <label><input type="checkbox" id="markers" checked> 标记</label>
+        </div>
+        <div class="pad"><p>滚轮以鼠标为中心缩放。按住空格拖动画面，拖动标记可修正位置。选中点后用方向键微调，按住 Shift 每次移动 0.1 像素。</p></div>
+      </section>
+      <section class="panel">
+        <div class="top"><h2>选中模板的停止线</h2><span id="count" class="badge"></span></div>
+        <div class="scroll" id="rows"></div>
+      </section>
+    </div>
+    <div class="stack">
+      <section class="panel">
+        <div class="top"><h2><span class="number">01</span>标记 T 形终点</h2>
+          <div class="actions"><button id="undo" class="quiet">撤销</button><button id="reset" class="quiet danger">重置</button></div>
+        </div>
+        <div class="pad">
+          <p id="hint"></p><div id="points"></div>
+          <button class="small wide" id="occlude">将当前横线端点标为遮挡</button>
+          <div id="check" aria-live="polite"></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="top"><h2><span class="number">02</span>机位与模板</h2>
+          <button id="load" class="quiet">导入模板 / 库</button><input type="file" id="config" accept=".json,application/json" hidden>
+        </div>
+        <div class="pad">
+          <datalist id="gates"></datalist>
+          <div class="fieldline">
+            <label class="field">当前机位号<input list="gates" id="stand" maxlength="31" placeholder="如 G336" autocomplete="off"></label>
+            <button id="useExisting">按机位查找</button>
+          </div>
+          <label class="field space">选择模板<select id="layout"></select></label>
+          <p id="binding" class="space"></p>
+        </div>
+        <div class="figure" id="stamp"></div>
+        <div class="pad">
+          <button class="wide" id="exportDb">导出已绑定的机位库副本</button>
+          <p style="margin-top:7px">副本只更新当前机位的选择，不改写原库。保存标注时会一并记录所选模板。</p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer>标注用于人工复核，不能代替自动验收。仿真预览限 1280 × 720 水平安装，视频定位按 10 Hz。现场请标记未去畸变的原尺寸图片，保存标注并运行 python -m algorithm manual 和 python -m tests.validation，再载入验证目录中的 projection.json。</footer>
+</main>
+<script src="presets.js"></script>
+<script>"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[<>&"']/g, ch => ({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"})[ch]);
+const airport=presets.airport;
+const gate = s => airport==='ZBAA' && /^\d+$/.test(s.trim()) ? 'G'+s.trim() : s.trim().toUpperCase();
+const clone = v => structuredClone(v);
+const list = s => s.trim().split(/[\s,，、;；]+/u).filter(Boolean);
+const fmt = x => Number(x.toFixed(5)).toString();
+const sideName = r => r.y_range_m[0] === 0 ? '左侧' : r.y_range_m[1] === 0 ? '右侧' : '贯通';
+const message = (text='',kind='notice') => {
+  $('message').className=kind;
+  $('message').textContent=text;
+};
+function guard(fn) {
+  return async (...args) => {
+    try { await fn(...args); }
+    catch(err) { message(err.message,'error'); }
+  };
+}
+function download(name,blob){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=name;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function saveJSON(name,data){
+  download(name,new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+}
+function requireValue(ok,message){ if(!ok) throw Error(message); }
+function validGate(id){
+  if(airport==='ZHEC') requireValue(/^\d{1,30}[LR]?$/.test(id),'请输入花湖机位号，例如 105 或 216L。');
+  else requireValue(/^[A-Z][A-Z0-9_-]{0,30}$/.test(id),'请输入首都机位号，例如 G336。纯数字会自动加 G。');
+}
+function checkLayout(obj) {
+  const rows=obj?.stop_lines;
+  requireValue(Array.isArray(rows) && rows.length>0,'至少需要一条 T 形首线。');
+  requireValue(JSON.stringify(obj.centerline_start_m)==='[0,0]' && JSON.stringify(obj.centerline_direction)==='[1,0]','机位系须从 [0,0] 沿 +X 延伸。');
+  rows.forEach((r,i)=>{
+    requireValue(r?.id===i+1 && typeof r.aircraft==='string','请使用从 1 开始的连续编号和机型文本。');
+    requireValue(Number.isFinite(r.x_m) && r.x_m<Number.MAX_SAFE_INTEGER && (i===0 ? r.x_m===0 : r.x_m>rows[i-1].x_m),'S1 须为 0 m，其他停止线距离须大于零且不能重复。');
+    const y=r.y_range_m;
+    requireValue(Array.isArray(y) && y.length===2 && y.every(v=>Number.isFinite(v)&&Math.abs(v)<Number.MAX_SAFE_INTEGER) && y[0]<y[1] && y[0]<=0 && y[1]>=0 && (i>0 || y[0]*y[1]<0),'横线必须接触中心线，T 形首线须向两侧延伸。');
+  });
+}
+function checkAirport(obj){
+  const owner=obj?.airport || obj?.source?.airport;
+  requireValue(!owner || owner===airport,'文件所属机场与当前机场 '+airport+' 不一致。');
+  const scene=obj?.source?.scene;
+  requireValue(!scene || scene===presets.stand_library.source.scene,'机位库所属机场与当前机场 '+airport+' 不一致。');
+}
+function checkLibrary(lib){
+  checkAirport(lib);
+  requireValue(lib?.unit==='m' && lib.layouts && lib.stands && Object.keys(lib.layouts).length,'请打开以米为单位的机位线模板或 stand_library.json。');
+  for(const [id,layout] of Object.entries(lib.layouts)){
+    requireValue(/^[a-zA-Z0-9_-]{1,100}$/.test(id) && !Object.hasOwn(Object.prototype,id),'模板 ID 无效。');
+    checkLayout(layout);
+    requireValue(lib.layout_names?.[id]===undefined || typeof lib.layout_names[id]==='string','模板名称无效。');
+  }
+  for(const [stand,v] of Object.entries(lib.stands)){
+    validGate(stand);
+    requireValue(Object.hasOwn(lib.layouts,v?.layout_id),'机位 '+stand+' 引用了缺失的模板。');
+  }
+}
+function makeLayout(rows){
+  return {centerline_start_m:[0,0],centerline_direction:[1,0],stop_lines:clone(rows)};
+}
+function pack(id,name,layout) {
+  return {version:2,unit:'m',source:{kind:'manual_template',airport},layouts:{[id]:layout},layout_names:{[id]:name},stands:{}};
+}
+async function sha(bytes){
+  requireValue(window.crypto?.subtle,'请用本地文件、localhost 或 HTTPS 打开。');
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+}
+async function makeTemplate(name,rows) {
+  const obj=makeLayout(rows);
+  checkLayout(obj);
+  requireValue(name.trim(),'请填写模板名称。');
+  const hash=await sha(new TextEncoder().encode(JSON.stringify([name.trim(),obj])));
+  return pack('manual_'+hash.slice(0,20),name.trim(),obj);
+}
+let library=clone(presets.stand_library);
+let names={};
+// Earlier unscoped templates only existed for Beijing.
+const customStore='vdgs.manual.templates.v1'+(airport==='ZBAA'?'':'.'+airport);
+function refreshLibrary(selected){
+  const counts={},gates={};
+  for(const [key,v] of Object.entries(library.stands)){
+    (gates[v.layout_id]??=[]).push(key);
+  }
+  const ids=Object.keys(library.layouts).sort((a,b)=>
+    library.layouts[b].stop_lines.length-library.layouts[a].stop_lines.length ||
+    (gates[b]?.length||0)-(gates[a]?.length||0) || a.localeCompare(b));
+  const options=[];
+  names={};
+  for(const id of ids){
+    const n=library.layouts[id].stop_lines.length;
+    const code=String(n).padStart(2,'0')+String.fromCharCode(65+(counts[n]||0));
+    const named=library.layout_names?.[id];
+    if(!named) counts[n]=(counts[n]||0)+1;
+    names[id]=named || code+' · '+n+' 条停止线';
+    const links=gates[id]||[];
+    const codeTag=named?' · '+n+' 条 · '+id.slice(-5):'';
+    const usage=links.length===1?links[0]:links.length?links[0]+' 等 '+links.length+' 个机位':'自定义';
+    options.push(new Option(names[id]+codeTag+'　'+usage,id));
+  }
+  $('layout').replaceChildren(...options);
+  $('layout').value=Object.hasOwn(library.layouts,selected)?selected:ids[0];
+  $('gates').replaceChildren(...Object.keys(library.stands).sort().map(key=>new Option(key,key)));
+}
+function merge(lib){
+  checkLibrary(lib);
+  for(const [id,obj] of Object.entries(lib.layouts)){
+    if(Object.hasOwn(library.layouts,id)) {
+      const signature=o=>JSON.stringify(o.stop_lines.map(r=>[r.id,r.x_m,...r.y_range_m,r.aircraft]));
+      requireValue(signature(obj)===signature(library.layouts[id]),'同一模板 ID 对应不同内容，请先另存为新模板。');
+    }
+  }
+  Object.assign(library.layouts,clone(lib.layouts));
+  Object.assign(library.stands,clone(lib.stands));
+  for(const id of Object.keys(lib.layouts))if(lib.layout_names?.[id]) (library.layout_names??={})[id]=lib.layout_names[id];
+  return Object.keys(lib.layouts)[0];
+}
+function remember(lib){
+  const id=merge(lib);
+  try {
+    const stored=JSON.parse(localStorage.getItem(customStore)||'{}');
+    stored[id]=lib;
+    localStorage.setItem(customStore,JSON.stringify(stored));
+    return true;
+  } catch { return false; }
+}
+function start(){
+  const isEditor=!!$('editor');
+  $('brand').innerHTML=`<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#0a3646"/><path d="M7 9H29M18 9V30M10 16H18M10 23H18" fill="none" stroke="#ffce56" stroke-width="3"/></svg>VDGS <span>${airport} · ${presets.name}</span></div>
+  <nav><a href="editor.html" ${isEditor?'aria-current="page"':''}>模板编辑</a><a href="annotate.html" ${!isEditor?'aria-current="page"':''}>关键帧标注</a><a href="stand_library.html">机位线图册 ↗</a></nav>
+  <div class="local">本地处理 · 文件不上传</div>`;
+  checkLibrary(library);
+  try{
+    for(const obj of Object.values(JSON.parse(localStorage.getItem(customStore)||'{}'))) merge(obj);
+  } catch { message('本地模板缓存不可用，仍可使用 JSON 导入和保存。','warning'); }
+  let id=library.stands[presets.example].layout_id;
+  if(location.hash.startsWith('#template=')){
+    try {
+      const incoming=JSON.parse(decodeURIComponent(location.hash.slice(10)));
+      requireValue(incoming?.source?.kind==='manual_template' && !Object.keys(incoming.stands).length,'无效的模板链接。');
+      id=merge(incoming);
+    } catch { message('模板链接无效，请重新打开配置文件。','error'); }
+  }
+  refreshLibrary(id);
+}
+async function readJSON(file){
+  requireValue(file && file.size<=8*1024*1024,'请选择不超过 8 MB 的 JSON 配置。');
+  try {return JSON.parse((await file.text()).replace(/^\uFEFF/,''));}
+  catch {throw Error('无法解析 JSON，请检查文件内容。');}
+}
+function picker(id,fn){
+  $(id).onchange=guard(async e=>{
+    const file=e.target.files[0];
+    e.target.value='';
+    if(file) await fn(file);
+  });
+}
+function chart(rows,active=-1){
+  const W=880,H=304,mid=163,l=69;
+  const end=Math.max(4,rows.at(-1).x_m+1.35);
+  const half=Math.max(1.52,...rows.flatMap(r=>r.y_range_m.map(Math.abs)));
+  const scale=Math.min((W-l-53)/end,97/half);
+  const x=v=>l+v*scale, y=v=>mid-v*scale;
+  const step=Math.max(1,Math.ceil(32/scale));
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="停止线平面样图" font-family="system-ui,Noto Sans CJK SC,sans-serif">
+    <rect width="100%" height="100%" fill="#102a3c"/>`;
+  for(let j=0;j<=end;j+=step){
+    svg+=`<path d="M${x(j)} 54V272" stroke="#355465" stroke-dasharray="3 5"/><text x="${x(j)}" y="289" fill="#9eb9c6" font-size="13" text-anchor="middle">${j}</text>`;
+  }
+  svg+=`<path d="M${l} ${mid}H${x(end)}" stroke="#ffcc53" stroke-width="8"/>
+    <path d="M${x(end)} ${mid}H822" stroke="#ffcc53" stroke-dasharray="10 8" stroke-width="5" opacity=".62"/>
+    <g fill="#ffcc53" font-size="16"><text x="835" y="169">+X</text><text x="14" y="80">+Y</text></g>
+    <text x="840" y="289" fill="#b5cdd7" font-size="14">m</text>`;
+  const minGap=Math.min(...rows.slice(1).map((r,i)=>(r.x_m-rows[i].x_m)*scale));
+  for(const [i,r] of rows.entries()){
+    const a=x(r.x_m),color=active===i?'#54ebd2':'#ffcc53';
+    const text=i===active||minGap>36 || (!i && active<0);
+    svg+=`<g data-line="${i}" style="cursor:pointer"><title>S${r.id} · ${fmt(r.x_m)} m　${esc(r.aircraft)}</title>
+      <path d="M${a} ${y(r.y_range_m[1])} V${y(r.y_range_m[0])}" stroke="${color}" stroke-width="9"/>
+      <rect x="${a-15}" y="4" width="30" height="255" fill="transparent"/>`;
+    if(text) svg+=`<text text-anchor="middle" x="${a}" y="24" font-size="17" font-weight="650" fill="${color}">S${r.id}</text>`;
+    if(minGap>78 || active===i) svg+=`<text text-anchor="middle" x="${a}" y="45" font-size="14" fill="#deebf1">${r.x_m.toFixed(2)} m</text>`;
+    svg+='</g>';
+  }
+  return svg+'</svg>';
+}
+function lineTable(rows,active=-1,editable=false){
+  return '<table><thead><tr><th>编号</th><th>距端点 / m</th><th>方向</th><th>适用机型</th></tr></thead><tbody>'+
+    rows.map((r,i)=>`<tr ${editable?'data-i="'+i+'"':''} class="${i===active?'selected':''}"><td>${editable?'<button>S'+r.id+'</button>':'S'+r.id}</td><td>${fmt(r.x_m)}</td><td>${sideName(r)}</td><td>${esc(r.aircraft)||'未标注'}</td></tr>`).join('')+'</tbody></table>';
+}
+
+"use strict";
+// Equivalent to vision.plane with origin_px = [0, 0]. Pixel (0, 0) is a pixel centre.
+// The horizontal forward-left-up axes map (f,l,-h) to lidar (l,-f,-h).
+function groundPlane(){
+  const m=presets.fleet30, [u,v]=m.K;
+  const h=m.nominal_height_m-m.marking_height_m;
+  const [a,b,c]=presets.sensors.T_camera_from_lidar.slice(0,3)
+    .map(r=>[-r[1],r[0],r[3]-h*r[2]]);
+  const row=(r,k)=>r.map((value,i)=>value*k[0]+(k[1]-.5)*c[i]);
+  const H=[row(a,[u[0],u[2]]),row(b,[v[1],v[2]]),c];
+  function camera([f,l]){
+    const [x,y,w]=H.map(q=>q[0]*f+q[1]*l+q[2]);
+    requireValue(w>0 && Number.isFinite(x/w) && Number.isFinite(y/w),'投影位置超出相机前方的可见范围。');
+    return [x/w,y/w];
+  }
+  function ground([x,y]){
+    const [[p,q,r],[s,t,u]]=H.slice(0,2).map((row,j)=>row.map((v,k)=>v-[x,y][j]*c[k]));
+    const det=p*t-s*q;
+    requireValue(Math.abs(det)>1e-7,'点过于接近地平线。');
+    const point=[(q*u-r*t)/det,(s*r-p*u)/det];
+    camera(point);
+    return point;
+  }
+  return {camera,ground};
+}
+const plane=groundPlane();
+function projectLayout(points,rows,w,h){
+  if(!points.O||!points.X)return null;
+  if(w!==presets.fleet30.image_size[0]||h!==presets.fleet30.image_size[1])
+    return {issue:'尺寸与相机标定不符。仅保存像素点，不作米制投影。'};
+  try{
+    const [a,b]=plane.ground(points.O),[c,d]=plane.ground(points.X);
+    const span=Math.hypot(c-a,d-b);
+    requireValue(span>0.01 && c>a,'方向点 X 应沿中心线远离航站楼，且与 O 分开。');
+    const cs=(c-a)/span,sn=(d-b)/span;
+    const at=(x,y)=>plane.camera([a+cs*x-sn*y,b+sn*x+cs*y]);
+    const stops=rows.map(r=>({id:r.id,ends:r.y_range_m.map(y=>at(r.x_m,y))}));
+    const pair=[...stops[0].ends].sort((p,q)=>p[0]-q[0]);
+    const residuals={};
+    for(const [i,key] of ['A','B'].entries()){
+      if(points[key])residuals[key]=Math.hypot(points[key][0]-pair[i][0],points[key][1]-pair[i][1]);
+    }
+    return {stops,span_m:span,endpoint_residual_px:residuals,
+            axis:[points.O,at(Math.max(span,rows.at(-1).x_m+1),0)]};
+  }catch(e){return {issue:e.message};}
+}
+
+"use strict";
+start();
+const canvas=$('canvas'),ctx=canvas.getContext('2d');
+const labels={O:'T 形交点',X:'中心线方向点',A:'横线画面左端',B:'横线画面右端'};
+const instructions={
+  O:'点击靠航站楼一侧，最终停止线与中心线的交点。',
+  X:'沿中心线远离航站楼，选择较远且看得清的一点。',
+  A:'标记最终横线在画面中的左端，无法看清时选择遮挡。',
+  B:'标记最终横线在画面中的右端，无法看清时选择遮挡。'
+};
+const keys=Object.keys(labels),fps=10;
+let baseLibrary=presets.stand_library;
+let manualChoice=location.hash.startsWith("#template=");
+let fieldOverlay=null;
+let source=null,index=0,frame=null,points={},which='O',undo=[],projection=null;
+let panMode=false,space=false,drag=null,zoom=1,centre=[0,0],busy=false,changed=false;
+const layout=() => library.layouts[$('layout').value];
+const stand=() => gate($('stand').value);
+const W=()=>frame?.width||1280,H=()=>frame?.height||720;
+const complete=()=>keys.every(k=>Object.hasOwn(points,k));
+const idOfStand=()=>library.stands[stand()]?.layout_id;
+function validSelection(){
+  validGate(stand());checkLayout(layout());
+}
+function confirmBinding(){
+  if(idOfStand()===$('layout').value)return true;
+  return confirm(stand()+' 将使用「'+names[$('layout').value]+'」。'+(idOfStand()?'该选择与原库不同。':'库中没有这个机位。')+'确认使用此模板吗？');
+}
+function binding(){
+  const original=idOfStand();
+  const id=$('layout').value;
+  $('binding').textContent=!stand()?'输入机位号后可按原库查找，也可以直接指定模板。':
+    !original?'新机位，将关联当前模板。':
+    original===id?'所选模板与库中 '+stand()+' 的配置一致。':
+    '当前选择将覆盖副本中 '+stand()+' 的原配置「'+names[original]+'」。';
+  $('binding').className=stand()&&original!==id?'space warning':'space';
+  $('useExisting').disabled=!original;
+  $('exportDb').disabled=!stand();
+}
+function showTemplate(){
+  const rows=layout().stop_lines;
+  $('rows').innerHTML=lineTable(rows);
+  $('stamp').innerHTML=chart(rows);
+  $('count').textContent=rows.length+' 条';
+  binding();update();
+}
+$('stand').oninput=()=>{
+  changed=true;
+  if(!manualChoice&&idOfStand()){$('layout').value=idOfStand();showTemplate();}
+  else {binding();update();}
+};
+$('stand').onchange=()=>{$('stand').value=stand();binding();};
+$('useExisting').onclick=()=>{
+  if(!idOfStand())return;
+  $('layout').value=idOfStand();manualChoice=false;
+  changed=true;showTemplate();message('已载入 '+stand()+' 原有的机位线。');
+};
+$('layout').onchange=()=>{manualChoice=true;changed=true;showTemplate();message();};
+$('load').onclick=()=>$('config').click();
+picker('config',async file=>{
+  const db=await readJSON(file);
+  const first=merge(db);
+  const isLibrary=Object.keys(db.stands).length>0;
+  if(isLibrary){
+    baseLibrary=clone(db);
+    library.stands=clone(db.stands);
+  }
+  manualChoice=!isLibrary;
+  const selected=db.stands[stand()]?.layout_id||first;
+  refreshLibrary(selected);changed=true;showTemplate();
+  message('已选择「'+names[selected]+'」，请核对机位号和样图。');
+});
+$('exportDb').onclick=guard(()=>{
+  validSelection();
+  if(!confirmBinding())return;
+  const key=stand(),id=$('layout').value,db=clone(baseLibrary);
+  db.layouts[id]=clone(layout());
+  if(library.layout_names?.[id]) (db.layout_names??={})[id]=names[id];
+  const old=db.stands[key];
+  if(old?.layout_id!==id){
+    db.stands[key]={...old,layout_id:id,evidence:'manual',previous_layout_id:old?.layout_id||null};
+  }
+  db.manual_binding={airport,stand:key,layout_id:id,source:'manual_selection',verified:false};
+  checkLibrary(db);
+  saveJSON('stand_library_'+airport+'_'+key+'.json',db);
+  message('已导出 '+key+' 的机位库副本。仅配置模板关联，没有改写自动标定结果。');
+});
+
+function invalidate(){
+  fieldOverlay=null;
+  changed=true;
+  message();
+}
+function snapshot(){
+  undo.push({points:clone(points),which});
+  if(undo.length>100)undo.shift();
+  invalidate();
+}
+function advance(){
+  which=keys.find(k=>!Object.hasOwn(points,k))||which;
+}
+function edit(k,xy){
+  points[k]=xy;which=k;
+  update();
+}
+function update(){
+  if(fieldOverlay){
+    const doc=fieldOverlay.annotation;
+    if(!source?.image||source.hash!==doc.source.sha256||stand()!==doc.stand||
+       $('layout').value!==doc.layout_id||keys.some(k=>JSON.stringify(points[k])!==JSON.stringify(doc.points_px[k]))||
+       JSON.stringify(layout().stop_lines)!==JSON.stringify(doc.template.layouts[doc.layout_id].stop_lines))fieldOverlay=null;
+  }
+  projection=fieldOverlay?.projection||(frame?projectLayout(points,layout().stop_lines,W(),H()):null);
+  const status=[];
+  if(fieldOverlay){
+    status.push('现场人工解算 · 雷达高度 '+projection.height_m.toFixed(3)+' m。');
+    const countOnly=projection.match_scope==='stop_count_only';
+    if(countOnly)status.push('绿色圆圈为实测交点。检出 '+(projection.observed_count??'不可用')+' 条，模板 '+projection.expected_count+' 条。');
+    status.push(projection.reasons.length?'核对未通过。'+projection.reasons.join('。')+'。':
+      countOnly?'停止线条数一致，仍需人工复核。':'旧版核对通过，仍需人工复核。');
+  }else if(projection?.issue)status.push(projection.issue+' 现场原图可保存标注，完成标定和验证后载入验证目录中的 projection.json。');
+  if(projection?.stops){
+    status.push('方向点距原点 '+projection.span_m.toFixed(2)+' m。');
+    const errors=Object.entries(projection.endpoint_residual_px);
+    if(errors.length)status.push('端点投影偏差 '+errors.map(([k,v])=>k+' '+v.toFixed(2)+' px').join(' · ')+'。');
+  }
+  const hidden=keys.filter(k=>points[k]===null);
+  if(hidden.length)status.push(hidden.join('、')+' 遮挡，未补点。');
+  if(complete())status.push('请核对叠加位置与机位号。');
+  $('check').textContent=status.join(' ');
+  $('check').hidden=!status.length;
+  $('check').className=projection?.issue||projection?.reasons?.length||hidden.length?'warning':'notice';
+  $('points').replaceChildren(...keys.map(k=>{
+    const p=points[k],el=document.createElement('button');
+    el.dataset.point=k;
+    el.setAttribute('aria-pressed',which===k);
+    el.innerHTML='<b>'+k+'</b>'+labels[k]+'<small>'+(p?p.map(v=>v.toFixed(1)).join(', '):p===null?'遮挡':'待标记')+'</small>';
+    el.onclick=()=>{which=k;setPan(false);$('markers').checked=true;update();canvas.focus({preventScroll:true});};
+    return el;
+  }));
+  $('hint').textContent=complete()?'点击点位名称重新标记，或在画面中直接拖动。':instructions[which];
+  $('occlude').disabled=busy||!frame||!['A','B'].includes(which)||points[which]===null;
+  $('undo').disabled=busy||!undo.length;
+  $('reset').disabled=busy||!Object.keys(points).length;
+  $('save').disabled=busy||!frame||!complete()||!stand();
+  $('restore').disabled=busy;
+  draw();
+}
+$('occlude').onclick=()=>{
+  snapshot();points[which]=null;advance();update();
+};
+$('undo').onclick=()=>{
+  if(undo.length){({points,which}=undo.pop());invalidate();update();}
+};
+$('reset').onclick=()=>{snapshot();points={};which='O';update();};
+function setPan(v){
+  panMode=v;$('pan').setAttribute('aria-pressed',v);
+  canvas.style.cursor=v||space?'grab':'crosshair';
+}
+$('pan').onclick=()=>setPan(!panMode);
+function rect(){return canvas.getBoundingClientRect();}
+function factor(){return zoom*Math.min(rect().width/W(),rect().height/H());}
+function screen([u,v]){
+  const k=factor();
+  return [(u-centre[0])*k+rect().width/2,(v-centre[1])*k+rect().height/2];
+}
+function pixel([u,v]){
+  const k=factor();
+  return [(u-rect().width/2)/k+centre[0],(v-rect().height/2)/k+centre[1]];
+}
+function constrain(p){
+  return [Math.max(0,Math.min(p[0],W()-1)),Math.max(0,Math.min(p[1],H()-1))];
+}
+function clampView(){
+  const k=factor();
+  centre=centre.map((a,i)=>{
+    const size=i?H():W(),half=Math.min(size/2,(i?rect().height:rect().width)/(2*k));
+    return Math.max(half-.5,Math.min(a,size-half-.5));
+  });
+}
+function magnify(f,anchor=[rect().width/2,rect().height/2]){
+  if(!frame)return;
+  const before=pixel(anchor);
+  zoom=Math.min(48,Math.max(1,zoom*f));
+  const after=pixel(anchor);
+  centre=centre.map((x,i)=>x+before[i]-after[i]);clampView();draw();
+}
+function fit(){
+  centre=[(W()-1)/2,(H()-1)/2];
+  zoom=1;draw();
+}
+$('fit').onclick=fit;
+$('focus').onclick=()=>{
+  if(!frame)return;
+  centre=points.O?[...points.O]:[W()*.5,H()*.58];
+  zoom=5;clampView();draw();
+};
+$('plus').onclick=()=>magnify(1.5);
+$('minus').onclick=()=>magnify(1/1.5);
+function pointer(e){const r=rect();return [e.clientX-r.left,e.clientY-r.top];}
+function draw(){
+  const box=rect(),dpr=devicePixelRatio||1;
+  const width=Math.round(box.width*dpr),height=Math.round(box.height*dpr);
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,box.width,box.height);
+  $('scale').textContent=zoom.toFixed(1)+'×';
+  if(!frame)return;
+  const [x,y]=screen([-.5,-.5]),k=factor();
+  ctx.save();
+  ctx.imageSmoothingEnabled=k<7;
+  if($('contrast').checked)ctx.filter='contrast(165%) saturate(190%) brightness(115%)';
+  ctx.drawImage(frame,x,y,W()*k,H()*k);ctx.restore();
+  function line(a,b,color,dash=[]){
+    ctx.save();ctx.beginPath();ctx.moveTo(...screen(a));ctx.lineTo(...screen(b));
+    ctx.setLineDash(dash);ctx.lineWidth=3;ctx.strokeStyle='#102a3c99';ctx.stroke();
+    ctx.lineWidth=1.65;ctx.strokeStyle=color;ctx.stroke();ctx.restore();
+  }
+  function tag(s,x,y,color){
+    ctx.font='bold 12px monospace';ctx.fillStyle='#102939e6';
+    ctx.fillRect(x-4,y-12,ctx.measureText(s).width+8,17);
+    ctx.fillStyle=color;ctx.fillText(s,x,y);
+  }
+  if($('show').checked && projection?.stops){
+    line(...projection.axis,'#ffcb52',[6,4]);
+    const visible=[];
+    for(const r of projection.stops){
+      line(...r.ends,'#ffcb52',[6,3]);
+      const ends=r.ends.map(screen).sort((a,b)=>b[0]-a[0]);
+      if(ends[0][1]>0 && ends[0][1]<box.height && ends[0][0]>0 && ends[1][0]<box.width)
+        visible.push([r.id,...ends[0]]);
+    }
+    // Keep labels outside the narrow inspection area, even for foreshortened bars.
+    const right=Math.max(...visible.map(r=>r[1]))+36;
+    let lastY=box.height-9;
+    for(const [id,u,v] of visible){
+      const y=Math.min(lastY,v);
+      if(y<12||right>box.width-20)break;
+      ctx.beginPath();ctx.moveTo(u+3,v);ctx.lineTo(right-5,y);
+      ctx.strokeStyle='#ffcb529c';ctx.lineWidth=1;ctx.stroke();
+      tag('S'+id,right,y+4,'#ffcb52');lastY=y-19;
+    }
+  }
+  if(!$('markers').checked)return;
+  for(const pt of projection?.centers_px||[]){
+    const [u,v]=screen(pt);
+    ctx.beginPath();ctx.arc(u,v,10,0,2*Math.PI);
+    ctx.lineWidth=2;ctx.strokeStyle='#85ff65';ctx.stroke();
+  }
+  const color='#43ffe2';
+  if(points.O)for(const name of ['A','B','X'])if(points[name])line(points.O,points[name],color);
+  for(const name of keys){
+    if(!points[name])continue;
+    const [u,v]=screen(points[name]);
+    ctx.beginPath();ctx.arc(u,v,name===which?6:4.5,0,2*Math.PI);
+    ctx.fillStyle='#0c283eaa';ctx.fill();ctx.strokeStyle=name===which?'white':color;ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle=color;ctx.fillRect(u-1,v-1,2,2);
+    tag(name,u+(name==='A'?-17:7),v+(name==='X'?-11:20),color);
+  }
+}
+for(const id of ['contrast','show','markers'])$(id).onchange=draw;
+new ResizeObserver(()=>{if(frame)clampView();draw();}).observe(canvas);
+canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0018),pointer(e));};
+canvas.oncontextmenu=e=>e.preventDefault();
+canvas.onpointerdown=e=>{
+  if(!frame||busy||drag)return;
+  canvas.focus({preventScroll:true});
+  const uv=pointer(e),p=pixel(uv);
+  if(panMode||space||e.button!==0){
+    drag={pan:true,uv,origin:centre.slice()};
+  }else{
+    if(!$('markers').checked){$('markers').checked=true;draw();return;}
+    if(p[0]<-.5||p[0]>=W()-.5||p[1]<-.5||p[1]>=H()-.5)return;
+    const hit=keys.filter(n=>points[n]).map(n=>{
+      const q=screen(points[n]);
+      return {n,dist:Math.hypot(uv[0]-q[0],uv[1]-q[1])};
+    }).sort((a,b)=>a.dist-b.dist)[0];
+    const nearby=hit && hit.dist<7 && !e.altKey;
+    snapshot();
+    drag={key:nearby?hit.n:which,placed:!nearby,uv};
+    if(nearby){which=hit.n;update();}else edit(which,constrain(p));
+  }
+  canvas.setPointerCapture(e.pointerId);
+};
+canvas.onpointermove=e=>{
+  const uv=pointer(e),p=pixel(uv);
+  if(frame)$('cursor').textContent=p.map(x=>x.toFixed(1)).join(' , ')+' px';
+  if(!drag)return;
+  if(drag.pan){
+    centre=drag.origin.map((v,i)=>v-(uv[i]-drag.uv[i])/factor());clampView();draw();
+  }else edit(drag.key,constrain(p));
+};
+canvas.onpointerup=canvas.onpointercancel=()=>{
+  if(drag?.placed){advance();update();}
+  drag=null;
+};
+canvas.onkeydown=e=>{
+  if(e.code==='Space'){e.preventDefault();space=true;canvas.style.cursor='grab';return;}
+  const dir={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+  if(dir && points[which]&&!busy){
+    e.preventDefault();snapshot();
+    edit(which,constrain(points[which].map((v,i)=>v+dir[i]*(e.shiftKey ? 0.1 : 1))));
+  }
+};
+canvas.onkeyup=canvas.onblur=e=>{
+  if(e.code==='Space'||e.type==='blur'){space=false;setPan(panMode);}
+};
+
+"use strict";
+// A frame is always a frozen original-size bitmap. Display zoom never changes saved pixels.
+function waitForMedia(el,evt,run) {
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(failed,20000);
+    function clean(){
+      clearTimeout(timer);
+      el.removeEventListener(evt,done);
+      el.removeEventListener('error',failed);
+    }
+    function done(){clean();resolve();}
+    function failed(){clean();reject(Error('无法解码媒体，请换用浏览器支持的视频或导入关键帧 PNG。'));}
+    el.addEventListener(evt,done);
+    el.addEventListener('error',failed);
+    try{run();}catch(e){clean();reject(e);}
+  });
+}
+async function readSource(file){
+  const image=/^image\/(png|jpeg|webp)$/.test(file.type);
+  requireValue(image||file.type.startsWith('video/')||/\.(mp4|webm|mov)$/i.test(file.name),'请打开视频或 PNG、JPEG、WebP 关键帧。');
+  const url=URL.createObjectURL(file);
+  const el=document.createElement(image?'img':'video');
+  try{
+    if(!image){
+      el.preload='auto';el.muted=true;el.playsInline=true;
+      await waitForMedia(el,'loadeddata',()=>{el.src=url;});
+      requireValue(Number.isFinite(el.duration)&&el.duration>0,'无法读取视频时长。');
+    } else {
+      el.src=url;await el.decode();
+    }
+    const hash=await sha(await file.arrayBuffer());
+    return {file,image,el,url,hash,last:image?0:Math.max(0,Math.ceil(el.duration*fps-1e-5)-1)};
+  }catch(e){URL.revokeObjectURL(url);throw e;}
+}
+async function bitmap(src,n){
+  requireValue(Number.isInteger(n)&&n>=0&&n<=src.last,'帧号不在文件范围内。');
+  if(!src.image){
+    // Seek inside the target 100 ms interval to avoid presentation time boundary rounding.
+    const t=Math.min((n+.25)/fps,src.el.duration-.00001);
+    if(src.el.currentTime!==t || src.el.seeking)
+      await waitForMedia(src.el,'seeked',()=>{src.el.currentTime=t;});
+  }
+  return await createImageBitmap(src.el);
+}
+let rejection=null;
+function checkOriginal(data){
+  if(!source?.image||!data?.review?.original_png_sha256)return false;
+  requireValue(source.hash===data.review.original_png_sha256,
+    '当前图片与拒绝记录不匹配，请打开同组的无标注原帧 PNG。');
+  return true;
+}
+function showRejection(data){
+  const verified=checkOriginal(data);
+  rejection=data;
+  $('failureSource').textContent=verified?
+    '已核对无标注原帧 PNG · 视频帧 #'+data.review.frame_index+'。拒绝记录不参与投影。':
+    '当前文件未自动核对关联，请确认机位和视频。拒绝记录不参与投影。';
+  $('failure').hidden=!data;
+  $('reason').textContent=data ? data.stand+' 自动匹配失败 · '+data.match.reason : '';
+}
+$('detach').onclick=()=>{showRejection(null);invalidate();};
+function checkRejection(data){
+  checkAirport(data);
+  requireValue(data?.status==='match_failed' && typeof data?.stand==='string' &&
+    typeof data.match?.reason==='string' && typeof data.algorithm_sha256==='string',
+    '拒绝记录缺少机位号、算法指纹或诊断信息。');
+  validGate(gate(data.stand));
+}
+function release(src){
+  if(!src)return;
+  if(!src.image){src.el.removeAttribute('src');src.el.load();}
+  URL.revokeObjectURL(src.url);
+}
+function syncTime(){
+  $('timeline').hidden=!source||source.image;
+  if(!source||source.image)return;
+  $('frame').max=$('seek').max=source.last;
+  $('frame').value=$('seek').value=index;
+  $('clock').textContent='/ '+source.last+' · '+(index/fps).toFixed(1)+' s';
+  $('keyframes').replaceChildren(new Option('跳到关键帧',''),
+    ...presets.fleet30.frame_indices.filter(k=>k<=source.last).map(k=>new Option('第 '+k+' 帧',k)));
+  $('prev').disabled=busy||!index;$('next').disabled=busy||index===source.last;
+  for(const id of ['frame','seek','keyframes'])$(id).disabled=busy;
+}
+function applyFrame(src,n,image){
+  const resetZoom=source!==src;
+  if(resetZoom){release(source);showRejection(null);}
+  source=src;frame?.close();frame=image;index=n;points={};which='O';undo=[];changed=false;
+  $('source').textContent=src.file.name+' · '+W()+' × '+H();
+  $('empty').hidden=true;
+  $('markers').checked=true;
+  $('cursor').textContent='原图像素坐标';
+  setPan(false);drag=null;
+  if(resetZoom)fit();
+  syncTime();update();
+}
+function canReplace(){
+  return !changed||!Object.keys(points).length||confirm('当前标注尚未保存。继续将清空画面上的点位。');
+}
+async function loading(task){
+  if(busy)return;
+  busy=true;message('正在读取画面…');syncTime();update();
+  try{
+    await task();
+    message();
+  }finally{busy=false;syncTime();update();}
+}
+const openFile=guard(async file=>{
+  if(!canReplace())return;
+  await loading(async()=>{
+    const src=await readSource(file);
+    try{applyFrame(src,0,await bitmap(src,0));}
+    catch(e){if(src!==source)release(src);throw e;}
+  });
+});
+const go=guard(async n=>{
+  if(n===index||!canReplace()){syncTime();return;}
+  await loading(async()=>applyFrame(source,n,await bitmap(source,n)));
+});
+$('choose').onclick=$('browse').onclick=()=>$('file').click();
+picker('file',openFile);
+$('prev').onclick=()=>go(index-1);
+$('next').onclick=()=>go(index+1);
+$('seek').oninput=()=>{$('frame').value=$('seek').value;};
+$('seek').onchange=()=>go(+$('seek').value);
+$('frame').onchange=()=>go($('frame').valueAsNumber);
+$('frame').onkeydown=e=>{if(e.key==='Enter')e.target.blur();};
+$('keyframes').onchange=e=>{if(e.target.value!=='')go(+e.target.value);};
+$('stage').ondragover=e=>{e.preventDefault();$('stage').classList.add('drag');};
+$('stage').ondragleave=()=>$('stage').classList.remove('drag');
+$('stage').ondrop=e=>{
+  e.preventDefault();$('stage').classList.remove('drag');
+  if(e.dataTransfer.files[0])openFile(e.dataTransfer.files[0]);
+};
+function checkPoints(map,w,h){
+  for(const k of keys){
+    const xy=map?.[k];
+    if(xy===null&&['A','B'].includes(k))continue;
+    requireValue(Array.isArray(xy)&&xy.length===2&&xy.every(Number.isFinite)
+      &&xy[0]>=0&&xy[1]>=0&&xy[0]<=w-1&&xy[1]<=h-1,'点 '+k+' 缺失或超出画面。');
+  }
+  requireValue(Math.hypot(...map.O.map((x,i)=>x-map.X[i]))>=1,'交点 O 与方向点 X 不能重合。');
+  if(map.A)requireValue(map.A[0]<map.O[0],'A 应在交点 O 的画面左侧。');
+  if(map.B)requireValue(map.B[0]>map.O[0],'B 应在交点 O 的画面右侧。');
+}
+$('save').onclick=guard(()=>{
+  validSelection();
+  requireValue(frame&&complete()&&!busy,'请先完成标记。');
+  checkPoints(points,W(),H());
+  const id=$('layout').value;
+  requireValue(!rejection||gate(rejection.stand)===stand(),'机位号与拒绝记录不一致。请核对编号，或先解除关联。');
+  if(!confirmBinding())return;
+  const result={
+    schema:'vdgs.manual-annotation.v1',status:'manual_review',airport,stand:stand(),
+    source:{name:source.file.name,sha256:source.hash,size_bytes:source.file.size,
+      kind:source.image?'image':'video',image_size:[W(),H()],
+      frame_index:source.image?null:index,fps_assumed:source.image?null:fps,
+      time_s:source.image?null:index/fps,seek_s:source.image?null:source.el.currentTime},
+    pixel_convention:'full image, pixel centre (0,0) at upper left, +u right, +v down',
+    points_px:points,occluded:keys.filter(k=>points[k]===null),
+    point_roles:{O:'terminal_T_intersection',X:'centerline_away_from_terminal',A:'screen_left_tip',B:'screen_right_tip'},
+    layout_id:id,template:pack(id,names[id],layout()),
+    auto_rejection:rejection,
+    library_layout_id:idOfStand()||null,stand_identity_verified:false,
+    preview:!fieldOverlay&&projection?.stops?{source:'template_projection_only',...projection,
+      camera:presets.fleet30,sensors:presets.sensors}:null,
+    preview_issue:projection?.issue||null
+  };
+  saveJSON(airport+'_'+stand()+'_'+(source.image?'image':'f'+index)+'_manual.json',result);
+  changed=false;
+  message('已保存人工标注及模板，状态为待复核。原有自动结果未改动。');
+});
+$('restore').onclick=()=>{
+  if(!source){message('请先打开原视频或图片，再载入标注或拒绝记录。','warning');return;}
+  $('annotation').click();
+};
+picker('annotation',async file=>{
+  const data=await readJSON(file);
+  const field=data?.schema==='vdgs.field-projection.v1'?data:null;
+  const db=field?field.annotation:data;
+  checkAirport(db);
+  if(field){
+    const p=field.projection,rows=db.template?.layouts?.[db.layout_id]?.stop_lines;
+    const pair=a=>Array.isArray(a)&&a.length===2&&a.every(xy=>Array.isArray(xy)&&xy.length===2&&xy.every(Number.isFinite));
+    requireValue(source.image&&db.schema==='vdgs.manual-annotation.v1'&&pair(p?.axis)&&
+      Array.isArray(rows)&&Array.isArray(p.stops)&&p.stops.length===rows.length&&
+      p.stops.every((s,i)=>s.id===rows[i].id&&pair(s.ends))&&
+      Number.isFinite(p.span_m)&&Number.isFinite(p.height_m)&&Array.isArray(p.reasons)&&
+      p.reasons.every(r=>typeof r==='string')&&p.endpoint_residual_px&&
+      Object.values(p.endpoint_residual_px).every(Number.isFinite),'现场投影文件无效。');
+    if(p.match_scope==='stop_count_only'||p.centers_px!==undefined){
+      requireValue(p.match_scope==='stop_count_only'&&p.expected_count===rows.length&&
+        Array.isArray(p.centers_px)&&p.centers_px.every(pt=>pair([pt,pt]))&&
+        (p.observed_count===null?p.centers_px.length===0:p.observed_count===p.centers_px.length)&&
+        (p.observed_count===p.expected_count)===(p.reasons.length===0),'停止线条数记录与实测交点不一致。');
+    }
+  }
+  if(db?.status==='match_failed'){
+    checkRejection(db);
+    const key=gate(db.stand);
+    if(!checkOriginal(db)&&!confirm('请核实当前画面确属 '+key+'，并确认关联这份拒绝记录。'))return;
+    $('stand').value=key;
+    if(!manualChoice&&idOfStand())$('layout').value=idOfStand();
+    showRejection(db);
+    invalidate();showTemplate();
+    return;
+  }
+  if(db?.auto_rejection){
+    checkRejection(db.auto_rejection);
+    checkOriginal(db.auto_rejection);
+    requireValue(gate(db.auto_rejection.stand)===db.stand,'拒绝记录与标注机位不一致。');
+  }
+  requireValue(db?.schema==='vdgs.manual-annotation.v1'&&db.status==='manual_review','请选择本页导出的人工标注 JSON。');
+  const meta=db.source;
+  requireValue(source&&meta?.sha256===source.hash&&meta.size_bytes===source.file.size
+    &&meta.kind===(source.image?'image':'video') && meta.image_size?.[0]===W() && meta.image_size?.[1]===H(),
+    '文件校验值或尺寸不符，请先打开原始视频或图片。');
+  requireValue(source.image?meta.frame_index===null:meta.fps_assumed===fps,'标注的帧率或媒体类型与当前设置不同。');
+  checkLibrary(db.template);
+  requireValue(Object.keys(db.template.stands).length===0&&Object.keys(db.template.layouts).length===1&&
+    Object.hasOwn(db.template.layouts,db.layout_id),'标注中的模板关联无效。');
+  validGate(db.stand);checkPoints(db.points_px,W(),H());
+  if(!canReplace())return;
+  const n=source.image?0:meta.frame_index;
+  await loading(async()=>{
+    const image=await bitmap(source,n);
+    const previous=library.layout_names?.[db.layout_id];
+    try{merge(db.template);}catch(e){image.close();throw e;}
+    if(!previous&&Object.hasOwn(presets.stand_library.layouts,db.layout_id))
+      delete library.layout_names[db.layout_id];
+    applyFrame(source,n,image);
+    refreshLibrary(db.layout_id);
+    showRejection(db.auto_rejection||null);
+    manualChoice=true;
+    $('stand').value=db.stand;
+    points=Object.fromEntries(keys.map(k=>[k,db.points_px[k]]));
+    fieldOverlay=field;
+    showTemplate();$('focus').click();
+  });
+  message(field?'已核对原图并载入现场投影。修改点位、模板或机位后需重新解算。':'已核对原文件并还原人工标注。投影根据点位重新计算。');
+});
+window.addEventListener('beforeunload',e=>{
+  if(changed&&Object.keys(points).length){e.preventDefault();e.returnValue=true;}
+});
+showTemplate();
+</script>
+</body>
+</html>

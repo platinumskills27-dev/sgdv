@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鄂州 346 · 点云轮廓与短焦画面</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f7;color:#183440;margin:0;font:16px/1.6 system-ui,sans-serif}main{max-width:1240px;margin:auto;padding:24px}h1{font-size:26px;margin:5px 0}p{margin:8px 0}small{color:#476372}section{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin:15px 0}article{padding:14px;border:1px solid #d9e3e6;background:white;border-radius:12px}canvas{width:100%;background:#132c38;border-radius:6px;display:block}button{cursor:pointer;font:inherit;padding:6px 13px;border:1px solid #bdced4;background:white;color:#105361;border-radius:7px;margin:4px}button.on{background:#095f68;color:white}#values{color:#08747b;font-weight:650}a{color:#0a6575} @media(max-width:820px){section{grid-template-columns:1fr}}
+</style>
+<main><small>AVFusion　/　现场复核　/　2026-12-23　/　ZHEC 346</small>
+<h1>点云轮廓支持 B767 候选，子型号待确认</h1>
+<p>790 个周期满足连续五帧检查。可见翼展中位数为 47.01 m。对比<a href="https://www.boeing.com/commercial/767">波音 767F 的 47.57 m</a> 和<a href="https://www.boeing.com/Commercial/777">777-200ER 的 60.9 m</a>，现有 B777 输出与实测轮廓明显冲突。</p>
+<nav id="keys"></nav><section>
+<article><canvas id="photo" width="1280" height="938"></canvas><p>青框为机体视觉搜索区域，黄色为原鼻轮框投影。两者独立显示。时间依据 short 视频。</p></article>
+<article><canvas id="cloud" width="600" height="725"></canvas><p>俯视图以鼻轮为原点，机头朝下。每格 10 米，虚线标示居中对齐后的半翼展。白点为实测回波。</p></article></section>
+<article><div id="values"></div><p>实测纵向范围可能受尾部遮挡影响，不能当作飞机全长。翼展筛选库包含 13 个已有资产和 1 个新增 B767 参考。当前视觉模型没有 B767 类，匹配候选只供复核，识别结果保持未知。</p>
+<p>原检测器在相同的 790 帧上，全图和局部裁剪都没有检出飞机。仅有这一架飞机的现场数据，无法估计多机型识别准确率。</p></article></main>
+<script>
+const rows=/*ROWS*/,get=id=>document.getElementById(id),c=get('cloud').getContext('2d'),ctx=get('photo').getContext('2d')
+let order=0
+function draw(i){
+ let id=++order,r=rows[i],obs=r.obs
+ Array.from(get('keys').children).forEach((b,j)=>b.className=i==j?'on':'')
+ get('values').textContent='原输出 '+r.label+'　·　单帧可见翼展 '+obs.span_m.toFixed(2)+' m　·　可见纵向范围 '+obs.visible_length_m.toFixed(2)+' m　·　视觉候选区占全图 '+((r.roi[2]-r.roi[0])*(r.roi[3]-r.roi[1])/122880).toFixed(1)+'%'
+ let im=new Image()
+ im.onload=()=>{if(id!=order)return;ctx.drawImage(im,0,0);ctx.lineWidth=4
+ for(let [box,col] of [[r.roi,'#4fffe8'],[r.gear,'#ffcc53']]){if(!box)continue;let [x,y,u,v]=box;ctx.strokeStyle=col;ctx.strokeRect(x*1280/4096,y*938/3000,(u-x)*1280/4096,(v-y)*938/3000)}}
+ im.src='data:image/jpeg;base64,'+r.pic
+ c.clearRect(0,0,600,725);c.fillStyle='#294650'
+ for(let j=-3;j<=3;j++)c.fillRect(300+j*84,0,1,725)
+ for(let j=0;j<8;j++)c.fillRect(0,620-84*j,600,1)
+ c.font='19px system-ui';c.setLineDash([8,6])
+ for(let [span,color,s,y] of [[60.9,'#ff9874','777-200ER   60.90 m',35],[47.57,'#49deca','767F   47.57 m',65]]){
+ c.fillStyle=c.strokeStyle=color;c.fillText(s,120,y)
+ for(let k of [-1,1]){c.beginPath();let x=300+k*span*4.2;c.moveTo(x,85);c.lineTo(x,645);c.stroke()}}
+ c.fillStyle='white';for(let [x,y] of r.points)c.fillRect(299-y*.84,619-x*.84,2,2)
+ c.fillStyle='#ffcc53';c.beginPath();c.arc(300,620,5,0,2*Math.PI);c.fill()
+}
+rows.forEach((r,i)=>{let b=document.createElement('button');b.textContent=r.sec.toFixed(2)+' s';b.onclick=()=>draw(i);get('keys').append(b)})
+draw(4)
+</script></html>

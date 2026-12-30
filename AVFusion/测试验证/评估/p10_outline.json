@@ -1,0 +1,73 @@
+{
+  "A330-300": {
+    "span_m": 60.29,
+    "length_m": 63.7,
+    "geometry_sha256": "4aed275a4302f0f1248a6747c55833ecd95997060e5fa33787a551fbcc2fb782"
+  },
+  "A340-300": {
+    "span_m": 60.29,
+    "length_m": 63.7,
+    "geometry_sha256": "7a0aa87049b8a15255bd4c7dd7e08ac15c412954cdc5c33cbb9c9bdb81b69805"
+  },
+  "A340-600": {
+    "span_m": 63.46,
+    "length_m": 75.35,
+    "geometry_sha256": "237075c488525978af54958d05c17465cf310baed5b2d78adab74b3524d01c94"
+  },
+  "A350-900": {
+    "span_m": 64.75,
+    "length_m": 66.61,
+    "geometry_sha256": "1dc750b2c2c6d49541fb0795c04f2f2b7b30f4e1d4271bd00e27c208ba265bc8"
+  },
+  "A350F": {
+    "span_m": 64.75,
+    "length_m": 70.801,
+    "geometry_sha256": "1278e185d978daa838433a13aed4fe476e72d169338407e3e84d119d2922207b"
+  },
+  "A380-800": {
+    "span_m": 79.75,
+    "length_m": 72.733,
+    "geometry_sha256": "a11afd9f9037d6d2bd3a84013961a26e11712b13ffb2ce78a92d84dee6f0595a"
+  },
+  "B747-400": {
+    "span_m": 64.44,
+    "length_m": 70.67,
+    "geometry_sha256": "f3d69993c29bdab3b1f3f7e1c9b7747a679d9f93ab6ca7f7ee1ec13b84253fa3"
+  },
+  "B757-200F": {
+    "span_m": 38.05,
+    "length_m": 47.32,
+    "geometry_sha256": "4a8cf62972fd6ca18d491f9899b856e1adb1ecc9d8ec99f07c2779d658f26553"
+  },
+  "B777-200ER": {
+    "span_m": 60.93,
+    "length_m": 63.73,
+    "geometry_sha256": "87fa8a93e6263445a6b11d281a3e6223043dc5a1761d0ac94418ac1201273ba8"
+  },
+  "B777-300": {
+    "span_m": 60.93,
+    "length_m": 73.86,
+    "geometry_sha256": "adaa23a62018d38cb792c63576cca89a47dd7a7c274ad057d4d0c52334423fc1"
+  },
+  "B777-300ER": {
+    "span_m": 64.8,
+    "length_m": 73.864,
+    "geometry_sha256": "e7ae22f33d4bdb41b1dbe82050f0aa8e35c27a302ca55a90bb326d22955639a3"
+  },
+  "B787-8": {
+    "span_m": 60.12,
+    "length_m": 56.72,
+    "geometry_sha256": "d79c383d5265f58050bb1f042c18667a5a6493a07190ce0f2b92ea51b3b12e4c"
+  },
+  "MD-11F": {
+    "span_m": 51.97,
+    "length_m": 61.629,
+    "geometry_sha256": "e265cfa56b94fd43610f48c701facbfa2bde0c211659cc6cc5090c8888ae9f65"
+  },
+  "B767": {
+    "span_m": 47.57,
+    "length_m": 54.94,
+    "reference": "https://www.boeing.com/commercial/767",
+    "note": "767F dimensions, reference only, no classifier weight"
+  }
+}

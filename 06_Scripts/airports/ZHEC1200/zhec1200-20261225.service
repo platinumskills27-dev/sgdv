@@ -1,0 +1,12 @@
+[Unit]
+Description=ZHEC cargo apron training batch 1200
+StartLimitIntervalSec=1800
+StartLimitBurst=4
+
+[Service]
+Type=simple
+WorkingDirectory=%h/mingqi_workspace/VDGS
+ExecStart=/usr/bin/python3 -u %h/mingqi_workspace/VDGS/06_Scripts/airports/ZHEC1200/batch.py run
+Restart=on-failure
+RestartSec=75s
+UMask=0077

@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AVFusion · MQ 训练数据盘点</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#133349;font:15px/1.75 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}main{width:min(1160px,94%);margin:auto}header{background:#0d2e43;color:#fff;padding:30px 0 32px;border-top:5px solid #1baa98}header small{font:600 13px monospace;letter-spacing:2px;color:#8ce1d6}h1,h2,h3,p{margin:0}h1{font-size:32px;margin:6px 0}header p{color:#cde0e9;font-size:14px}h2{font-size:21px;margin-bottom:10px}h3{font-size:16px;margin-bottom:4px}section,article{background:white;border:1px solid #dbe4ea;border-radius:13px;padding:22px;margin:18px 0}p,li{color:#465f70}section p+p{margin-top:9px}strong{color:#006961}a{color:inherit}nav{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;margin-top:15px}nav a{text-decoration:none;color:#a2e4dd}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.grid article{margin:18px 0 0;padding:17px 20px}.grid b{display:block;color:#006d68;font:700 31px/1.6 monospace}.grid small{color:#546979}.tags{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}.note{background:#fff5e6;color:#864317;padding:11px 15px;border-radius:8px;margin:15px 0 3px}.scroll{overflow:auto;border-radius:8px;border:1px solid #dae4eb;margin-top:15px;max-height:470px}table{border-collapse:collapse;text-align:left;width:100%;font-size:14px;white-space:nowrap}td,th{padding:8px 13px;border-bottom:1px solid #e4eaee}th{background:#eaf1f6;position:sticky;top:0;color:#395771}td:first-child{font-weight:600}tr:hover{background:#f4f9fa}tr:last-child td{border-bottom:none}.missing{color:#993714;background:#fff6ea}.good{color:#006d68;font-weight:600}input,select,button{max-width:100%;padding:7px 11px;border:1px solid #bfcfd9;border-radius:7px;font:inherit;font-size:14px;background:white;color:#16384b}button{background:#006d68;color:#fff;cursor:pointer;border-color:#006d68}button:hover{background:#004d47}input{flex:1;min-width:160px}.fine{color:#506b7e;font-size:13px;margin-top:12px}code{font-size:14px;overflow-wrap:anywhere}#details{min-height:94px}summary{cursor:pointer;color:#006d68;font-weight:600}footer{font-size:13px;color:#557080;padding:2px 0 35px}.bar{display:inline-block;height:9px;background:#17968a;margin-left:9px;border-radius:3px}#coverage .scroll{max-height:none}.wide{overflow-wrap:anywhere}
+@media(max-width:820px){.grid{grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.grid article{margin:0;padding:12px}section{padding:14px}h1{font-size:26px}h2{font-size:19px}.tags{gap:7px}.tags select{flex:1;min-width:125px}.tags input{width:100%;flex:auto}.grid b{font-size:26px}body{font-size:14px}header{padding:18px 0}.grid small{font-size:12px}}
+</style>
+<header><main><small>AVFUSION &nbsp; / &nbsp; MQ · VDGS</small><h1>训练数据盘点</h1><p id="when"></p><nav><a href="#batch">批次与划分</a><a href="#coverage">机型覆盖</a><a href="#stand">机位隔离</a><a href="#cases">逐组检索</a></nav></main></header>
+<main><div class="grid" id="cards"></div>
+<section id="batch"><h2>01　批次与划分</h2><p id="overall"></p><p class="note" id="leak"></p><div class="scroll"><table id="bt"></table></div><p id="source" class="fine"></p></section>
+<section id="coverage"><h2>02　哪些机型能补充现有模型</h2><p id="models"></p><div class="scroll"><table id="mt"></table></div>
+<p class="fine">按清单的原始标签统计。视觉覆盖取 avf-002 的 13 类，PlaneLib 取 pl-1.0 的 34 项，按子型号精确匹配。未经资产核实，不把 A319 自行细分，也不合并 A320neo 与 A320-200。</p></section>
+<section id="stand"><h2>03　按机位隔离，检查背景偏差</h2>
+<p id="standnote"></p><div class="tags"><label for="hold">模拟预留机位</label><select id="hold"><option value="333">333</option><option value="348">348</option><option value="333,348">333 和 348</option></select></div>
+<p class="note" id="outcome"></p>
+<p>建议先按完整架次去重，再以机位为单位做交叉验证。分别预留 333 或 348，并在其他机位中保留窄体机样本。TEST10 已用于联调，仅作回归。跨机位泛化需要另外留出未参与开发的机位和架次。</p>
+<details><summary>展开新批次机位分布</summary><div class="scroll"><table id="st"></table></div></details></section>
+<section id="cases"><h2>04　逐组检索</h2>
+<div class="tags"><input type="search" id="q" aria-label="检索" placeholder="机型、编号、机位或批次"><select id="role" aria-label="用途"><option value="">全部分组</option></select><select id="type" aria-label="批次"><option value="">全部批次</option></select><button id="clear">重置</button></div>
+<div class="tags"><button id="dup">TEST10 重叠</button><button id="blocked">全部 346</button><button id="extra">新增类别</button><button id="failed">文件异常</button><strong id="hits" role="status"></strong></div>
+<div class="scroll" id="details"><table id="dt"></table></div><p class="fine">离线查阅用。对应 CSV 另列每组关联键、文件大小、清单摘要与重复关系。编号保留前导零，使用表格软件导入 CSV 时请按文本读取编号。盲测隐藏机型和机位。</p></section>
+<section><h2>05　接入训练前要处理的差异</h2>
+<p><strong>输入规格</strong>　首轮读取器只接受北京划分，视觉预处理固定为 1280 × 720。新批次使用 4096 × 3000 原始畸变 RGB，配套 OT128、发射时序表、角度表和相机配置。先核对畸变、曝光时刻、点云同步和标签投影。lidar.mp4 仅供预览。</p>
+<p><strong>坐标和标签</strong>　该批说明采用旧机位系，X 向外、Y 向左。Trial29 对外使用新 S 系，X 向右、Y 向外。统一原点和方向后再生成标签。对轮轴和接地点单独核验监督可用性。GT 只用于离线生成标签或独立评估。CONFIG 的目标标记、计划、QA、名称和文件哈希均不作为模型特征。</p>
+<p id="check"></p><p class="fine" id="files"></p>
+</section><footer>本地离线快照 · 不连接训练服务 · 未修改 MQ 或首轮 split-1b4b9ecd8487.json</footer></main>
+<script>
+const d=/*DATA*/,A=d.rows,B='ZHEC_Lateral_20261228',L=A.filter(x=>x[1]===B),C=A.filter(x=>x[5]==='待划分候选'),T=A.filter(x=>x[5]==='原训练'),z=A.filter(x=>x[0]==='ZBAA'),err=A.filter(x=>x[7]);
+const el=id=>document.getElementById(id),set=(id,s)=>el(id).textContent=s,uniq=(a,k)=>[...new Set(a.map(x=>x[k]))].filter(Boolean).sort(),of=(a,k,v)=>a.filter(x=>x[k]===v),n=(a,k,v)=>of(a,k,v).length;
+const cov=x=>x[8]==='缺 / 缺',novel=C.filter(cov),wide=C.filter(x=>['333','348'].includes(x[3])),unknown=uniq(novel,4);
+function table(id,head,rows){
+ const t=el(id);t.replaceChildren();const hr=t.createTHead().insertRow();
+ for(const label of head){const th=document.createElement('th');th.textContent=label;hr.append(th)}
+ const body=t.createTBody();for(const r of rows){const tr=body.insertRow();for(const val of r){const td=tr.insertCell();td.textContent=val||val===0?val:'—';if(val==='缺 / 缺'||val==='新增隔离')td.className='missing';if(val==='待划分候选')td.className='good'}}
+}
+set('when','源端进度 '+d.progress.updated.slice(0,19).replace('T',' ')+'（北京时间）  ·  '+(d.progress.state==='running'?'仍在生成':'源端状态 '+d.progress.state)+'  ·  已核对 '+A.length+' 组，按机场、批次和编号关联');
+for(const [title,v,tip] of [['首轮实际训练',T.length,'北京 · '+uniq(T,4).length+' 类'],['鄂州新批已入库',L.length+' / '+d.progress.total,uniq(L,3).length+' 个机位 · '+uniq(L,4).length+' 类'],['新增候选',C.length,'已隔离 '+(L.length-C.length)+' 组 · 尚待划分'],['未覆盖类别样本',novel.length,unknown.length+' 类 · 待补类别与机型库']]){
+ const box=document.createElement('article');box.append(title);const b=document.createElement('b'),p=document.createElement('small');b.textContent=v;p.textContent=tip;box.append(b,p);el('cards').append(box)
+}
+set('overall','北京 '+z.length+' 组，鄂州 '+(A.length-z.length)+' 组。首轮 '+d.old+' 组沿用原分组，新批次 '+B+' 单列。候选合计约 '+(d.bytes/1e9).toFixed(1)+' GB 输入数据，约 '+(C.length*90/3600).toFixed(2)+' 小时。候选仍需分出验证和测试，未加入训练。');
+set('leak','新批次的 '+d.x346+' 组 346 机位与 '+d.overlap+' 组 TEST10 重叠样本有 '+d.both+' 组交集。TEST10 与前 10 组逐对比对，PCAP 清单摘要相同 '+d.pcap+' 组，种子相同 '+d.seed+' 组，RGB 摘要相同 '+d.rgb+' 组。全库 346 共 '+d.all346+' 组，均隔离。');
+table('bt',['机场','批次','组数','机位数','原始分组或本次建议'],uniq(A,1).map(b=>{const a=of(A,1,b);return [a[0][0],b,a.length,uniq(a,3).length||'隐藏',uniq(a,5).map(r=>r+' '+n(a,5,r)).join('　')]}));
+set('source','逐组 QA 记录 '+L.length+' 条，读取时批次 inventory.csv 为 '+d.csv+' 条。未计入计划数、归档副本、机位库、旧诊断目录和 E2E 结果。未归入逐组清单的编号目录 '+d.extra.length+' 个。首轮验收候选中已抽测的 051、052 仅作回归，250 单列展示。');
+set('models','新增候选中 '+(C.length-novel.length)+' 组已有视觉类别，'+novel.length+' 组来自 '+unknown.join('、')+'。与北京原训练合并后，按原始标签最多覆盖 '+uniq(T.concat(C),4).length+' 类。北京独有的 '+uniq(T,4).filter(m=>!n(C,4,m)).join('、')+' 仍需保留。');
+table('mt',['原始标签','北京原训练','鄂州新批','新批隔离','待划分候选','候选机位数','视觉 / 机型库'],uniq(T.concat(L),4).map(m=>{let a=of(C,4,m);return[m,n(T,4,m),n(L,4,m),n(L,4,m)-a.length,a.length,uniq(a,3).length,(a[0]||of(T,4,m)[0])[8]]}));
+set('standnote','333 和 348 两个机位合计 '+wide.length+' 组，占新增候选 '+(100*wide.length/C.length).toFixed(1)+'%。A340-600、B747-400 和三个 B777 子型号在新批次只出现在这两个机位。固定安装可能使模型学到背景。');
+function simulate(){const s=el('hold').value.split(','),a=C.filter(x=>!s.includes(x[3])),missing=uniq(C,4).filter(m=>!n(a,4,m));set('outcome','仅模拟鄂州候选池。预留 '+(C.length-a.length)+' 组后剩 '+a.length+' 组，覆盖 '+uniq(a,4).length+' 类。'+(missing.length?'剩余样本不再包含 '+missing.join('、')+'。':'仍保留全部 12 类。'))}
+el('hold').onchange=simulate;simulate();
+table('st',['机位','新批总数','候选数','候选机型'],uniq(L,3).map(s=>[s,n(L,3,s),n(C,3,s),uniq(of(C,3,s),4).join('、')]));
+for(const [id,k] of [['role',5],['type',1]])for(const text of uniq(A,k))el(id).add(new Option(text,text));
+function render(a){set('hits',a.length+' / '+A.length+' 组');table('dt',['机场','批次','编号','机位','机型','分组','理由 / 记录','文件异常','视觉 / 机型库','PCAP同摘要组','路线','相机配置','CONFIG'],a.map(x=>[...x.slice(0,12),x[12]?'有':'—']));el('details').scrollTo(0,0)}
+function search(){const q=el('q').value.trim().toUpperCase();render(A.filter(x=>(!el('role').value||x[5]===el('role').value)&&(!el('type').value||x[1]===el('type').value)&&x.slice(0,7).join(' ').toUpperCase().includes(q)))}
+for(const k of ['role','type','q'])el(k).oninput=search;
+for(const [k,fn] of Object.entries({clear:()=>A,dup:()=>L.filter(x=>x[6].includes('TEST10')),blocked:()=>A.filter(x=>x[0]==='ZHEC'&&x[3]==='346'),extra:()=>novel,failed:()=>err})){
+el(k).onclick=()=>{for(const f of ['role','type','q'])el(f).value='';render(fn())}}
+render(A);
+set('check','检查结果　'+err.length+' 组文件或元数据异常。全库按清单摘要统计，PCAP 重复副本 '+d.repeats.pcap_sum+' 组，RGB 重复副本 '+d.repeats.rgb_sum+' 组。未逐字节重算大文件摘要，未解码全部媒体，未读取 GT 内容。文件齐备不代表所有监督标签合格。');
+set('files','来源为 ~/MQ/VDGS 的总索引、机场索引、各批 Reg 清单、QA/case、QA/ingest、相机配置与旧版划分。核对 RGB、激光回放、PCAP、angles、fire、真值文件及线表非空。旧批次按各自规格检查。北京和 2 个鄂州旧单例无单组 camera.json。新批次另核相机配置、CONFIG 文件存在性、逐组验收记录及清单一致性。');
+</script></html>
